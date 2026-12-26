@@ -1,137 +1,76 @@
 /* =========================================================
-   EXAMORA
-   Menu Component JavaScript
+   EXAMORA — Menu Component JavaScript (Upgraded)
    File: js/menu.js
    ========================================================= */
 
-
 function initializeMenu() {
+    const menuToggle = document.getElementById("menuToggle");
+    const menuDropdown = document.getElementById("menuDropdown");
+    const headerMenuBtn = document.querySelector(".menu-btn");
 
-    const menuToggle =
-        document.getElementById("menuToggle");
-
-    const menuDropdown =
-        document.getElementById("menuDropdown");
-
-
-    if (!menuToggle || !menuDropdown) {
-
-        console.warn(
-            "Menu component not found."
-        );
-
+    if (!menuDropdown || (!menuToggle && !headerMenuBtn)) {
         return;
-
     }
 
+    // Prevent duplicate listeners if called more than once
+    if (menuDropdown.dataset.initialized === "true") {
+        return;
+    }
+    menuDropdown.dataset.initialized = "true";
 
-    /* =========================
-       TOGGLE MENU
-    ========================= */
+    const triggers = [menuToggle, headerMenuBtn].filter(Boolean);
 
-    menuToggle.addEventListener(
-        "click",
-        function (event) {
-
-            event.stopPropagation();
-
-            const isOpen =
-                !menuDropdown.hasAttribute("hidden");
-
-
-            if (isOpen) {
-
-                menuDropdown.setAttribute(
-                    "hidden",
-                    ""
-                );
-
-                menuToggle.setAttribute(
-                    "aria-expanded",
-                    "false"
-                );
-
-            } else {
-
-                menuDropdown.removeAttribute(
-                    "hidden"
-                );
-
-                menuToggle.setAttribute(
-                    "aria-expanded",
-                    "true"
-                );
-
-            }
-
+    function setExpanded(isOpen) {
+        if (isOpen) {
+            menuDropdown.removeAttribute("hidden");
+        } else {
+            menuDropdown.setAttribute("hidden", "");
         }
-    );
 
+        triggers.forEach((btn) => {
+            btn.setAttribute("aria-expanded", String(isOpen));
+        });
+    }
 
-    /* =========================
-       CLOSE ON OUTSIDE CLICK
-    ========================= */
+    function toggleMenu(event) {
+        event.stopPropagation();
+        const isOpen = !menuDropdown.hasAttribute("hidden");
+        setExpanded(!isOpen);
+    }
 
-    document.addEventListener(
-        "click",
-        function (event) {
+    // Toggle from either #menuToggle or header .menu-btn
+    triggers.forEach((btn) => {
+        btn.addEventListener("click", toggleMenu);
+    });
 
-            if (
-                !menuDropdown.contains(event.target) &&
-                !menuToggle.contains(event.target)
-            ) {
-
-                menuDropdown.setAttribute(
-                    "hidden",
-                    ""
-                );
-
-                menuToggle.setAttribute(
-                    "aria-expanded",
-                    "false"
-                );
-
-            }
-
+    // Close when clicking a menu link
+    menuDropdown.addEventListener("click", (event) => {
+        if (event.target.closest("a")) {
+            setExpanded(false);
         }
-    );
+    });
 
-
-    /* =========================
-       CLOSE WITH ESCAPE
-    ========================= */
-
-    document.addEventListener(
-        "keydown",
-        function (event) {
-
-            if (event.key === "Escape") {
-
-                menuDropdown.setAttribute(
-                    "hidden",
-                    ""
-                );
-
-                menuToggle.setAttribute(
-                    "aria-expanded",
-                    "false"
-                );
-
-                menuToggle.focus();
-
+    // Close on outside click
+    document.addEventListener("click", (event) => {
+        const clickedTrigger = triggers.some((btn) => btn.contains(event.target));
+        if (!menuDropdown.contains(event.target) && !clickedTrigger) {
+            if (!menuDropdown.hasAttribute("hidden")) {
+                setExpanded(false);
             }
-
         }
-    );
+    });
 
+    // Close with Escape key (only when open)
+    document.addEventListener("keydown", (event) => {
+        if (event.key === "Escape" && !menuDropdown.hasAttribute("hidden")) {
+            setExpanded(false);
+            (menuToggle || headerMenuBtn)?.focus();
+        }
+    });
 }
 
+// Expose globally for js/app.js
+window.initializeMenu = initializeMenu;
 
-/* =========================
-   INITIALIZE
-========================= */
-
-document.addEventListener(
-    "DOMContentLoaded",
-    initializeMenu
-);
+// Auto-init if menu is already in static HTML
+document.addEventListener("DOMContentLoaded", initializeMenu);
