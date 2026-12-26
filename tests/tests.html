@@ -1,0 +1,230 @@
+<!DOCTYPE html>
+<html lang="en" class="dark">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+    <meta name="color-scheme" content="dark">
+    <meta name="theme-color" content="#080b12">
+    <title>Examora — Online Mock Tests</title>
+
+    <link rel="manifest" href="/manifest.json">
+    <link rel="icon" type="image/png" sizes="192x192" href="/icons/icon-192.png">
+    <link rel="apple-touch-icon" href="/icons/icon-192.png">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
+
+    <link rel="stylesheet" href="/css/style.css">
+    <link rel="stylesheet" href="/css/progress.css">
+    <link rel="stylesheet" href="/css/header.css">
+    <link rel="stylesheet" href="/css/menu.css">
+    <link rel="stylesheet" href="/css/footer.css">
+    <link rel="stylesheet" href="/css/exam-engine.css">
+</head>
+<body>
+    <div class="bg-ambient" aria-hidden="true"></div>
+
+    <div id="pageProgress" class="page-progress" role="progressbar" aria-label="Page loading" aria-hidden="true">
+        <div class="page-progress-bar"></div>
+    </div>
+
+    <div id="header"></div>
+    <div id="menu"></div>
+
+    <main id="mainContent" class="app-main exam-hub">
+        <div class="container">
+
+            <!-- VIEW 1: EXAM FOLDERS -->
+            <section id="foldersView" class="hub-view">
+                <div class="section-header">
+                    <span class="section-label">Exam Library</span>
+                    <h1 class="section-title">Select Your <span class="text-gradient">Exam Folder</span></h1>
+                    <p class="section-description">Kisi bhi exam folder par click karein aur uske saare mock tests dekhein.</p>
+                </div>
+                <div id="folderGrid" class="folder-grid"></div>
+            </section>
+
+            <!-- VIEW 2: TESTS INSIDE SELECTED FOLDER -->
+            <section id="testsView" class="hub-view hidden">
+                <div class="hub-topbar">
+                    <button id="backToFoldersBtn" class="back-pill" type="button">← All Exams</button>
+                </div>
+                <div class="folder-hero">
+                    <h1 id="selectedExamTitle">Exam Tests</h1>
+                    <p id="selectedExamSubtitle"></p>
+                </div>
+                <div id="examTestGrid" class="exam-test-grid"></div>
+            </section>
+
+            <!-- VIEW 4: RESULT & SOLUTION REVIEW -->
+            <section id="resultView" class="hub-view hidden">
+                <div class="result-card glass">
+                    <span class="section-label">Test Completed</span>
+                    <h1 id="resultTitle">Test Result</h1>
+                    <p id="resultReason" class="result-reason"></p>
+
+                    <div class="result-stats">
+                        <div class="res-box primary">
+                            <strong id="resScore">0</strong>
+                            <span>Total Score</span>
+                        </div>
+                        <div class="res-box">
+                            <strong id="resAccuracy">0%</strong>
+                            <span>Accuracy</span>
+                        </div>
+                        <div class="res-box success">
+                            <strong id="resCorrect">0</strong>
+                            <span>Correct</span>
+                        </div>
+                        <div class="res-box danger">
+                            <strong id="resWrong">0</strong>
+                            <span>Wrong</span>
+                        </div>
+                        <div class="res-box muted">
+                            <strong id="resSkipped">0</strong>
+                            <span>Skipped</span>
+                        </div>
+                    </div>
+
+                    <div class="result-actions">
+                        <button id="retakeTestBtn" class="btn btn-primary" type="button">Retake Test</button>
+                        <button id="backToHubBtn" class="btn btn-outline" type="button">Back to Tests</button>
+                    </div>
+                </div>
+
+                <h2 class="review-heading">Detailed Answer Review</h2>
+                <div id="reviewList" class="review-list"></div>
+            </section>
+
+        </div>
+    </main>
+
+    <div id="footer"></div>
+
+    <!-- MODAL 1: LANGUAGE PICKER -->
+    <div id="langModal" class="exam-modal hidden" role="dialog" aria-modal="true">
+        <div class="modal-card glass">
+            <span class="section-label">Step 1 • Language</span>
+            <h2 id="langModalTitle">Choose Test Language</h2>
+            <p class="modal-sub">Apni preferred language chunein jisme aap test dena chahte hain:</p>
+            <div id="langButtons" class="lang-grid"></div>
+            <button id="closeLangModal" class="modal-cancel" type="button">Cancel</button>
+        </div>
+    </div>
+
+    <!-- MODAL 2: MANDATORY PWA INSTALL GATE -->
+    <div id="pwaModal" class="exam-modal hidden" role="dialog" aria-modal="true">
+        <div class="modal-card glass pwa-card">
+            <div class="lock-icon" aria-hidden="true">📲</div>
+            <span class="section-label">App Required</span>
+            <h2>Install Examora App to Start Test</h2>
+            <p class="modal-sub">
+                Fair aur distraction-free examination ke liye <strong>Examora PWA App</strong> install karna zaroori hai. Browser me direct test allowed nahi hai.
+            </p>
+            <button id="installPwaBtn" class="btn btn-primary full-btn" type="button">Install Examora App</button>
+            <div id="pwaInstallHint" class="pwa-steps">
+                <strong>Manual Install Kaise Karein:</strong>
+                <p>Chrome menu (⋮) → <b>Install App / Add to Home Screen</b> par tap karein, phir Home Screen se Examora app khol kar test dein.</p>
+            </div>
+            <button id="closePwaModal" class="modal-cancel" type="button">Close</button>
+        </div>
+    </div>
+
+    <!-- MODAL 3: ANTI-CHEAT WARNING SCREEN -->
+    <div id="warningModal" class="exam-modal hidden" role="dialog" aria-modal="true">
+        <div class="modal-card glass warning-card">
+            <div class="lock-icon warn" aria-hidden="true">🛡️</div>
+            <span class="section-label">Strict Exam Mode</span>
+            <h2 id="warnTestTitle">Exam Rules &amp; Warning</h2>
+            <div id="warnMeta" class="warn-meta"></div>
+
+            <ul class="rules-list">
+                <li>Test sirf <strong>Fullscreen Mode</strong> me chalega.</li>
+                <li>App switch, tab change, ya fullscreen exit karne par <strong>Cheat Warning</strong> lagegi.</li>
+                <li>Copy, paste, right-click aur text select poori tarah blocked rahenge.</li>
+                <li><strong>3 Warnings</strong> hote hi test automatically submit ho jayega.</li>
+            </ul>
+
+            <label class="agree-row">
+                <input id="agreeCheck" type="checkbox">
+                <span>Main sabhi exam rules se sahmat hoon aur fair test doonga.</span>
+            </label>
+
+            <button id="startLockedTestBtn" class="btn btn-primary full-btn" type="button" disabled>
+                Start Fullscreen Test →
+            </button>
+            <button id="closeWarningModal" class="modal-cancel" type="button">Cancel</button>
+        </div>
+    </div>
+
+    <!-- VIEW 3: FULLSCREEN ANTI-CHEAT EXAM ARENA -->
+    <div id="examArena" class="exam-arena hidden">
+        <header class="arena-header">
+            <div class="arena-left">
+                <strong id="examTopTitle">Mock Test</strong>
+                <span id="cheatBadge" class="cheat-badge">🛡️ 0/3</span>
+            </div>
+            <div class="arena-right">
+                <div id="examTimer" class="exam-timer">00:00</div>
+                <button id="paletteToggleBtn" class="arena-icon-btn" type="button" title="Question Palette">Grid</button>
+                <button id="submitExamBtn" class="submit-btn" type="button">Submit</button>
+            </div>
+        </header>
+
+        <div class="arena-body">
+            <div class="question-shell glass">
+                <div class="q-header">
+                    <span id="qCounter" class="q-counter">Question 1 / 10</span>
+                    <button id="markReviewBtn" class="mark-btn" type="button">☆ Mark Review</button>
+                </div>
+
+                <div id="qText" class="q-text"></div>
+                <div id="optionsList" class="options-list"></div>
+
+                <div class="q-footer">
+                    <button id="prevQBtn" class="btn btn-secondary" type="button">← Prev</button>
+                    <button id="clearOptBtn" class="btn btn-outline" type="button">Clear</button>
+                    <button id="nextQBtn" class="btn btn-primary" type="button">Next →</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Question Palette Drawer -->
+        <aside id="paletteDrawer" class="palette-drawer hidden">
+            <div class="palette-head">
+                <strong>Questions</strong>
+                <button id="closePaletteBtn" type="button">✕</button>
+            </div>
+            <div id="paletteGrid" class="palette-grid"></div>
+            <div class="palette-legend">
+                <span><i class="dot ans"></i> Answered</span>
+                <span><i class="dot mrk"></i> Marked</span>
+                <span><i class="dot"></i> Unanswered</span>
+            </div>
+        </aside>
+
+        <!-- Fullscreen / Cheat Lock Overlay -->
+        <div id="cheatOverlay" class="cheat-overlay hidden">
+            <div class="modal-card glass warning-card">
+                <div class="lock-icon warn">⚠️</div>
+                <h2>Cheat Alert Detected!</h2>
+                <p id="cheatOverlayMsg" class="modal-sub">Fullscreen mode chhodna ya app switch karna allowed nahi hai.</p>
+                <p id="cheatCountText" class="cheat-count-text">Warning 1 of 3</p>
+                <button id="returnFullscreenBtn" class="btn btn-primary full-btn" type="button">
+                    Return to Fullscreen &amp; Continue
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <script src="/js/progress.js"></script>
+    <script src="/js/menu.js"></script>
+    <script src="/js/exam-engine.js"></script>
+    <script>
+        if ("serviceWorker" in navigator) {
+            window.addEventListener("load", () => navigator.serviceWorker.register("/sw.js").catch(() => {}));
+        }
+    </script>
+</body>
+</html>
