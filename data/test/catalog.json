@@ -223,7 +223,7 @@
           "durationMinutes": 30,
           "marksPerQuestion": 1,
           "negativeMarks": 0.25,
-          "languages": ["english"],
+          "languages": ["hindi", "english"],
           "isPaid": false,
           "price": 0,
           "certificate": true,
