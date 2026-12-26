@@ -10,8 +10,8 @@
           "id": "1",
           "title": "UPSC General Studies Mock Test 01",
           "description": "Polity, History, Geography aur Current Affairs par aadharit practice set.",
-          "questionsCount": 10,
-          "durationMinutes": 10,
+          "questionsCount": 50,
+          "durationMinutes": 30,
           "marksPerQuestion": 2,
           "negativeMarks": 0.66,
           "languages": ["hindi", "english"]
@@ -27,9 +27,9 @@
         {
           "id": "1",
           "title": "BPSC Prelims Practice Set 01",
-          "description": "Bihar Special GK aur General Studies mock test.",
-          "questionsCount": 10,
-          "durationMinutes": 10,
+          "description": "Bihar Special GK aur General Studies full mock test.",
+          "questionsCount": 50,
+          "durationMinutes": 30,
           "marksPerQuestion": 1,
           "negativeMarks": 0.33,
           "languages": ["hindi", "english"]
@@ -45,11 +45,83 @@
         {
           "id": "1",
           "title": "SSC Reasoning & GK Set 01",
-          "description": "SSC CGL / CHSL ke liye important practice questions.",
-          "questionsCount": 10,
-          "durationMinutes": 10,
+          "description": "SSC CGL / CHSL / GD ke liye important practice questions.",
+          "questionsCount": 30,
+          "durationMinutes": 20,
           "marksPerQuestion": 2,
           "negativeMarks": 0.5,
+          "languages": ["hindi", "english"]
+        }
+      ]
+    },
+    {
+      "id": "banking",
+      "name": "Banking",
+      "subtitle": "IBPS, SBI & RBI Examinations",
+      "icon": "🏦",
+      "tests": [
+        {
+          "id": "1",
+          "title": "Banking Aptitude & Reasoning Set 01",
+          "description": "Quantitative Aptitude, Reasoning aur Banking Awareness mock test.",
+          "questionsCount": 30,
+          "durationMinutes": 20,
+          "marksPerQuestion": 1,
+          "negativeMarks": 0.25,
+          "languages": ["hindi", "english"]
+        }
+      ]
+    },
+    {
+      "id": "railway",
+      "name": "Railway",
+      "subtitle": "RRB NTPC, Group D & ALP",
+      "icon": "🚆",
+      "tests": [
+        {
+          "id": "1",
+          "title": "RRB General Science & GK Set 01",
+          "description": "Railway NTPC aur Group D ke liye PYQ-based practice set.",
+          "questionsCount": 30,
+          "durationMinutes": 20,
+          "marksPerQuestion": 1,
+          "negativeMarks": 0.33,
+          "languages": ["hindi", "english"]
+        }
+      ]
+    },
+    {
+      "id": "jee",
+      "name": "JEE",
+      "subtitle": "Engineering Entrance (Main & Advanced)",
+      "icon": "🔬",
+      "tests": [
+        {
+          "id": "1",
+          "title": "JEE Physics & Maths Practice Set 01",
+          "description": "Mechanics, Electrostatics aur Calculus ke selected numericals.",
+          "questionsCount": 25,
+          "durationMinutes": 30,
+          "marksPerQuestion": 4,
+          "negativeMarks": 1,
+          "languages": ["hindi", "english"]
+        }
+      ]
+    },
+    {
+      "id": "neet",
+      "name": "NEET",
+      "subtitle": "Medical Entrance Examination",
+      "icon": "🩺",
+      "tests": [
+        {
+          "id": "1",
+          "title": "NEET Biology & Physics Set 01",
+          "description": "NCERT-based high-yield MCQs for NEET UG preparation.",
+          "questionsCount": 30,
+          "durationMinutes": 25,
+          "marksPerQuestion": 4,
+          "negativeMarks": 1,
           "languages": ["hindi", "english"]
         }
       ]
