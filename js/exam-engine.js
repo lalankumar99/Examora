@@ -1,5 +1,5 @@
 /* =========================================================
-   EXAMORA — Auto-Sync Catalog, Paid Unlock, PWA & Anti-Cheat
+   EXAMORA — Auto-Discovery, Paid/Promo Unlock, PWA & Anti-Cheat
    File: js/exam-engine.js
    ========================================================= */
 
@@ -7,6 +7,8 @@
     "use strict";
 
     const MAX_WARNINGS = 3;
+    const VIOLATION_COOLDOWN_MS = 1500;
+    const MAX_AUTO_SCAN = 50;
     const OPTION_KEYS = ["A", "B", "C", "D", "E"];
     const UNLOCK_STORAGE_KEY = "examora_unlocked_tests";
 
@@ -21,13 +23,24 @@
         answers: {},
         marked: new Set(),
         warnings: 0,
+        lastViolationAt: 0,
         examActive: false,
         secondsLeft: 0,
         timerId: null,
-        deferredInstallPrompt: null
+        deferredInstallPrompt: null,
+        folderLoadToken: 0
     };
 
     const $ = (id) => document.getElementById(id);
+
+    function escHtml(str) {
+        return String(str ?? "")
+            .replace(/&/g, "&amp;")
+            .replace(/</g, "&lt;")
+            .replace(/>/g, "&gt;")
+            .replace(/"/g, "&quot;")
+            .replace(/'/g, "&#39;");
+    }
 
     function isInstalledPWA() {
         return (
@@ -65,6 +78,13 @@
         state.deferredInstallPrompt = e;
     });
 
+    window.addEventListener("beforeunload", (e) => {
+        if (state.examActive) {
+            e.preventDefault();
+            e.returnValue = "";
+        }
+    });
+
     async function mountLayout() {
         const parts = [
             ["header", "/components/header.html"],
@@ -83,29 +103,104 @@
         );
     }
 
-    // Auto-read exact count, duration & marks from actual test JSON
-    async function syncTestFromJSON(examId, test) {
-        const lang = (test.languages && test.languages[0]) || "hindi";
-        const path = `/data/test/${examId}/${lang}/${test.id}.json`;
+    async function fetchJsonSafe(path) {
         try {
-            const res = await fetch(path);
-            if (!res.ok) return test;
-            const data = await res.json();
-            return {
-                ...test,
-                title: data.title || test.title,
-                questionsCount: Array.isArray(data.questions) ? data.questions.length : test.questionsCount,
-                durationMinutes: data.durationMinutes ?? test.durationMinutes,
-                marksPerQuestion: data.marksPerQuestion ?? test.marksPerQuestion,
-                negativeMarks: data.negativeMarks ?? test.negativeMarks
-            };
+            const res = await fetch(path, { cache: "no-cache" });
+            if (!res.ok) return null;
+            return await res.json();
         } catch {
-            return test;
+            return null;
         }
     }
 
+    // Sync a catalog test with its real JSON (checks both hindi & english fallback)
+    async function syncTestFromJSON(examId, test) {
+        const tryLangs = Array.isArray(test.languages) && test.languages.length
+            ? test.languages
+            : ["hindi", "english"];
+
+        let data = null;
+        for (const lang of tryLangs) {
+            data = await fetchJsonSafe(`/data/test/${examId}/${lang}/${test.id}.json`);
+            if (data) break;
+        }
+
+        if (!data) return test;
+
+        return {
+            ...test,
+            title: data.title || test.title,
+            description: data.description || test.description || "",
+            questionsCount: Array.isArray(data.questions) ? data.questions.length : test.questionsCount,
+            durationMinutes: data.durationMinutes ?? test.durationMinutes,
+            marksPerQuestion: data.marksPerQuestion ?? test.marksPerQuestion,
+            negativeMarks: data.negativeMarks ?? test.negativeMarks,
+            isPaid: data.isPaid ?? test.isPaid ?? false,
+            price: data.price ?? test.price ?? 0,
+            paymentUrl: data.paymentUrl || test.paymentUrl || "#",
+            unlockCode: data.unlockCode || test.unlockCode || "",
+            certificate: data.certificate ?? test.certificate ?? true,
+            passPercent: data.passPercent ?? test.passPercent ?? 60
+        };
+    }
+
+    // AUTO-DISCOVERY: Detects new numbered JSON files (3.json, 4.json...) without editing catalog.json
+    async function discoverExtraTests(exam) {
+        if (exam._autoScanned) return exam.tests;
+
+        const existingIds = new Set((exam.tests || []).map((t) => String(t.id)));
+        let maxNum = 0;
+        existingIds.forEach((id) => {
+            const n = parseInt(id, 10);
+            if (!isNaN(n) && n > maxNum) maxNum = n;
+        });
+
+        const discovered = [];
+        let candidate = maxNum + 1;
+
+        while (candidate <= maxNum + MAX_AUTO_SCAN) {
+            const idStr = String(candidate);
+            const [hiData, enData] = await Promise.all([
+                fetchJsonSafe(`/data/test/${exam.id}/hindi/${idStr}.json`),
+                fetchJsonSafe(`/data/test/${exam.id}/english/${idStr}.json`)
+            ]);
+
+            if (!hiData && !enData) break; // Stop immediately on first missing number
+
+            const sample = hiData || enData;
+            const langs = [];
+            if (hiData) langs.push("hindi");
+            if (enData) langs.push("english");
+
+            discovered.push({
+                id: idStr,
+                title: sample.title || `${exam.name} Mock Test ${String(candidate).padStart(2, "0")}`,
+                description: sample.description || `${exam.name} practice mock test with instant review.`,
+                questionsCount: Array.isArray(sample.questions) ? sample.questions.length : 0,
+                durationMinutes: sample.durationMinutes ?? 30,
+                marksPerQuestion: sample.marksPerQuestion ?? 1,
+                negativeMarks: sample.negativeMarks ?? 0,
+                languages: langs,
+                isPaid: Boolean(sample.isPaid),
+                price: Number(sample.price || 0),
+                paymentUrl: sample.paymentUrl || "#",
+                unlockCode: sample.unlockCode || "",
+                certificate: sample.certificate !== undefined ? Boolean(sample.certificate) : true,
+                passPercent: Number(sample.passPercent ?? 60)
+            });
+
+            candidate++;
+        }
+
+        if (discovered.length) {
+            exam.tests = [...(exam.tests || []), ...discovered];
+        }
+        exam._autoScanned = true;
+        return exam.tests;
+    }
+
     async function loadCatalog() {
-        const res = await fetch("/data/test/catalog.json");
+        const res = await fetch("/data/test/catalog.json", { cache: "no-cache" });
         if (!res.ok) throw new Error("catalog.json load nahi ho saka.");
         state.catalog = await res.json();
 
@@ -120,6 +215,7 @@
 
     function renderFolders() {
         const grid = $("folderGrid");
+        if (!grid || !state.catalog?.exams) return;
         grid.innerHTML = "";
 
         state.catalog.exams.forEach((exam) => {
@@ -128,11 +224,11 @@
             btn.className = "folder-card";
             btn.innerHTML = `
                 <div class="folder-card-top">
-                    <span class="folder-icon">${exam.icon || "📁"}</span>
-                    <span class="folder-count">${exam.tests.length} Tests</span>
+                    <span class="folder-icon">${escHtml(exam.icon || "📁")}</span>
+                    <span class="folder-count">${(exam.tests || []).length} Tests</span>
                 </div>
-                <h3>${exam.name}</h3>
-                <p>${exam.subtitle || ""}</p>
+                <h3>${escHtml(exam.name)}</h3>
+                <p>${escHtml(exam.subtitle || "")}</p>
             `;
             btn.addEventListener("click", () => openExamFolder(exam.id));
             grid.appendChild(btn);
@@ -140,10 +236,12 @@
     }
 
     async function openExamFolder(examId) {
-        const exam = state.catalog.exams.find((e) => e.id === examId);
+        const exam = state.catalog?.exams?.find((e) => e.id === examId);
         if (!exam) return;
 
+        const token = ++state.folderLoadToken;
         state.selectedExam = exam;
+
         $("selectedExamTitle").textContent = `${exam.name} Mock Tests`;
         $("selectedExamSubtitle").textContent = exam.subtitle || "";
 
@@ -154,11 +252,24 @@
         const grid = $("examTestGrid");
         grid.innerHTML = `<div class="exam-test-card skeleton" style="min-height:220px;"></div>`;
 
-        const syncedTests = await Promise.all(
-            exam.tests.map((test) => syncTestFromJSON(exam.id, test))
-        );
+        // 1. Auto-discover any extra numbered JSON files in this exam folder
+        await discoverExtraTests(exam);
+        if (token !== state.folderLoadToken) return;
 
+        // 2. Sync all tests with their actual JSON metadata
+        const syncedTests = await Promise.all(
+            (exam.tests || []).map((test) => syncTestFromJSON(exam.id, test))
+        );
+        if (token !== state.folderLoadToken) return;
+
+        // Refresh folder count in background
+        renderFolders();
         grid.innerHTML = "";
+
+        if (!syncedTests.length) {
+            grid.innerHTML = `<p class="text-muted">Is exam me abhi koi test available nahi hai.</p>`;
+            return;
+        }
 
         syncedTests.forEach((test) => {
             const unlocked = isTestUnlocked(exam.id, test);
@@ -166,12 +277,12 @@
             if (test.isPaid) {
                 priceBadge = unlocked
                     ? `<span class="badge-unlocked">✓ Unlocked</span>`
-                    : `<span class="badge-paid">👑 Paid • ₹${test.price || 49}</span>`;
+                    : `<span class="badge-paid">👑 Paid • ₹${escHtml(test.price || 49)}</span>`;
             }
 
             const certBadge = test.certificate ? `<span class="badge-cert">🏆 Certificate</span>` : "";
             const ctaText = test.isPaid && !unlocked
-                ? `Unlock Test (₹${test.price || 49}) →`
+                ? `Unlock Test (₹${escHtml(test.price || 49)}) →`
                 : `Select Language & Start →`;
 
             const card = document.createElement("article");
@@ -181,12 +292,12 @@
                     ${priceBadge}
                     ${certBadge}
                 </div>
-                <h3>${test.title}</h3>
-                <p>${test.description || ""}</p>
+                <h3>${escHtml(test.title)}</h3>
+                <p>${escHtml(test.description || "")}</p>
                 <div class="test-chips">
-                    <span>📝 ${test.questionsCount} Qs</span>
-                    <span>⏱️ ${test.durationMinutes} Min</span>
-                    <span>🎯 +${test.marksPerQuestion} / -${test.negativeMarks || 0}</span>
+                    <span>📝 ${escHtml(test.questionsCount)} Qs</span>
+                    <span>⏱️ ${escHtml(test.durationMinutes)} Min</span>
+                    <span>🎯 +${escHtml(test.marksPerQuestion)} / -${escHtml(test.negativeMarks || 0)}</span>
                 </div>
                 <button class="btn btn-primary full-btn" type="button">${ctaText}</button>
             `;
@@ -206,7 +317,7 @@
 
     function openPaidModal(testMeta) {
         $("paidModalTitle").textContent = testMeta.title;
-        $("paidModalPrice").innerHTML = `Is premium test ki fees <strong>₹${testMeta.price || 49}</strong> hai. Payment complete karke apna Unlock / Promo Code neeche enter karein.`;
+        $("paidModalPrice").innerHTML = `Is premium test ki fees <strong>₹${escHtml(testMeta.price || 49)}</strong> hai. Payment complete karke apna Unlock / Promo Code neeche enter karein.`;
         $("payNowLink").href = testMeta.paymentUrl || "#";
         $("unlockCodeInput").value = "";
         $("unlockError").textContent = "";
@@ -290,13 +401,14 @@
 
     function openWarningModal() {
         const t = state.selectedTestMeta;
+        if (!t) return;
         $("warnTestTitle").textContent = t.title;
         $("warnMeta").innerHTML = `
-            <span>${state.selectedLang.toUpperCase()}</span>
-            <span>${t.questionsCount} Questions</span>
-            <span>${t.durationMinutes} Minutes</span>
-            <span>Negative: -${t.negativeMarks || 0}</span>
-            ${t.certificate ? `<span>🏆 Cert ≥ ${t.passPercent || 60}%</span>` : ""}
+            <span>${escHtml((state.selectedLang || "hindi").toUpperCase())}</span>
+            <span>${escHtml(t.questionsCount)} Questions</span>
+            <span>${escHtml(t.durationMinutes)} Minutes</span>
+            <span>Negative: -${escHtml(t.negativeMarks || 0)}</span>
+            ${t.certificate ? `<span>🏆 Cert ≥ ${escHtml(t.passPercent || 60)}%</span>` : ""}
         `;
         $("agreeCheck").checked = false;
         $("startLockedTestBtn").disabled = true;
@@ -316,19 +428,25 @@
                 await document.documentElement.requestFullscreen().catch(() => {});
             }
 
-            const res = await fetch(jsonPath);
+            const res = await fetch(jsonPath, { cache: "no-cache" });
             if (!res.ok) throw new Error(`Test JSON file nahi mili: ${jsonPath}`);
             const data = await res.json();
+
+            if (!Array.isArray(data.questions) || !data.questions.length) {
+                throw new Error("Is test me koi question nahi mila.");
+            }
 
             state.activeTest = data;
             state.currentIndex = 0;
             state.answers = {};
             state.marked = new Set();
             state.warnings = 0;
+            state.lastViolationAt = Date.now();
             state.examActive = true;
             state.secondsLeft = (data.durationMinutes || state.selectedTestMeta.durationMinutes || 10) * 60;
 
             $("warningModal").classList.add("hidden");
+            $("resultView").classList.add("hidden");
             $("examTopTitle").textContent = data.title || state.selectedTestMeta.title;
             updateCheatBadge();
             $("examArena").classList.remove("hidden");
@@ -364,7 +482,7 @@
             btn.className = "option-item";
             if (state.answers[state.currentIndex] === idx) btn.classList.add("selected");
 
-            btn.innerHTML = `<span class="opt-key">${OPTION_KEYS[idx] || idx + 1}</span><span>${opt}</span>`;
+            btn.innerHTML = `<span class="opt-key">${OPTION_KEYS[idx] || idx + 1}</span><span>${escHtml(opt)}</span>`;
             btn.addEventListener("click", () => {
                 state.answers[state.currentIndex] = idx;
                 renderQuestion();
@@ -423,6 +541,11 @@
 
     function triggerCheatViolation(reason) {
         if (!state.examActive) return;
+
+        // Prevent double-penalty when blur + visibilitychange fire together
+        const now = Date.now();
+        if (now - state.lastViolationAt < VIOLATION_COOLDOWN_MS) return;
+        state.lastViolationAt = now;
 
         state.warnings += 1;
         updateCheatBadge();
@@ -526,13 +649,13 @@
             const item = document.createElement("div");
             item.className = "review-item";
             item.innerHTML = `
-                <h4>Q${idx + 1}. ${q.question}</h4>
+                <h4>Q${idx + 1}. ${escHtml(q.question)}</h4>
                 <div class="review-meta" style="color:${color}">
                     <strong>${statusText}</strong> •
-                    Your Answer: ${chosen !== undefined ? q.options[chosen] : "Not Attempted"} •
-                    Correct: <span style="color:#34d399">${q.options[q.answer]}</span>
+                    Your Answer: ${chosen !== undefined ? escHtml(q.options[chosen]) : "Not Attempted"} •
+                    Correct: <span style="color:#34d399">${escHtml(q.options[q.answer])}</span>
                 </div>
-                ${q.explanation ? `<div class="review-exp">💡 ${q.explanation}</div>` : ""}
+                ${q.explanation ? `<div class="review-exp">💡 ${escHtml(q.explanation)}</div>` : ""}
             `;
             reviewList.appendChild(item);
         });
@@ -620,6 +743,7 @@
             if (document.documentElement.requestFullscreen) {
                 await document.documentElement.requestFullscreen().catch(() => {});
             }
+            state.lastViolationAt = Date.now();
             $("cheatOverlay").classList.add("hidden");
         });
 
@@ -692,7 +816,7 @@
         try {
             await loadCatalog();
         } catch (err) {
-            $("folderGrid").innerHTML = `<p class="text-muted">${err.message}</p>`;
+            $("folderGrid").innerHTML = `<p class="text-muted">${escHtml(err.message)}</p>`;
         }
         document.dispatchEvent(new CustomEvent("examora:ready"));
     });
