@@ -1,0 +1,130 @@
+{
+  "title": "UPSC General Studies Mock Test 01",
+  "exam": "UPSC",
+  "language": "English",
+  "durationMinutes": 10,
+  "marksPerQuestion": 2,
+  "negativeMarks": 0.66,
+  "questions": [
+    {
+      "id": 1,
+      "question": "Which Schedule of the Indian Constitution contains provisions relating to the Anti-Defection Law?",
+      "options": [
+        "Eighth Schedule",
+        "Ninth Schedule",
+        "Tenth Schedule",
+        "Eleventh Schedule"
+      ],
+      "answer": 2,
+      "explanation": "The Tenth Schedule was added to the Indian Constitution by the 52nd Constitutional Amendment Act, 1985."
+    },
+    {
+      "id": 2,
+      "question": "Which of the following Articles empowers the President of India to promulgate an Ordinance?",
+      "options": [
+        "Article 110",
+        "Article 123",
+        "Article 213",
+        "Article 356"
+      ],
+      "answer": 1,
+      "explanation": "Under Article 123, the President can promulgate an ordinance when Parliament is not in session (Article 213 grants similar power to Governors)."
+    },
+    {
+      "id": 3,
+      "question": "Where was the First Buddhist Council held?",
+      "options": [
+        "Rajagriha",
+        "Vaishali",
+        "Pataliputra",
+        "Kundalvana"
+      ],
+      "answer": 0,
+      "explanation": "The First Buddhist Council was held at the Saptaparni Cave in Rajagriha under the patronage of King Ajatashatru and presided over by Mahakassapa."
+    },
+    {
+      "id": 4,
+      "question": "The Tropic of Cancer does NOT pass through which of the following Indian states?",
+      "options": [
+        "Gujarat",
+        "Rajasthan",
+        "Odisha",
+        "Tripura"
+      ],
+      "answer": 2,
+      "explanation": "The Tropic of Cancer passes through 8 Indian states: Gujarat, Rajasthan, Madhya Pradesh, Chhattisgarh, Jharkhand, West Bengal, Tripura, and Mizoram — not Odisha."
+    },
+    {
+      "id": 5,
+      "question": "Which Article of the Indian Constitution defines a 'Money Bill'?",
+      "options": [
+        "Article 110",
+        "Article 112",
+        "Article 117",
+        "Article 280"
+      ],
+      "answer": 0,
+      "explanation": "Article 110 defines a Money Bill. The Speaker of the Lok Sabha has the final authority to decide whether a bill is a Money Bill."
+    },
+    {
+      "id": 6,
+      "question": "Who founded the 'Atmiya Sabha' in 1815?",
+      "options": [
+        "Swami Dayananda Saraswati",
+        "Raja Ram Mohan Roy",
+        "Keshab Chandra Sen",
+        "Ishwar Chandra Vidyasagar"
+      ],
+      "answer": 1,
+      "explanation": "Raja Ram Mohan Roy founded the Atmiya Sabha in Calcutta in 1815 to promote monotheism and social reforms."
+    },
+    {
+      "id": 7,
+      "question": "Who determines the 'Repo Rate' in India?",
+      "options": [
+        "Ministry of Finance",
+        "NITI Aayog",
+        "Monetary Policy Committee (MPC) of RBI",
+        "Securities and Exchange Board of India (SEBI)"
+      ],
+      "answer": 2,
+      "explanation": "The 6-member Monetary Policy Committee (MPC) of the Reserve Bank of India (RBI) sets the Repo Rate to manage inflation."
+    },
+    {
+      "id": 8,
+      "question": "Kaziranga National Park in Assam is primarily famous for the conservation of which animal?",
+      "options": [
+        "One-horned Rhinoceros",
+        "Asiatic Lion",
+        "Snow Leopard",
+        "Kashmir Stag (Hangul)"
+      ],
+      "answer": 0,
+      "explanation": "Kaziranga National Park is a UNESCO World Heritage Site and hosts the world's largest population of the Indian one-horned rhinoceros."
+    },
+    {
+      "id": 9,
+      "question": "The Directive Principles of State Policy (DPSP) in the Indian Constitution were borrowed from which country?",
+      "options": [
+        "United States of America",
+        "Canada",
+        "Australia",
+        "Ireland"
+      ],
+      "answer": 3,
+      "explanation": "Part IV (Articles 36 to 51) of the Indian Constitution contains the Directive Principles of State Policy, inspired by the Constitution of Ireland."
+    },
+    {
+      "id": 10,
+      "question": "Which of the following rivers is known as 'Dakshin Ganga'?",
+      "options": [
+        "Krishna",
+        "Godavari",
+        "Kaveri",
+        "Narmada"
+      ],
+      "answer": 1,
+      "explanation": "The Godavari is the longest river in Peninsular India and is called 'Dakshin Ganga' or 'Vridha Ganga' due to its vast size and extent."
+    }
+  ]
+}
