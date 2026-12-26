@@ -1,291 +1,126 @@
 /* =========================================================
-   EXAMORA
-   Premium Page Loading Progress
+   EXAMORA — Page Loading Progress Controller (Upgraded)
    File: js/progress.js
    ========================================================= */
 
-
-/* =========================================================
-   PROGRESS CONTROLLER
-========================================================= */
-
 const ExamoraProgress = (() => {
-
     let progressElement = null;
-
     let progressBar = null;
-
     let progressValue = 0;
-
     let progressTimer = null;
-
-
-    /* =====================================================
-       INITIALIZE
-    ===================================================== */
+    let resetTimer = null;
 
     function init() {
+        progressElement = document.getElementById("pageProgress");
+        if (!progressElement) return false;
 
-        progressElement =
-            document.getElementById(
-                "pageProgress"
-            );
-
-        if (!progressElement) {
-
-            console.warn(
-                "Examora Progress Bar not found."
-            );
-
-            return false;
-
-        }
-
-
-        progressBar =
-            progressElement.querySelector(
-                ".page-progress-bar"
-            );
-
-        if (!progressBar) {
-
-            console.warn(
-                "Progress bar element not found."
-            );
-
-            return false;
-
-        }
-
-
-        return true;
-
+        progressBar = progressElement.querySelector(".page-progress-bar");
+        return Boolean(progressBar);
     }
 
-
-    /* =====================================================
-       START
-    ===================================================== */
+    function applyWidth(value) {
+        progressValue = Math.min(100, Math.max(0, value));
+        progressBar.style.width = `${progressValue}%`;
+        progressElement.setAttribute("aria-valuenow", String(Math.round(progressValue)));
+    }
 
     function start() {
-
         if (!progressElement || !progressBar) {
-
-            if (!init()) {
-                return;
-            }
-
+            if (!init()) return;
         }
 
+        clearInterval(progressTimer);
+        clearTimeout(resetTimer);
 
-        clearInterval(
-            progressTimer
-        );
+        progressElement.classList.remove("complete");
+        progressElement.classList.add("loading");
+        progressElement.setAttribute("aria-hidden", "false");
 
+        applyWidth(12);
 
-        progressValue = 8;
-
-
-        progressElement.classList.remove(
-            "complete"
-        );
-
-        progressElement.classList.add(
-            "loading"
-        );
-
-
-        progressBar.style.width =
-            `${progressValue}%`;
-
-
-        /* Smooth fake progress */
-
-        progressTimer =
-            setInterval(() => {
-
-                if (progressValue >= 88) {
-
-                    clearInterval(
-                        progressTimer
-                    );
-
-                    return;
-
-                }
-
-
-                const remaining =
-                    88 - progressValue;
-
-
-                const increment =
-                    Math.max(
-                        0.5,
-                        remaining * 0.08
-                    );
-
-
-                progressValue +=
-                    increment;
-
-
-                progressBar.style.width =
-                    `${progressValue}%`;
-
-
-            }, 180);
-
+        progressTimer = setInterval(() => {
+            if (progressValue >= 88) {
+                clearInterval(progressTimer);
+                return;
+            }
+            const remaining = 88 - progressValue;
+            const increment = Math.max(0.6, remaining * 0.09);
+            applyWidth(progressValue + increment);
+        }, 160);
     }
-
-
-    /* =====================================================
-       SET PROGRESS
-    ===================================================== */
 
     function set(value) {
-
         if (!progressElement || !progressBar) {
-
-            if (!init()) {
-                return;
-            }
-
+            if (!init()) return;
         }
 
-
-        progressValue =
-            Math.min(
-                100,
-                Math.max(
-                    0,
-                    value
-                )
-            );
-
-
-        progressElement.classList.add(
-            "loading"
-        );
-
-
-        progressElement.classList.remove(
-            "complete"
-        );
-
-
-        progressBar.style.width =
-            `${progressValue}%`;
-
+        clearTimeout(resetTimer);
+        progressElement.classList.add("loading");
+        progressElement.classList.remove("complete");
+        progressElement.setAttribute("aria-hidden", "false");
+        applyWidth(value);
     }
-
-
-    /* =====================================================
-       COMPLETE
-    ===================================================== */
 
     function complete() {
-
         if (!progressElement || !progressBar) {
+            if (!init()) return;
+        }
 
-            if (!init()) {
+        clearInterval(progressTimer);
+        clearTimeout(resetTimer);
+
+        applyWidth(100);
+        progressElement.classList.remove("loading");
+        progressElement.classList.add("complete");
+
+        resetTimer = setTimeout(() => {
+            applyWidth(0);
+            progressElement.classList.remove("complete");
+            progressElement.setAttribute("aria-hidden", "true");
+        }, 420);
+    }
+
+    function bindNavigationLinks() {
+        document.addEventListener("click", (event) => {
+            const link = event.target.closest("a[href]");
+            if (!link) return;
+
+            const href = link.getAttribute("href");
+            if (
+                !href ||
+                href.startsWith("#") ||
+                href.startsWith("javascript:") ||
+                link.target === "_blank" ||
+                link.hasAttribute("download") ||
+                event.ctrlKey ||
+                event.metaKey ||
+                event.shiftKey
+            ) {
                 return;
             }
 
-        }
-
-
-        clearInterval(
-            progressTimer
-        );
-
-
-        progressValue = 100;
-
-
-        progressBar.style.width =
-            "100%";
-
-
-        progressElement.classList.remove(
-            "loading"
-        );
-
-        progressElement.classList.add(
-            "complete"
-        );
-
-
-        setTimeout(() => {
-
-            progressBar.style.width =
-                "0%";
-
-            progressElement.classList.remove(
-                "complete"
-            );
-
-        }, 450);
-
+            start();
+        });
     }
-
-
-    /* =====================================================
-       AUTO PAGE LOADING
-    ===================================================== */
 
     function autoLoad() {
+        if (!init()) return;
 
-        if (!init()) {
-            return;
+        if (document.readyState === "complete") {
+            start();
+            setTimeout(complete, 180);
+        } else {
+            start();
+            window.addEventListener("load", complete, { once: true });
         }
 
-
-        start();
-
-
-        window.addEventListener(
-            "load",
-            () => {
-
-                complete();
-
-            }
-        );
-
+        // Also complete smoothly if Examora components finish after load
+        document.addEventListener("examora:ready", complete, { once: true });
+        bindNavigationLinks();
     }
 
-
-    /* =====================================================
-       PUBLIC API
-    ===================================================== */
-
-    return {
-
-        init,
-
-        start,
-
-        set,
-
-        complete,
-
-        autoLoad
-
-    };
-
+    return { init, start, set, complete, autoLoad };
 })();
 
-
-/* =========================================================
-   START EXAMORA PROGRESS
-========================================================= */
-
-document.addEventListener(
-    "DOMContentLoaded",
-    () => {
-
-        ExamoraProgress.autoLoad();
-
-    }
-);
+window.ExamoraProgress = ExamoraProgress;
+document.addEventListener("DOMContentLoaded", ExamoraProgress.autoLoad);
