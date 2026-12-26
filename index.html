@@ -5,25 +5,25 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
     <meta name="color-scheme" content="dark">
-    <meta name="theme-color" content="#080b12">
+    <meta name="theme-color" content="#060911">
     <meta name="description" content="Examora — Smart Online Learning, Practice Sets & Mock Test Platform.">
 
     <!-- Open Graph (WhatsApp / Telegram / Social Preview) -->
     <meta property="og:title" content="Examora — Online Learning & Mock Test Platform">
     <meta property="og:description" content="Practice topic-wise and full-length mock tests with instant results on Examora.">
     <meta property="og:type" content="website">
-    <meta property="og:image" content="./icons/icon-192.png">
+    <meta property="og:image" content="/icons/icon-192.png">
 
     <!-- PWA Manifest & Mobile App Support -->
-    <link rel="manifest" href="./manifest.json">
+    <link rel="manifest" href="/manifest.json">
     <meta name="mobile-web-app-capable" content="yes">
     <meta name="apple-mobile-web-app-capable" content="yes">
     <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
     <meta name="apple-mobile-web-app-title" content="Examora">
 
     <!-- Icons -->
-    <link rel="icon" type="image/png" sizes="192x192" href="./icons/icon-192.png">
-    <link rel="apple-touch-icon" href="./icons/icon-192.png">
+    <link rel="icon" type="image/png" sizes="192x192" href="/icons/icon-192.png">
+    <link rel="apple-touch-icon" href="/icons/icon-192.png">
 
     <title>Examora — Online Learning &amp; Mock Tests</title>
 
@@ -33,24 +33,24 @@
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
 
     <!-- Global & Progress CSS -->
-    <link rel="stylesheet" href="css/style.css">
-    <link rel="stylesheet" href="css/progress.css">
+    <link rel="stylesheet" href="/css/style.css">
+    <link rel="stylesheet" href="/css/progress.css">
 
     <!-- Component CSS -->
-    <link rel="stylesheet" href="css/header.css">
-    <link rel="stylesheet" href="css/hero.css">
-    <link rel="stylesheet" href="css/category.css">
-    <link rel="stylesheet" href="css/test.css">
-    <link rel="stylesheet" href="css/footer.css">
-    <link rel="stylesheet" href="css/menu.css">
+    <link rel="stylesheet" href="/css/header.css">
+    <link rel="stylesheet" href="/css/hero.css">
+    <link rel="stylesheet" href="/css/category.css">
+    <link rel="stylesheet" href="/css/test.css">
+    <link rel="stylesheet" href="/css/footer.css">
+    <link rel="stylesheet" href="/css/menu.css">
 </head>
 
 <body>
-    <!-- Subtle Ambient Background Glow (styled via CSS) -->
+    <!-- Subtle Ambient Background Glow -->
     <div class="bg-ambient" aria-hidden="true"></div>
 
     <!-- Top Page Progress Bar -->
-    <div id="pageProgress" class="page-progress" aria-hidden="true">
+    <div id="pageProgress" class="page-progress" role="progressbar" aria-label="Page loading" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" aria-hidden="true">
         <div class="page-progress-bar"></div>
     </div>
 
@@ -70,21 +70,22 @@
 
     <!-- Fallback if JS is disabled -->
     <noscript>
-        <div style="padding: 2rem; text-align: center; color: #e2e8f0; background: #080b12;">
+        <div style="padding: 2rem; text-align: center; color: #e2e8f0; background: #060911;">
             Examora ko chalane ke liye apne browser me JavaScript enable karein.
         </div>
     </noscript>
 
     <!-- App Scripts -->
-    <script src="js/progress.js"></script>
-    <script src="js/app.js"></script>
+    <script src="/js/progress.js"></script>
+    <script src="/js/menu.js"></script>
+    <script src="/js/app.js"></script>
 
     <!-- Service Worker -->
     <script>
         if ("serviceWorker" in navigator) {
             window.addEventListener("load", async () => {
                 try {
-                    const registration = await navigator.serviceWorker.register("./sw.js");
+                    const registration = await navigator.serviceWorker.register("/sw.js");
                     console.log("Examora SW registered:", registration.scope);
                 } catch (error) {
                     console.error("Examora SW registration failed:", error);
