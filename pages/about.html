@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="en" class="dark">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+    <meta name="theme-color" content="#060911">
+    <title>About — Examora</title>
+
+    <link rel="manifest" href="/manifest.json">
+    <link rel="icon" type="image/png" href="/icons/icon-192.png">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
+
+    <link rel="stylesheet" href="/css/style.css">
+    <link rel="stylesheet" href="/css/progress.css">
+    <link rel="stylesheet" href="/css/header.css">
+    <link rel="stylesheet" href="/css/menu.css">
+    <link rel="stylesheet" href="/css/footer.css">
+    <link rel="stylesheet" href="/css/pages.css">
+</head>
+<body>
+    <div class="bg-ambient" aria-hidden="true"></div>
+    <div id="pageProgress" class="page-progress" aria-hidden="true"><div class="page-progress-bar"></div></div>
+
+    <div id="header"></div>
+    <div id="menu"></div>
+
+    <main class="app-main page-shell">
+        <div class="container">
+            <div class="about-hero">
+                <span class="section-label">About Examora</span>
+                <h1>Built for Serious <span class="text-gradient">Exam Aspirants</span></h1>
+                <p>
+                    Examora ek modern, fast aur mobile-first online examination platform hai — jahan UPSC, BPSC, SSC, Banking, Railway, JEE aur NEET ke students bina kisi distraction ke real exam-like mock tests practice kar sakte hain.
+                </p>
+            </div>
+
+            <div class="feature-grid">
+                <div class="feature-box glass">
+                    <div class="f-icon">🌐</div>
+                    <h3>Bilingual Tests (Hindi &amp; English)</h3>
+                    <p>Har test ko apni preferred language me dein aur detailed solutions ke saath concepts clear karein.</p>
+                </div>
+
+                <div class="feature-box glass">
+                    <div class="f-icon">🛡️</div>
+                    <h3>Fullscreen Anti-Cheat Mode</h3>
+                    <p>Strict fullscreen lock, tab-switch warning system aur real-time countdown timer se asli exam hall jaisa feel.</p>
+                </div>
+
+                <div class="feature-box glass">
+                    <div class="f-icon">🏆</div>
+                    <h3>Instant HD Digital Certificates</h3>
+                    <p>Selected mock tests pass karne par turant apna verified Examora Certificate PNG download karein.</p>
+                </div>
+
+                <div class="feature-box glass">
+                    <div class="f-icon">📲</div>
+                    <h3>Installable PWA App</h3>
+                    <p>Play Store ke bina seedha home screen par install karein aur fast, app-like experience paayein.</p>
+                </div>
+            </div>
+
+            <div class="text-center">
+                <a href="/tests/tests.html" class="btn btn-primary">Explore All Mock Tests →</a>
+            </div>
+        </div>
+    </main>
+
+    <div id="footer"></div>
+
+    <script src="/js/progress.js"></script>
+    <script src="/js/menu.js"></script>
+    <script src="/js/auth.js"></script>
+    <script>
+        document.addEventListener("DOMContentLoaded", ExamoraAuth.mountShell);
+    </script>
+</body>
+</html>
