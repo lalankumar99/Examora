@@ -1,0 +1,370 @@
+{
+  "title": "Junior Engineer (JE) Electrical Mock Test 01",
+  "exam": "JE",
+  "language": "English",
+  "durationMinutes": 30,
+  "marksPerQuestion": 1,
+  "negativeMarks": 0.25,
+  "questions": [
+    {
+      "id": 1,
+      "question": "What is the SI unit of electrical conductance?",
+      "options": [
+        "Ohm",
+        "Siemens (Mho)",
+        "Henry",
+        "Farad"
+      ],
+      "answer": 1,
+      "explanation": "Conductance (G = 1/R) is the reciprocal of resistance and its SI unit is Siemens (S), also called Mho."
+    },
+    {
+      "id": 2,
+      "question": "Kirchhoff's Current Law (KCL) is based on the law of conservation of:",
+      "options": [
+        "Energy",
+        "Charge",
+        "Momentum",
+        "Mass"
+      ],
+      "answer": 1,
+      "explanation": "KCL states that the algebraic sum of currents at any node is zero, which follows from the conservation of electric charge."
+    },
+    {
+      "id": 3,
+      "question": "Two capacitors of 6 μF and 3 μF are connected in series. What is their equivalent capacitance?",
+      "options": [
+        "2 μF",
+        "4.5 μF",
+        "9 μF",
+        "18 μF"
+      ],
+      "answer": 0,
+      "explanation": "For capacitors in series, Ceq = (C₁ × C₂) / (C₁ + C₂) = (6 × 3) / (6 + 3) = 18 / 9 = 2 μF."
+    },
+    {
+      "id": 4,
+      "question": "What is the Form Factor of a pure sinusoidal AC waveform?",
+      "options": [
+        "0.707",
+        "1.11",
+        "1.414",
+        "1.57"
+      ],
+      "answer": 1,
+      "explanation": "Form Factor = RMS value / Average value = (0.707 Vm) / (0.637 Vm) ≈ 1.11."
+    },
+    {
+      "id": 5,
+      "question": "At resonance in a series RLC circuit, what is the power factor of the circuit?",
+      "options": [
+        "Zero",
+        "0.5 lagging",
+        "0.5 leading",
+        "Unity (1)"
+      ],
+      "answer": 3,
+      "explanation": "At series resonance, XL = XC, so the circuit behaves purely resistively (Z = R) with a unity power factor."
+    },
+    {
+      "id": 6,
+      "question": "Why is the iron core of a power transformer laminated?",
+      "options": [
+        "To reduce hysteresis loss",
+        "To reduce eddy current loss",
+        "To reduce copper loss",
+        "To reduce dielectric loss"
+      ],
+      "answer": 1,
+      "explanation": "Laminating the core increases the resistance of eddy current paths, significantly reducing eddy current loss."
+    },
+    {
+      "id": 7,
+      "question": "A Buchholz relay is used for the protection of:",
+      "options": [
+        "Alternators",
+        "Transmission lines",
+        "Oil-immersed power transformers",
+        "Induction motors"
+      ],
+      "answer": 2,
+      "explanation": "Buchholz relay is a gas-actuated relay mounted between the main tank and conservator of oil-immersed transformers to detect internal faults."
+    },
+    {
+      "id": 8,
+      "question": "What is the synchronous speed of a 4-pole, 50 Hz three-phase induction motor?",
+      "options": [
+        "750 RPM",
+        "1000 RPM",
+        "1500 RPM",
+        "3000 RPM"
+      ],
+      "answer": 2,
+      "explanation": "Synchronous speed Ns = (120 × f) / P = (120 × 50) / 4 = 1500 RPM."
+    },
+    {
+      "id": 9,
+      "question": "In a DC generator, what is the main function of the commutator?",
+      "options": [
+        "Converts DC to AC",
+        "Converts induced AC in armature to DC at terminals",
+        "Steps up the output voltage",
+        "Reduces armature reaction"
+      ],
+      "answer": 1,
+      "explanation": "The commutator acts as a mechanical rectifier, converting alternating current induced in the armature coils into unidirectional DC."
+    },
+    {
+      "id": 10,
+      "question": "Which DC motor has the highest starting torque and is widely used in electric traction and cranes?",
+      "options": [
+        "DC Shunt motor",
+        "DC Series motor",
+        "Cumulative compound motor",
+        "Differential compound motor"
+      ],
+      "answer": 1,
+      "explanation": "In a DC series motor, torque is proportional to Ia² before saturation, giving it a very high starting torque ideal for traction."
+    },
+    {
+      "id": 11,
+      "question": "What is the value of slip (s) of a three-phase induction motor at standstill (starting)?",
+      "options": [
+        "0",
+        "0.05",
+        "0.5",
+        "1"
+      ],
+      "answer": 3,
+      "explanation": "Slip s = (Ns - N) / Ns. At standstill, rotor speed N = 0, so s = Ns / Ns = 1."
+    },
+    {
+      "id": 12,
+      "question": "The open-circuit (no-load) test on a transformer is performed primarily to determine:",
+      "options": [
+        "Full-load copper loss",
+        "Core (iron) loss",
+        "Equivalent leakage impedance",
+        "Temperature rise"
+      ],
+      "answer": 1,
+      "explanation": "The open-circuit test is conducted at rated voltage and frequency to measure no-load core (iron) loss and shunt branch parameters."
+    },
+    {
+      "id": 13,
+      "question": "Which material is commonly used for making low-rating fuse wire?",
+      "options": [
+        "Tungsten",
+        "Nichrome",
+        "Tin-lead alloy",
+        "Carbon"
+      ],
+      "answer": 2,
+      "explanation": "Tin-lead alloy has a low melting point and low ohmic loss, making it suitable for standard fuse wires."
+    },
+    {
+      "id": 14,
+      "question": "Due to the skin effect in AC transmission lines, the current tends to concentrate:",
+      "options": [
+        "At the center of the conductor",
+        "Near the outer surface of the conductor",
+        "Uniformly across the cross-section",
+        "Only inside the insulation"
+      ],
+      "answer": 1,
+      "explanation": "Skin effect increases the effective AC resistance by crowding alternating current near the outer surface of the conductor."
+    },
+    {
+      "id": 15,
+      "question": "The Ferranti effect in a long transmission line occurs under:",
+      "options": [
+        "Heavy lagging load",
+        "Short-circuit condition",
+        "No-load or light-load condition",
+        "Unity power factor full load"
+      ],
+      "answer": 2,
+      "explanation": "Under no-load or light-load, line charging current causes the receiving-end voltage to become higher than the sending-end voltage."
+    },
+    {
+      "id": 16,
+      "question": "A Megger is primarily used to measure:",
+      "options": [
+        "Very low resistance",
+        "Medium resistance",
+        "Insulation (very high) resistance",
+        "Self-inductance"
+      ],
+      "answer": 2,
+      "explanation": "A Megger applies a high DC test voltage to measure insulation resistance in Megaohms (MΩ)."
+    },
+    {
+      "id": 17,
+      "question": "A PMMC (Permanent Magnet Moving Coil) instrument can be used to measure:",
+      "options": [
+        "DC only",
+        "AC only",
+        "Both AC and DC",
+        "High-frequency AC only"
+      ],
+      "answer": 0,
+      "explanation": "PMMC instruments deflect proportional to average current, which is zero for pure AC, so they measure DC only."
+    },
+    {
+      "id": 18,
+      "question": "To extend the current range of an ammeter, a low-resistance shunt is connected:",
+      "options": [
+        "In series with the meter",
+        "In parallel with the meter",
+        "Across the supply only",
+        "In series with the load"
+      ],
+      "answer": 1,
+      "explanation": "A low-value shunt resistor is connected in parallel with the ammeter to bypass excess current safely."
+    },
+    {
+      "id": 19,
+      "question": "In a balanced 3-phase star (Y) connected system, the relation between line voltage (VL) and phase voltage (Vph) is:",
+      "options": [
+        "VL = Vph",
+        "VL = √3 Vph",
+        "VL = Vph / √3",
+        "VL = 3 Vph"
+      ],
+      "answer": 1,
+      "explanation": "In a balanced star connection, line current equals phase current (IL = Iph) and line voltage is √3 times phase voltage (VL = √3 Vph)."
+    },
+    {
+      "id": 20,
+      "question": "What is the maximum theoretical efficiency of an ideal full-wave bridge rectifier?",
+      "options": [
+        "40.6%",
+        "50%",
+        "81.2%",
+        "95%"
+      ],
+      "answer": 2,
+      "explanation": "An ideal full-wave rectifier has a maximum rectification efficiency of 81.2% (double that of a half-wave rectifier, 40.6%)."
+    },
+    {
+      "id": 21,
+      "question": "A Zener diode is mainly used as a:",
+      "options": [
+        "Power rectifier",
+        "Signal amplifier",
+        "Voltage regulator",
+        "Oscillator"
+      ],
+      "answer": 2,
+      "explanation": "Operating in the reverse breakdown region, a Zener diode maintains a nearly constant voltage across the load."
+    },
+    {
+      "id": 22,
+      "question": "What is the binary equivalent of the decimal number 13?",
+      "options": [
+        "1011",
+        "1100",
+        "1101",
+        "1110"
+      ],
+      "answer": 2,
+      "explanation": "13 = 8 + 4 + 0 + 1 = 1×2³ + 1×2² + 0×2¹ + 1×2⁰ = (1101)₂."
+    },
+    {
+      "id": 23,
+      "question": "Which logic gate gives a HIGH (1) output only when all of its inputs are HIGH (1)?",
+      "options": [
+        "OR gate",
+        "AND gate",
+        "NAND gate",
+        "XOR gate"
+      ],
+      "answer": 1,
+      "explanation": "An AND gate outputs 1 only when every input is 1; otherwise its output is 0."
+    },
+    {
+      "id": 24,
+      "question": "What is the power factor of a purely inductive AC circuit?",
+      "options": [
+        "Unity",
+        "Zero leading",
+        "Zero lagging",
+        "0.8 lagging"
+      ],
+      "answer": 2,
+      "explanation": "In a purely inductive circuit, current lags voltage by 90°, so power factor cos(90°) = 0 lagging."
+    },
+    {
+      "id": 25,
+      "question": "What is the SI unit of magnetic flux density (B)?",
+      "options": [
+        "Weber",
+        "Tesla",
+        "Henry",
+        "Ampere-turn"
+      ],
+      "answer": 1,
+      "explanation": "Magnetic flux density B = Φ / A is measured in Webers per square meter (Wb/m²), known as Tesla (T)."
+    },
+    {
+      "id": 26,
+      "question": "In a standard two-winding transformer, the primary and secondary windings are coupled:",
+      "options": [
+        "Electrically only",
+        "Magnetically",
+        "Mechanically",
+        "Capacitively"
+      ],
+      "answer": 1,
+      "explanation": "In a two-winding transformer, the primary and secondary are electrically isolated and coupled magnetically through mutual flux."
+    },
+    {
+      "id": 27,
+      "question": "What is the purpose of a conservator tank in a power transformer?",
+      "options": [
+        "To cool the windings directly",
+        "To accommodate expansion and contraction of transformer oil",
+        "To reduce hysteresis loss",
+        "To increase secondary voltage"
+      ],
+      "answer": 1,
+      "explanation": "The conservator provides space for transformer oil to expand when heated and contract when cooled, preventing moisture entry."
+    },
+    {
+      "id": 28,
+      "question": "Two 10 Ω resistors are connected in parallel, and this combination is connected in series with a 5 Ω resistor. What is the total equivalent resistance?",
+      "options": [
+        "5 Ω",
+        "10 Ω",
+        "15 Ω",
+        "25 Ω"
+      ],
+      "answer": 1,
+      "explanation": "Parallel of two 10 Ω resistors = 10 / 2 = 5 Ω. Adding 5 Ω in series gives 5 + 5 = 10 Ω."
+    },
+    {
+      "id": 29,
+      "question": "Which of the following power plants generally has the lowest running (operating) cost?",
+      "options": [
+        "Thermal power plant",
+        "Diesel power plant",
+        "Hydroelectric power plant",
+        "Gas turbine power plant"
+      ],
+      "answer": 2,
+      "explanation": "Hydroelectric plants use free flowing water with no fuel cost, giving them the lowest operating cost among conventional plants."
+    },
+    {
+      "id": 30,
+      "question": "According to the Maximum Power Transfer Theorem for DC circuits, maximum power is delivered to the load when load resistance (RL) is:",
+      "options": [
+        "Zero",
+        "Half of source resistance",
+        "Equal to source (Thevenin) resistance",
+        "Twice the source resistance"
+      ],
+      "answer": 2,
+      "explanation": "Maximum power is transferred from a DC source to a load when RL = Rth (source internal resistance)."
+    }
+  ]
+}
