@@ -210,7 +210,7 @@
     {
       "_add_new_exam_below": "Naya Exam add karne ke liye is 'je' object ke closing } ke baad comma (,) laga kar naya { ... } block paste karein",
       "id": "je",
-      "name": "Junior Engineer (JE)",
+      "name": "Junior Engineer (JE) Electrical",
       "subtitle": "SSC JE, RRB JE & State JE Electrical Mock Tests",
       "icon": "⚡",
       "tests": [
@@ -228,7 +228,22 @@
           "price": 0,
           "certificate": true,
           "passPercent": 60
+        },
+        {
+          "id": "2",
+          "title": "Junior Engineer (JE) Reasoning Mock Test 02",
+          "description": "SSC JE & RRB JE General Intelligence & Reasoning (Series, Coding, Clock, Syllogism).",
+          "questionsCount": 30,
+          "durationMinutes": 25,
+          "marksPerQuestion": 1,
+          "negativeMarks": 0.25,
+          "languages": ["hindi"],
+          "isPaid": false,
+          "price": 0,
+          "certificate": true,
+          "passPercent": 60
         }
+
       ]
     }
   ]
