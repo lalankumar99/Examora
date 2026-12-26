@@ -40,7 +40,7 @@
                 <div class="section-header">
                     <span class="section-label">Exam Library</span>
                     <h1 class="section-title">Select Your <span class="text-gradient">Exam Folder</span></h1>
-                    <p class="section-description">Kisi bhi exam folder par click karein aur uske saare mock tests dekhein.</p>
+                    <p class="section-description">Kisi bhi exam folder par click karein aur uske saare Free, Paid aur Certificate tests dekhein.</p>
                 </div>
                 <div id="folderGrid" class="folder-grid"></div>
             </section>
@@ -57,7 +57,7 @@
                 <div id="examTestGrid" class="exam-test-grid"></div>
             </section>
 
-            <!-- VIEW 4: RESULT & SOLUTION REVIEW -->
+            <!-- VIEW 4: RESULT, CERTIFICATE & SOLUTION REVIEW -->
             <section id="resultView" class="hub-view hidden">
                 <div class="result-card glass">
                     <span class="section-label">Test Completed</span>
@@ -87,6 +87,17 @@
                         </div>
                     </div>
 
+                    <!-- Certificate Claim Section -->
+                    <div id="certClaimBox" class="cert-claim-box hidden">
+                        <h3 id="certClaimTitle">🏆 Congratulations! Certificate Unlocked</h3>
+                        <p id="certClaimDesc">Apna poora naam likhein aur Examora HD Digital Certificate download karein.</p>
+                        <div id="certInputWrap" class="cert-input-row">
+                            <input id="certNameInput" type="text" placeholder="Enter your full name..." maxlength="48">
+                            <button id="downloadCertBtn" class="btn btn-primary" type="button">Download Certificate</button>
+                        </div>
+                        <p id="certStatusMsg" class="unlock-error" style="margin-top:8px;"></p>
+                    </div>
+
                     <div class="result-actions">
                         <button id="retakeTestBtn" class="btn btn-primary" type="button">Retake Test</button>
                         <button id="backToHubBtn" class="btn btn-outline" type="button">Back to Tests</button>
@@ -101,6 +112,28 @@
     </main>
 
     <div id="footer"></div>
+
+    <!-- MODAL 0: PAID TEST UNLOCK -->
+    <div id="paidModal" class="exam-modal hidden" role="dialog" aria-modal="true">
+        <div class="modal-card glass">
+            <div class="lock-icon warn" aria-hidden="true">👑</div>
+            <span class="section-label">Premium Test</span>
+            <h2 id="paidModalTitle">Unlock Paid Test</h2>
+            <p id="paidModalPrice" class="modal-sub">Is premium mock test ko unlock karne ke liye payment karein aur apna Unlock Code enter karein.</p>
+
+            <a id="payNowLink" href="#" target="_blank" rel="noopener noreferrer" class="btn btn-primary full-btn">
+                Pay Now &amp; Get Unlock Code →
+            </a>
+
+            <div class="unlock-box">
+                <input id="unlockCodeInput" type="text" placeholder="Enter Unlock Code" autocomplete="off">
+                <button id="verifyUnlockBtn" class="btn btn-secondary" type="button">Unlock</button>
+            </div>
+            <div id="unlockError" class="unlock-error"></div>
+
+            <button id="closePaidModal" class="modal-cancel" type="button">Cancel</button>
+        </div>
+    </div>
 
     <!-- MODAL 1: LANGUAGE PICKER -->
     <div id="langModal" class="exam-modal hidden" role="dialog" aria-modal="true">
@@ -123,7 +156,7 @@
                 Fair aur distraction-free examination ke liye <strong>Examora PWA App</strong> install karna zaroori hai. Browser me direct test allowed nahi hai.
             </p>
             <button id="installPwaBtn" class="btn btn-primary full-btn" type="button">Install Examora App</button>
-            <div id="pwaInstallHint" class="pwa-steps">
+            <div class="pwa-steps">
                 <strong>Manual Install Kaise Karein:</strong>
                 <p>Chrome menu (⋮) → <b>Install App / Add to Home Screen</b> par tap karein, phir Home Screen se Examora app khol kar test dein.</p>
             </div>
@@ -220,6 +253,7 @@
 
     <script src="/js/progress.js"></script>
     <script src="/js/menu.js"></script>
+    <script src="/js/certificate.js"></script>
     <script src="/js/exam-engine.js"></script>
     <script>
         if ("serviceWorker" in navigator) {
