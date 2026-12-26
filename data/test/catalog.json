@@ -1,6 +1,7 @@
 {
   "platform": "Examora",
-  "version": "2.0",
+  "version": "2.1",
+  "_guide": "IMPORTANT: JSON file me // comment mat likhna warna file load nahi hogi. Naya Exam jodne ke liye sabse neeche 'je' wale block ke baad comma (,) laga kar naya { ... } paste karein. Naya Test jodne ke liye kisi bhi exam ke 'tests' array me last } ke baad comma (,) laga kar naya test block paste karein.",
   "exams": [
     {
       "id": "upsc",
@@ -12,8 +13,8 @@
           "id": "1",
           "title": "UPSC General Studies Mock Test 01",
           "description": "Polity, History, Geography aur Current Affairs par aadharit practice set.",
-          "questionsCount": 10,
-          "durationMinutes": 10,
+          "questionsCount": 50,
+          "durationMinutes": 45,
           "marksPerQuestion": 2,
           "negativeMarks": 0.66,
           "languages": ["hindi", "english"],
@@ -170,11 +171,11 @@
           "id": "1",
           "title": "JEE Physics & Maths Practice Set 01",
           "description": "Mechanics, Electrostatics aur Calculus ke selected numericals.",
-          "questionsCount": 25,
-          "durationMinutes": 30,
+          "questionsCount": 30,
+          "durationMinutes": 60,
           "marksPerQuestion": 4,
           "negativeMarks": 1,
-          "languages": ["hindi", "english"],
+          "languages": ["english"],
           "isPaid": true,
           "price": 49,
           "paymentUrl": "https://rzp.io/l/examora-jee-01",
@@ -199,6 +200,30 @@
           "marksPerQuestion": 4,
           "negativeMarks": 1,
           "languages": ["hindi", "english"],
+          "isPaid": false,
+          "price": 0,
+          "certificate": true,
+          "passPercent": 60
+        }
+      ]
+    },
+    {
+      "_add_new_exam_below": "Naya Exam add karne ke liye is 'je' object ke closing } ke baad comma (,) laga kar naya { ... } block paste karein",
+      "id": "je",
+      "name": "Junior Engineer (JE)",
+      "subtitle": "SSC JE, RRB JE & State JE Electrical Mock Tests",
+      "icon": "⚡",
+      "tests": [
+        {
+          "_add_new_test_below": "Is exam me Test 02 add karne ke liye is } ke baad comma (,) laga kar naya test object paste karein",
+          "id": "1",
+          "title": "Junior Engineer (JE) Electrical Mock Test 01",
+          "description": "Basic Electrical, Machines, Power Systems, Measurements & Electronics.",
+          "questionsCount": 30,
+          "durationMinutes": 30,
+          "marksPerQuestion": 1,
+          "negativeMarks": 0.25,
+          "languages": ["english"],
           "isPaid": false,
           "price": 0,
           "certificate": true,
