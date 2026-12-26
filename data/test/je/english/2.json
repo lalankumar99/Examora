@@ -1,0 +1,370 @@
+{
+  "title": "Junior Engineer (JE) Reasoning Mock Test 02",
+  "exam": "JE",
+  "language": "English",
+  "durationMinutes": 25,
+  "marksPerQuestion": 1,
+  "negativeMarks": 0.25,
+  "questions": [
+    {
+      "id": 1,
+      "question": "Find the next term in the number series: 4, 9, 19, 39, 79, ?",
+      "options": [
+        "149",
+        "155",
+        "159",
+        "161"
+      ],
+      "answer": 2,
+      "explanation": "The pattern is (×2 + 1): 4×2+1=9, 9×2+1=19, 19×2+1=39, 39×2+1=79, so 79×2+1 = 159."
+    },
+    {
+      "id": 2,
+      "question": "Complete the series: 2, 6, 12, 20, 30, ?",
+      "options": [
+        "38",
+        "40",
+        "42",
+        "44"
+      ],
+      "answer": 2,
+      "explanation": "Successive differences are +4, +6, +8, +10; the next difference is +12, so 30 + 12 = 42."
+    },
+    {
+      "id": 3,
+      "question": "Find the next letter in the series: B, E, H, K, N, ?",
+      "options": [
+        "P",
+        "Q",
+        "R",
+        "S"
+      ],
+      "answer": 1,
+      "explanation": "Each letter moves forward by +3 positions: B(2), E(5), H(8), K(11), N(14), so 14 + 3 = 17, which is Q."
+    },
+    {
+      "id": 4,
+      "question": "In a certain code language, CAT = 24 and DOG = 26. How will BAT be coded?",
+      "options": [
+        "21",
+        "22",
+        "23",
+        "25"
+      ],
+      "answer": 2,
+      "explanation": "Sum of alphabetical positions: C(3)+A(1)+T(20)=24; D(4)+O(15)+G(7)=26; therefore B(2)+A(1)+T(20) = 23."
+    },
+    {
+      "id": 5,
+      "question": "If ROAD is coded as URDG in a certain language, how will SWAN be coded?",
+      "options": [
+        "VZDQ",
+        "UXCP",
+        "VZDR",
+        "WYEQ"
+      ],
+      "answer": 0,
+      "explanation": "Each letter is shifted forward by +3: S+3=V, W+3=Z, A+3=D, N+3=Q ⇒ VZDQ."
+    },
+    {
+      "id": 6,
+      "question": "Choose the related number: 8 : 64 :: 11 : ?",
+      "options": [
+        "110",
+        "121",
+        "132",
+        "144"
+      ],
+      "answer": 1,
+      "explanation": "The second number is the square of the first: 8² = 64, so 11² = 121."
+    },
+    {
+      "id": 7,
+      "question": "Choose the related word: Doctor : Hospital :: Teacher : ?",
+      "options": [
+        "Court",
+        "School",
+        "Factory",
+        "Laboratory"
+      ],
+      "answer": 1,
+      "explanation": "Just as a Doctor works in a Hospital, a Teacher works in a School."
+    },
+    {
+      "id": 8,
+      "question": "Find the odd number out from the following:",
+      "options": [
+        "16",
+        "25",
+        "36",
+        "48"
+      ],
+      "answer": 3,
+      "explanation": "16 (4²), 25 (5²), and 36 (6²) are perfect squares, whereas 48 is not a perfect square."
+    },
+    {
+      "id": 9,
+      "question": "Find the odd one out from the following:",
+      "options": [
+        "Copper",
+        "Iron",
+        "Aluminium",
+        "Plastic"
+      ],
+      "answer": 3,
+      "explanation": "Copper, Iron, and Aluminium are metals and electrical conductors, whereas Plastic is a non-metal (insulator)."
+    },
+    {
+      "id": 10,
+      "question": "Rahul walks 6 km North, then turns right and walks 8 km. How far is he from his starting point?",
+      "options": [
+        "10 km",
+        "12 km",
+        "14 km",
+        "8 km"
+      ],
+      "answer": 0,
+      "explanation": "By the Pythagoras theorem, shortest distance = √(6² + 8²) = √(36 + 64) = √100 = 10 km."
+    },
+    {
+      "id": 11,
+      "question": "If South-East becomes North and North-East becomes West, what will West become?",
+      "options": [
+        "North-East",
+        "South-East",
+        "South-West",
+        "North-West"
+      ],
+      "answer": 1,
+      "explanation": "Each direction rotates 135° anticlockwise. Rotating West by 135° anticlockwise gives South-East."
+    },
+    {
+      "id": 12,
+      "question": "Pointing to a photograph, Amit said, 'He is the son of the only son of my father.' How is the boy in the photograph related to Amit?",
+      "options": [
+        "Brother",
+        "Nephew",
+        "Son",
+        "Cousin"
+      ],
+      "answer": 2,
+      "explanation": "The only son of Amit's father is Amit himself, so that person's son is Amit's Son."
+    },
+    {
+      "id": 13,
+      "question": "A is the sister of B. C is the mother of B. D is the father of C. How is A related to D?",
+      "options": [
+        "Daughter",
+        "Granddaughter",
+        "Grandmother",
+        "Sister"
+      ],
+      "answer": 1,
+      "explanation": "C is A's mother and D is C's father (A's maternal grandfather). Since A is female, A is D's Granddaughter."
+    },
+    {
+      "id": 14,
+      "question": "In a row, Mohan is 12th from the left and 18th from the right. How many total students are in the row?",
+      "options": [
+        "28",
+        "29",
+        "30",
+        "31"
+      ],
+      "answer": 1,
+      "explanation": "Total students = (Left rank + Right rank) - 1 = (12 + 18) - 1 = 29."
+    },
+    {
+      "id": 15,
+      "question": "In a class of 40 students, Priya ranks 15th from the top. What is her rank from the bottom?",
+      "options": [
+        "24th",
+        "25th",
+        "26th",
+        "27th"
+      ],
+      "answer": 2,
+      "explanation": "Rank from bottom = Total - Rank from top + 1 = 40 - 15 + 1 = 26th."
+    },
+    {
+      "id": 16,
+      "question": "If '+' means '×', '×' means '-', '-' means '÷', and '÷' means '+', what is the value of 12 - 4 ÷ 6 + 2 × 5?",
+      "options": [
+        "8",
+        "10",
+        "12",
+        "15"
+      ],
+      "answer": 1,
+      "explanation": "Replacing symbols: 12 ÷ 4 + 6 × 2 - 5 = 3 + 12 - 5 = 10."
+    },
+    {
+      "id": 17,
+      "question": "Find the missing number: 3, 7, 15, 31, 63, ?",
+      "options": [
+        "125",
+        "126",
+        "127",
+        "129"
+      ],
+      "answer": 2,
+      "explanation": "The pattern is (×2 + 1): 63 × 2 + 1 = 127."
+    },
+    {
+      "id": 18,
+      "question": "What is the angle between the hour hand and the minute hand of a clock at 3:30?",
+      "options": [
+        "60°",
+        "75°",
+        "85°",
+        "90°"
+      ],
+      "answer": 1,
+      "explanation": "Angle = |30H - 5.5M| = |30(3) - 5.5(30)| = |90 - 165| = 75°."
+    },
+    {
+      "id": 19,
+      "question": "If 1st January of an ordinary (non-leap) year is a Monday, what day of the week will 31st December of the same year be?",
+      "options": [
+        "Sunday",
+        "Monday",
+        "Tuesday",
+        "Wednesday"
+      ],
+      "answer": 1,
+      "explanation": "An ordinary year always begins and ends on the same day of the week, so 31st December will also be Monday."
+    },
+    {
+      "id": 20,
+      "question": "Statements: All pens are books. All books are papers. Conclusions: I. All pens are papers. II. Some papers are pens.",
+      "options": [
+        "Only Conclusion I follows",
+        "Only Conclusion II follows",
+        "Both Conclusions I and II follow",
+        "Neither I nor II follows"
+      ],
+      "answer": 2,
+      "explanation": "Since Pens ⊂ Books ⊂ Papers, all pens are papers and some papers are definitely pens. Both conclusions follow."
+    },
+    {
+      "id": 21,
+      "question": "If a clock shows the actual time as 4:20, what time will it show in a mirror?",
+      "options": [
+        "7:40",
+        "7:20",
+        "8:40",
+        "6:40"
+      ],
+      "answer": 0,
+      "explanation": "Mirror time = 11:60 - 4:20 = 7:40."
+    },
+    {
+      "id": 22,
+      "question": "Select the related letters: ACE : FHJ :: KMO : ?",
+      "options": [
+        "PQR",
+        "PRT",
+        "QSU",
+        "ORS"
+      ],
+      "answer": 1,
+      "explanation": "Each letter shifts forward by +5: K+5=P, M+5=R, O+5=T ⇒ PRT."
+    },
+    {
+      "id": 23,
+      "question": "In a standard dice, which number lies on the face opposite to 2?",
+      "options": [
+        "3",
+        "4",
+        "5",
+        "6"
+      ],
+      "answer": 2,
+      "explanation": "In a standard dice, opposite faces always sum to 7. Therefore, opposite to 2 is 7 - 2 = 5."
+    },
+    {
+      "id": 24,
+      "question": "Which Venn diagram relationship best represents 'Fruit, Apple, Carrot'?",
+      "options": [
+        "All three concentric inside one another",
+        "Apple inside Fruit, and Carrot separate",
+        "All three completely separate",
+        "All three partially overlapping"
+      ],
+      "answer": 1,
+      "explanation": "All Apples are Fruits, whereas Carrot is a vegetable and stays separate."
+    },
+    {
+      "id": 25,
+      "question": "Choose the related number: 5 : 125 :: 7 : ?",
+      "options": [
+        "49",
+        "243",
+        "343",
+        "512"
+      ],
+      "answer": 2,
+      "explanation": "The second term is the cube of the first: 5³ = 125, so 7³ = 343."
+    },
+    {
+      "id": 26,
+      "question": "In the English alphabet, which letter is 6th to the right of the 10th letter from the left?",
+      "options": [
+        "O",
+        "P",
+        "Q",
+        "R"
+      ],
+      "answer": 1,
+      "explanation": "Position from the left = 10 + 6 = 16th letter, which is P."
+    },
+    {
+      "id": 27,
+      "question": "Arrange the following words in a meaningful sequence: 1. Seed, 2. Plant, 3. Tree, 4. Fruit, 5. Flower",
+      "options": [
+        "1, 2, 3, 4, 5",
+        "1, 2, 3, 5, 4",
+        "2, 1, 3, 5, 4",
+        "1, 3, 2, 5, 4"
+      ],
+      "answer": 1,
+      "explanation": "Logical natural order: Seed (1) → Plant (2) → Tree (3) → Flower (5) → Fruit (4)."
+    },
+    {
+      "id": 28,
+      "question": "A father's age is 3 times his son's age. If the sum of their ages is 48 years, what is the son's age?",
+      "options": [
+        "10 years",
+        "12 years",
+        "14 years",
+        "16 years"
+      ],
+      "answer": 1,
+      "explanation": "Let son's age = x, father's age = 3x. Then x + 3x = 48 ⇒ 4x = 48 ⇒ x = 12 years."
+    },
+    {
+      "id": 29,
+      "question": "Find the next term in the series: 1, 8, 27, 64, 125, ?",
+      "options": [
+        "196",
+        "216",
+        "225",
+        "256"
+      ],
+      "answer": 1,
+      "explanation": "This is the series of cubes of natural numbers: 1³, 2³, 3³, 4³, 5³, so the next term is 6³ = 216."
+    },
+    {
+      "id": 30,
+      "question": "If PEN is coded as QFO in a certain language, how will BOOK be coded?",
+      "options": [
+        "CPPL",
+        "CQQL",
+        "DPPL",
+        "CNNK"
+      ],
+      "answer": 0,
+      "explanation": "Each letter is shifted forward by +1: B+1=C, O+1=P, O+1=P, K+1=L ⇒ CPPL."
+    }
+  ]
+}
