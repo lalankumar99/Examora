@@ -1,142 +1,155 @@
 <!-- components/test.html -->
-
-<section class="test-section">
-
+<section class="test-section" id="testsSection">
     <div class="section-container">
 
         <!-- Section Header -->
         <div class="section-header">
-
-            <span class="section-label">
-                Latest Tests
-            </span>
-
-            <h2>
-                Practice Tests
-            </h2>
-
-            <p>
-                अपनी तैयारी को test करें और अपनी performance improve करें।
-            </p>
-
+            <span class="section-label">Latest Tests</span>
+            <h2>Practice <span class="text-gradient">Tests</span></h2>
+            <p>अपनी तैयारी को test करें और अपनी performance improve करें।</p>
         </div>
 
         <!-- Test List -->
-        <div class="test-grid">
+        <div class="test-grid" id="testGrid">
 
-            <!-- Test Card -->
-            <article class="test-card">
-
+            <!-- Test Card 1 -->
+            <article class="test-card" data-category="upsc" data-test-src="/test/upsc/1.json">
                 <div class="test-card-header">
                     <span class="test-category">UPSC</span>
                     <span class="test-status">Free</span>
                 </div>
 
                 <div class="test-card-body">
-
                     <h3>UPSC General Studies Mock Test</h3>
-
-                    <p>
-                        General Studies की practice के लिए online mock test।
-                    </p>
+                    <p>General Studies की practice के लिए online mock test।</p>
 
                     <div class="test-info">
-                        <span>📝 50 Questions</span>
-                        <span>⏱️ 30 Minutes</span>
+                        <span>
+                            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                                <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z" />
+                                <polyline points="14 2 14 8 20 8" />
+                                <line x1="9" y1="13" x2="15" y2="13" />
+                                <line x1="9" y1="17" x2="13" y2="17" />
+                            </svg>
+                            50 Questions
+                        </span>
+                        <span>
+                            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                                <circle cx="12" cy="12" r="10" />
+                                <polyline points="12 6 12 12 16 14" />
+                            </svg>
+                            30 Minutes
+                        </span>
                     </div>
-
                 </div>
 
                 <div class="test-card-footer">
-
-                    <a href="../tests/test.html?id=upsc-gs-01">
-                        Start Test →
+                    <a href="/tests/test.html?src=/test/upsc/1.json">
+                        <span>Start Test</span>
+                        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                            <line x1="5" y1="12" x2="19" y2="12" />
+                            <polyline points="12 5 19 12 12 19" />
+                        </svg>
                     </a>
-
                 </div>
-
             </article>
 
-
-            <!-- Test Card -->
-            <article class="test-card">
-
+            <!-- Test Card 2 -->
+            <article class="test-card" data-category="bpsc" data-test-src="/test/bseb-physics/1.json">
                 <div class="test-card-header">
                     <span class="test-category">BPSC</span>
                     <span class="test-status">Free</span>
                 </div>
 
                 <div class="test-card-body">
-
                     <h3>Class XII PHYSICS</h3>
-
-                    <p>
-                        Bihar Examination Board Patna 
-                    </p>
+                    <p>Bihar Examination Board Patna</p>
 
                     <div class="test-info">
-                        <span>📝 10 Questions</span>
-                        <span>⏱️ 5 Minutes</span>
+                        <span>
+                            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                                <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z" />
+                                <polyline points="14 2 14 8 20 8" />
+                                <line x1="9" y1="13" x2="15" y2="13" />
+                                <line x1="9" y1="17" x2="13" y2="17" />
+                            </svg>
+                            10 Questions
+                        </span>
+                        <span>
+                            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                                <circle cx="12" cy="12" r="10" />
+                                <polyline points="12 6 12 12 16 14" />
+                            </svg>
+                            5 Minutes
+                        </span>
                     </div>
-
                 </div>
 
                 <div class="test-card-footer">
-
                     <a href="physics.html">
-                        Start Test →
+                        <span>Start Test</span>
+                        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                            <line x1="5" y1="12" x2="19" y2="12" />
+                            <polyline points="12 5 19 12 12 19" />
+                        </svg>
                     </a>
-
                 </div>
-
             </article>
 
-
-            <!-- Test Card -->
-            <article class="test-card">
-
+            <!-- Test Card 3 -->
+            <article class="test-card" data-category="ssc" data-test-src="/test/ssc/1.json">
                 <div class="test-card-header">
                     <span class="test-category">SSC</span>
                     <span class="test-status">Free</span>
                 </div>
 
                 <div class="test-card-body">
-
                     <h3>SSC Reasoning Practice Test</h3>
-
-                    <p>
-                        SSC examinations के लिए Reasoning practice test।
-                    </p>
+                    <p>SSC examinations के लिए Reasoning practice test।</p>
 
                     <div class="test-info">
-                        <span>📝 30 Questions</span>
-                        <span>⏱️ 20 Minutes</span>
+                        <span>
+                            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                                <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z" />
+                                <polyline points="14 2 14 8 20 8" />
+                                <line x1="9" y1="13" x2="15" y2="13" />
+                                <line x1="9" y1="17" x2="13" y2="17" />
+                            </svg>
+                            30 Questions
+                        </span>
+                        <span>
+                            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                                <circle cx="12" cy="12" r="10" />
+                                <polyline points="12 6 12 12 16 14" />
+                            </svg>
+                            20 Minutes
+                        </span>
                     </div>
-
                 </div>
 
                 <div class="test-card-footer">
-
-                    <a href="../tests/test.html?id=ssc-reasoning-01">
-                        Start Test →
+                    <a href="/tests/test.html?src=/test/ssc/1.json">
+                        <span>Start Test</span>
+                        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                            <line x1="5" y1="12" x2="19" y2="12" />
+                            <polyline points="12 5 19 12 12 19" />
+                        </svg>
                     </a>
-
                 </div>
-
             </article>
-
 
         </div>
 
         <!-- View All -->
         <div class="section-action">
-
-            <a href="../tests/tests.html">
-                View All Tests →
+            <a href="/tests/tests.html">
+                <span>View All Tests</span>
+                <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <line x1="5" y1="12" x2="19" y2="12" />
+                    <polyline points="12 5 19 12 12 19" />
+                </svg>
             </a>
-
         </div>
 
     </div>
-
 </section>
