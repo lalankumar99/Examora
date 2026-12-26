@@ -1,4 +1,6 @@
 {
+  "platform": "Examora",
+  "version": "2.0",
   "exams": [
     {
       "id": "upsc",
@@ -10,11 +12,31 @@
           "id": "1",
           "title": "UPSC General Studies Mock Test 01",
           "description": "Polity, History, Geography aur Current Affairs par aadharit practice set.",
-          "questionsCount": 50,
-          "durationMinutes": 30,
+          "questionsCount": 10,
+          "durationMinutes": 10,
           "marksPerQuestion": 2,
           "negativeMarks": 0.66,
-          "languages": ["hindi", "english"]
+          "languages": ["hindi", "english"],
+          "isPaid": false,
+          "price": 0,
+          "certificate": true,
+          "passPercent": 60
+        },
+        {
+          "id": "2",
+          "title": "UPSC Prelims Full Grand Test 02",
+          "description": "High-level UPSC Prelims simulation with instant verified certificate.",
+          "questionsCount": 50,
+          "durationMinutes": 45,
+          "marksPerQuestion": 2,
+          "negativeMarks": 0.66,
+          "languages": ["hindi", "english"],
+          "isPaid": true,
+          "price": 49,
+          "paymentUrl": "https://rzp.io/l/examora-upsc-02",
+          "unlockCode": "UPSC49",
+          "certificate": true,
+          "passPercent": 60
         }
       ]
     },
@@ -27,12 +49,32 @@
         {
           "id": "1",
           "title": "BPSC Prelims Practice Set 01",
-          "description": "Bihar Special GK aur General Studies full mock test.",
-          "questionsCount": 50,
-          "durationMinutes": 30,
+          "description": "Bihar Special GK aur General Studies mock test.",
+          "questionsCount": 30,
+          "durationMinutes": 25,
           "marksPerQuestion": 1,
           "negativeMarks": 0.33,
-          "languages": ["hindi", "english"]
+          "languages": ["hindi", "english"],
+          "isPaid": false,
+          "price": 0,
+          "certificate": true,
+          "passPercent": 60
+        },
+        {
+          "id": "2",
+          "title": "BPSC 71st Grand Mock Test 02",
+          "description": "Complete exam-pattern Bihar GK + GS premium test with certificate.",
+          "questionsCount": 50,
+          "durationMinutes": 40,
+          "marksPerQuestion": 1,
+          "negativeMarks": 0.33,
+          "languages": ["hindi", "english"],
+          "isPaid": true,
+          "price": 29,
+          "paymentUrl": "https://rzp.io/l/examora-bpsc-02",
+          "unlockCode": "BPSC29",
+          "certificate": true,
+          "passPercent": 60
         }
       ]
     },
@@ -50,7 +92,27 @@
           "durationMinutes": 20,
           "marksPerQuestion": 2,
           "negativeMarks": 0.5,
-          "languages": ["hindi", "english"]
+          "languages": ["hindi", "english"],
+          "isPaid": false,
+          "price": 0,
+          "certificate": false,
+          "passPercent": 0
+        },
+        {
+          "id": "2",
+          "title": "SSC CGL Tier-1 Premium Mock 02",
+          "description": "Timed speed test with score analytics aur Examora certificate.",
+          "questionsCount": 50,
+          "durationMinutes": 35,
+          "marksPerQuestion": 2,
+          "negativeMarks": 0.5,
+          "languages": ["hindi", "english"],
+          "isPaid": true,
+          "price": 29,
+          "paymentUrl": "https://rzp.io/l/examora-ssc-02",
+          "unlockCode": "SSC29",
+          "certificate": true,
+          "passPercent": 60
         }
       ]
     },
@@ -68,7 +130,11 @@
           "durationMinutes": 20,
           "marksPerQuestion": 1,
           "negativeMarks": 0.25,
-          "languages": ["hindi", "english"]
+          "languages": ["hindi", "english"],
+          "isPaid": false,
+          "price": 0,
+          "certificate": true,
+          "passPercent": 60
         }
       ]
     },
@@ -86,7 +152,11 @@
           "durationMinutes": 20,
           "marksPerQuestion": 1,
           "negativeMarks": 0.33,
-          "languages": ["hindi", "english"]
+          "languages": ["hindi", "english"],
+          "isPaid": false,
+          "price": 0,
+          "certificate": false,
+          "passPercent": 0
         }
       ]
     },
@@ -104,7 +174,13 @@
           "durationMinutes": 30,
           "marksPerQuestion": 4,
           "negativeMarks": 1,
-          "languages": ["hindi", "english"]
+          "languages": ["hindi", "english"],
+          "isPaid": true,
+          "price": 49,
+          "paymentUrl": "https://rzp.io/l/examora-jee-01",
+          "unlockCode": "JEE49",
+          "certificate": true,
+          "passPercent": 60
         }
       ]
     },
@@ -122,7 +198,11 @@
           "durationMinutes": 25,
           "marksPerQuestion": 4,
           "negativeMarks": 1,
-          "languages": ["hindi", "english"]
+          "languages": ["hindi", "english"],
+          "isPaid": false,
+          "price": 0,
+          "certificate": true,
+          "passPercent": 60
         }
       ]
     }
