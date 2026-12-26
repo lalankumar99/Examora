@@ -20,7 +20,7 @@
           Unlock hone ke baad "Device Lock" -> "Generate Hash" se
           apna secret PIN hash bana kar yahan paste kar dein.
     */
-    const ADMIN_PIN_HASH = "e38f865d67f5e16c63d76d040717a175d954848c448f3f433818426611c86246";
+    const ADMIN_PIN_HASH = "25615e11445b4ccfd45ecb3a1bb9efc211e6b8618e8699ab9cab6845c4dada6e";
 
     /* 3. SECRET_PEPPER:
           Ye EXACT wahi hona chahiye jo js/promo-validator.js me hai!
