@@ -1,0 +1,58 @@
+{
+  "exams": [
+    {
+      "id": "upsc",
+      "name": "UPSC",
+      "subtitle": "Civil Services & General Studies",
+      "icon": "🇮🇳",
+      "tests": [
+        {
+          "id": "1",
+          "title": "UPSC General Studies Mock Test 01",
+          "description": "Polity, History, Geography aur Current Affairs par aadharit practice set.",
+          "questionsCount": 10,
+          "durationMinutes": 10,
+          "marksPerQuestion": 2,
+          "negativeMarks": 0.66,
+          "languages": ["hindi", "english"]
+        }
+      ]
+    },
+    {
+      "id": "bpsc",
+      "name": "BPSC",
+      "subtitle": "Bihar Government Exams",
+      "icon": "📚",
+      "tests": [
+        {
+          "id": "1",
+          "title": "BPSC Prelims Practice Set 01",
+          "description": "Bihar Special GK aur General Studies mock test.",
+          "questionsCount": 10,
+          "durationMinutes": 10,
+          "marksPerQuestion": 1,
+          "negativeMarks": 0.33,
+          "languages": ["hindi", "english"]
+        }
+      ]
+    },
+    {
+      "id": "ssc",
+      "name": "SSC",
+      "subtitle": "Staff Selection Commission",
+      "icon": "📝",
+      "tests": [
+        {
+          "id": "1",
+          "title": "SSC Reasoning & GK Set 01",
+          "description": "SSC CGL / CHSL ke liye important practice questions.",
+          "questionsCount": 10,
+          "durationMinutes": 10,
+          "marksPerQuestion": 2,
+          "negativeMarks": 0.5,
+          "languages": ["hindi", "english"]
+        }
+      ]
+    }
+  ]
+}
