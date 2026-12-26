@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="en" class="dark">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+    <meta name="theme-color" content="#060911">
+    <title>Profile — Examora</title>
+
+    <link rel="manifest" href="/manifest.json">
+    <link rel="icon" type="image/png" href="/icons/icon-192.png">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
+
+    <link rel="stylesheet" href="/css/style.css">
+    <link rel="stylesheet" href="/css/progress.css">
+    <link rel="stylesheet" href="/css/header.css">
+    <link rel="stylesheet" href="/css/menu.css">
+    <link rel="stylesheet" href="/css/footer.css">
+    <link rel="stylesheet" href="/css/pages.css">
+</head>
+<body>
+    <div class="bg-ambient" aria-hidden="true"></div>
+    <div id="pageProgress" class="page-progress" aria-hidden="true"><div class="page-progress-bar"></div></div>
+
+    <div id="header"></div>
+    <div id="menu"></div>
+
+    <main class="app-main page-shell">
+        <div class="container">
+            <section class="profile-card glass">
+                <div class="profile-top">
+                    <div id="avatarCircle" class="avatar-circle">EX</div>
+                    <div class="profile-meta">
+                        <h1 id="profileName">Student</h1>
+                        <p id="profileEmail">Not logged in</p>
+                    </div>
+                </div>
+
+                <div class="profile-stats">
+                    <div class="p-stat">
+                        <strong id="statTarget">—</strong>
+                        <span>Target Exam</span>
+                    </div>
+                    <div class="p-stat">
+                        <strong id="statUnlocked">0</strong>
+                        <span>Unlocked Paid Tests</span>
+                    </div>
+                    <div class="p-stat">
+                        <strong id="statPwa">Browser</strong>
+                        <span>App Mode</span>
+                    </div>
+                    <div class="p-stat">
+                        <strong id="statJoined">—</strong>
+                        <span>Member Since</span>
+                    </div>
+                </div>
+
+                <div class="profile-actions">
+                    <a href="/tests/tests.html" class="btn btn-primary">Explore Mock Tests →</a>
+                    <button id="logoutBtn" type="button" class="btn btn-outline">Logout</button>
+                </div>
+            </section>
+        </div>
+    </main>
+
+    <div id="footer"></div>
+
+    <script src="/js/progress.js"></script>
+    <script src="/js/menu.js"></script>
+    <script src="/js/auth.js"></script>
+    <script>
+        document.addEventListener("DOMContentLoaded", () => {
+            ExamoraAuth.mountShell();
+            const user = ExamoraAuth.getCurrentUser();
+            if (!user) {
+                window.location.href = "/pages/login.html";
+                return;
+            }
+
+            const initials = user.name.split(" ").map((w) => w[0]).join("").slice(0, 2).toUpperCase();
+            document.getElementById("avatarCircle").textContent = initials || "EX";
+            document.getElementById("profileName").textContent = user.name;
+            document.getElementById("profileEmail").textContent = user.email;
+            document.getElementById("statTarget").textContent = user.targetExam || "UPSC";
+            document.getElementById("statJoined").textContent = user.joinedAt || "2026";
+
+            const unlocked = JSON.parse(localStorage.getItem("examora_unlocked_tests") || "[]");
+            document.getElementById("statUnlocked").textContent = unlocked.length;
+
+            const isPwa = window.matchMedia("(display-mode: standalone)").matches || window.navigator.standalone === true;
+            document.getElementById("statPwa").textContent = isPwa ? "PWA Installed ✓" : "Browser Mode";
+
+            document.getElementById("logoutBtn").addEventListener("click", ExamoraAuth.logout);
+        });
+    </script>
+</body>
+</html>
