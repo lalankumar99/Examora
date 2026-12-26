@@ -1,7 +1,7 @@
 {
   "platform": "Examora",
   "version": "2.1",
-  "_guide": "IMPORTANT: JSON file me // comment mat likhna warna file load nahi hogi. Naya Exam jodne ke liye sabse neeche 'je' wale block ke baad comma (,) laga kar naya { ... } paste karein. Naya Test jodne ke liye kisi bhi exam ke 'tests' array me last } ke baad comma (,) laga kar naya test block paste karein.",
+  "_निर्देश": "ध्यान दें: JSON फ़ाइल में // कमेंट न लिखें वरना साइट लोड नहीं होगी। नया Exam जोड़ने के लिए सबसे नीचे 'je' ब्लॉक के बंद होने वाले } के बाद कॉमा (,) लगाकर नया { ... } ब्लॉक पेस्ट करें। नया Test जोड़ने के लिए किसी भी exam के 'tests' के आखिरी } के बाद कॉमा (,) लगाकर नया टेस्ट जोड़ें।",
   "exams": [
     {
       "id": "upsc",
@@ -12,7 +12,7 @@
         {
           "id": "1",
           "title": "UPSC General Studies Mock Test 01",
-          "description": "Polity, History, Geography aur Current Affairs par aadharit practice set.",
+          "description": "Polity, History, Geography और Current Affairs पर आधारित प्रैक्टिस सेट।",
           "questionsCount": 50,
           "durationMinutes": 45,
           "marksPerQuestion": 2,
@@ -50,7 +50,7 @@
         {
           "id": "1",
           "title": "BPSC Prelims Practice Set 01",
-          "description": "Bihar Special GK aur General Studies mock test.",
+          "description": "बिहार स्पेशल GK और सामान्य अध्ययन (GS) मॉक टेस्ट।",
           "questionsCount": 30,
           "durationMinutes": 25,
           "marksPerQuestion": 1,
@@ -88,7 +88,7 @@
         {
           "id": "1",
           "title": "SSC Reasoning & GK Set 01",
-          "description": "SSC CGL / CHSL / GD ke liye important practice questions.",
+          "description": "SSC CGL / CHSL / GD के लिए महत्वपूर्ण प्रैक्टिस प्रश्न।",
           "questionsCount": 30,
           "durationMinutes": 20,
           "marksPerQuestion": 2,
@@ -102,7 +102,7 @@
         {
           "id": "2",
           "title": "SSC CGL Tier-1 Premium Mock 02",
-          "description": "Timed speed test with score analytics aur Examora certificate.",
+          "description": "Timed speed test with score analytics और Examora सर्टिफिकेट।",
           "questionsCount": 50,
           "durationMinutes": 35,
           "marksPerQuestion": 2,
@@ -126,7 +126,7 @@
         {
           "id": "1",
           "title": "Banking Aptitude & Reasoning Set 01",
-          "description": "Quantitative Aptitude, Reasoning aur Banking Awareness mock test.",
+          "description": "Quantitative Aptitude, Reasoning और Banking Awareness मॉक टेस्ट।",
           "questionsCount": 30,
           "durationMinutes": 20,
           "marksPerQuestion": 1,
@@ -148,7 +148,7 @@
         {
           "id": "1",
           "title": "RRB General Science & GK Set 01",
-          "description": "Railway NTPC aur Group D ke liye PYQ-based practice set.",
+          "description": "Railway NTPC और Group D के लिए PYQ आधारित प्रैक्टिस सेट।",
           "questionsCount": 30,
           "durationMinutes": 20,
           "marksPerQuestion": 1,
@@ -170,7 +170,7 @@
         {
           "id": "1",
           "title": "JEE Physics & Maths Practice Set 01",
-          "description": "Mechanics, Electrostatics aur Calculus ke selected numericals.",
+          "description": "Mechanics, Electrostatics और Calculus के चुने हुए प्रश्न।",
           "questionsCount": 30,
           "durationMinutes": 60,
           "marksPerQuestion": 4,
@@ -194,7 +194,7 @@
         {
           "id": "1",
           "title": "NEET Biology & Physics Set 01",
-          "description": "NCERT-based high-yield MCQs for NEET UG preparation.",
+          "description": "NEET UG की तैयारी के लिए NCERT आधारित महत्वपूर्ण प्रश्न।",
           "questionsCount": 30,
           "durationMinutes": 25,
           "marksPerQuestion": 4,
@@ -208,17 +208,16 @@
       ]
     },
     {
-      "_add_new_exam_below": "Naya Exam add karne ke liye is 'je' object ke closing } ke baad comma (,) laga kar naya { ... } block paste karein",
+      "_नया_एग्जाम_कहाँ_जोड़ें": "नया Exam जोड़ने के लिए इस 'je' ब्लॉक के सबसे आखिरी } के बाद कॉमा (,) लगाकर नया { ... } ब्लॉक नीचे पेस्ट करें",
       "id": "je",
       "name": "Junior Engineer (JE) Electrical",
       "subtitle": "SSC JE, RRB JE & State JE Electrical Mock Tests",
       "icon": "⚡",
       "tests": [
         {
-          "_add_new_test_below": "Is exam me Test 02 add karne ke liye is } ke baad comma (,) laga kar naya test object paste karein",
           "id": "1",
           "title": "Junior Engineer (JE) Electrical Mock Test 01",
-          "description": "Basic Electrical, Machines, Power Systems, Measurements & Electronics.",
+          "description": "Basic Electrical, Machines, Power Systems, Measurements और Electronics.",
           "questionsCount": 30,
           "durationMinutes": 30,
           "marksPerQuestion": 1,
@@ -230,9 +229,10 @@
           "passPercent": 60
         },
         {
+          "_नया_टेस्ट_कहाँ_जोड़ें": "इस exam में Test 03 जोड़ने के लिए इस ब्लॉक के } के बाद कॉमा (,) लगाकर नया टेस्ट पेस्ट करें",
           "id": "2",
           "title": "Junior Engineer (JE) Reasoning Mock Test 02",
-          "description": "SSC JE & RRB JE General Intelligence & Reasoning (Series, Coding, Clock, Syllogism).",
+          "description": "SSC JE और RRB JE General Intelligence & Reasoning (Series, Coding, Clock, Syllogism).",
           "questionsCount": 30,
           "durationMinutes": 25,
           "marksPerQuestion": 1,
@@ -243,7 +243,6 @@
           "certificate": true,
           "passPercent": 60
         }
-
       ]
     }
   ]
