@@ -1,5 +1,5 @@
 /* =========================================================
-   EXAMORA — Design System & Global Stylesheet
+   EXAMORA — Design System & Global Stylesheet (Upgraded)
    File: css/style.css
    Theme: Modern Dark SaaS / EdTech UI
    ========================================================= */
@@ -11,9 +11,10 @@
     /* Brand Colors */
     --primary: #3b82f6;
     --primary-dark: #2563eb;
-    --primary-glow: rgba(59, 130, 246, 0.35);
+    --primary-glow: rgba(59, 130, 246, 0.4);
     --secondary: #06b6d4;
-    --secondary-glow: rgba(6, 182, 212, 0.25);
+    --secondary-glow: rgba(6, 182, 212, 0.3);
+    --accent: #8b5cf6;
 
     /* Semantic / Status Colors */
     --success: #10b981;
@@ -22,9 +23,9 @@
 
     /* Background & Surfaces */
     --background: #060911;
-    --surface: #0f1624;
-    --surface-light: #1a2333;
-    --surface-glass: rgba(15, 22, 36, 0.75);
+    --surface: #0e1525;
+    --surface-light: #182235;
+    --surface-glass: rgba(14, 21, 37, 0.72);
 
     /* Text Colors */
     --text: #f8fafc;
@@ -33,20 +34,24 @@
 
     /* Borders & Dividers */
     --border: rgba(255, 255, 255, 0.08);
-    --border-hover: rgba(59, 130, 246, 0.45);
+    --border-bright: rgba(255, 255, 255, 0.14);
+    --border-hover: rgba(59, 130, 246, 0.5);
 
     /* Gradients */
     --gradient-primary: linear-gradient(135deg, var(--primary) 0%, var(--secondary) 100%);
-    --gradient-surface: linear-gradient(180deg, rgba(255, 255, 255, 0.03) 0%, rgba(255, 255, 255, 0) 100%);
+    --gradient-accent: linear-gradient(135deg, var(--primary) 0%, var(--accent) 55%, var(--secondary) 100%);
+    --gradient-surface: linear-gradient(180deg, rgba(255, 255, 255, 0.045) 0%, rgba(255, 255, 255, 0.005) 100%);
 
     /* Shadows */
-    --shadow-sm: 0 2px 8px -2px rgba(0, 0, 0, 0.4);
-    --shadow-md: 0 8px 24px -4px rgba(0, 0, 0, 0.5);
-    --shadow-lg: 0 16px 40px -8px rgba(0, 0, 0, 0.6);
-    --shadow-glow: 0 8px 25px -4px var(--primary-glow);
+    --shadow-sm: 0 2px 10px -2px rgba(0, 0, 0, 0.45);
+    --shadow-md: 0 12px 30px -6px rgba(0, 0, 0, 0.55);
+    --shadow-lg: 0 22px 48px -10px rgba(0, 0, 0, 0.65);
+    --shadow-glow: 0 10px 28px -6px var(--primary-glow);
+    --inner-highlight: inset 0 1px 0 rgba(255, 255, 255, 0.07);
 
     /* Typography */
     --font-sans: 'Inter', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+    --font-display: 'Plus Jakarta Sans', var(--font-sans);
 
     /* Spacing Scale */
     --space-xs: 0.25rem;   /* 4px */
@@ -57,9 +62,9 @@
     --space-xxl: 4.5rem;   /* 72px */
 
     /* Border Radius */
-    --radius-sm: 8px;
-    --radius-md: 14px;
-    --radius-lg: 20px;
+    --radius-sm: 10px;
+    --radius-md: 16px;
+    --radius-lg: 22px;
     --radius-xl: 28px;
     --radius-full: 9999px;
 
@@ -67,8 +72,8 @@
     --container-width: 1200px;
 
     /* Smooth Transitions */
-    --transition-fast: 0.18s cubic-bezier(0.4, 0, 0.2, 1);
-    --transition: 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    --transition-fast: 0.18s cubic-bezier(0.22, 1, 0.36, 1);
+    --transition: 0.32s cubic-bezier(0.22, 1, 0.36, 1);
 }
 
 /* =========================
@@ -80,6 +85,7 @@
     margin: 0;
     padding: 0;
     box-sizing: border-box;
+    -webkit-tap-highlight-color: transparent;
 }
 
 html {
@@ -90,10 +96,10 @@ html {
 
 body {
     min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    position: relative;
     background-color: var(--background);
-    background-image: 
-        radial-gradient(circle at 15% 0%, rgba(59, 130, 246, 0.08), transparent 35%),
-        radial-gradient(circle at 85% 20%, rgba(6, 182, 212, 0.06), transparent 35%);
     color: var(--text);
     font-family: var(--font-sans);
     font-size: 1rem;
@@ -103,14 +109,44 @@ body {
     -moz-osx-font-smoothing: grayscale;
 }
 
+/* Ambient Aurora & Subtle Grid Layer (from index.html) */
+.bg-ambient {
+    position: fixed;
+    inset: 0;
+    z-index: 0;
+    pointer-events: none;
+    background-image:
+        radial-gradient(600px circle at 12% 4%, rgba(59, 130, 246, 0.14), transparent 55%),
+        radial-gradient(520px circle at 88% 14%, rgba(6, 182, 212, 0.11), transparent 55%),
+        radial-gradient(480px circle at 50% 85%, rgba(139, 92, 246, 0.07), transparent 60%),
+        linear-gradient(rgba(255, 255, 255, 0.022) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(255, 255, 255, 0.022) 1px, transparent 1px);
+    background-size: auto, auto, auto, 44px 44px, 44px 44px;
+    mask-image: linear-gradient(180deg, rgba(0, 0, 0, 0.95) 0%, rgba(0, 0, 0, 0.45) 65%, transparent 100%);
+    -webkit-mask-image: linear-gradient(180deg, rgba(0, 0, 0, 0.95) 0%, rgba(0, 0, 0, 0.45) 65%, transparent 100%);
+}
+
+.app-main {
+    flex: 1;
+    position: relative;
+    z-index: 1;
+}
+
+#header,
+#footer {
+    position: relative;
+    z-index: 2;
+}
+
 /* =========================
    3. BASE ELEMENTS
 ========================= */
 h1, h2, h3, h4, h5, h6 {
+    font-family: var(--font-display);
     color: var(--text);
     font-weight: 700;
-    line-height: 1.25;
-    letter-spacing: -0.02em;
+    line-height: 1.2;
+    letter-spacing: -0.025em;
 }
 
 p {
@@ -141,19 +177,28 @@ textarea,
 select {
     font: inherit;
     color: var(--text);
-    background: var(--surface);
+    background: rgba(14, 21, 37, 0.85);
     border: 1px solid var(--border);
     border-radius: var(--radius-sm);
     padding: 0.75rem 1rem;
-    transition: border-color var(--transition-fast), box-shadow var(--transition-fast);
+    transition:
+        border-color var(--transition-fast),
+        box-shadow var(--transition-fast),
+        background var(--transition-fast);
+}
+
+input::placeholder,
+textarea::placeholder {
+    color: var(--text-muted);
 }
 
 input:focus,
 textarea:focus,
 select:focus {
     outline: none;
+    background: var(--surface);
     border-color: var(--primary);
-    box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.2);
+    box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.22);
 }
 
 img,
@@ -193,27 +238,29 @@ svg {
     margin-bottom: var(--space-md);
     padding: 6px 14px;
     background: rgba(6, 182, 212, 0.1);
-    border: 1px solid rgba(6, 182, 212, 0.25);
+    border: 1px solid rgba(6, 182, 212, 0.28);
     border-radius: var(--radius-full);
+    box-shadow: 0 0 18px rgba(6, 182, 212, 0.12);
     color: var(--secondary);
-    font-size: 0.8125rem;
-    font-weight: 600;
+    font-family: var(--font-display);
+    font-size: 0.78rem;
+    font-weight: 700;
     text-transform: uppercase;
-    letter-spacing: 0.08em;
+    letter-spacing: 0.09em;
 }
 
 .section-title {
     margin-bottom: var(--space-md);
-    font-size: clamp(1.85rem, 4vw, 2.75rem);
+    font-size: clamp(1.85rem, 4vw, 2.85rem);
     font-weight: 800;
-    line-height: 1.15;
+    line-height: 1.12;
 }
 
 .section-description {
-    max-width: 620px;
+    max-width: 600px;
     margin-inline: auto;
     color: var(--text-muted);
-    font-size: clamp(1rem, 1.5vw, 1.125rem);
+    font-size: clamp(0.98rem, 1.5vw, 1.1rem);
 }
 
 /* =========================
@@ -240,44 +287,51 @@ svg {
    7. CARDS
 ========================= */
 .card {
-    background: var(--surface);
+    position: relative;
+    background: var(--surface-glass);
     background-image: var(--gradient-surface);
     border: 1px solid var(--border);
     border-radius: var(--radius-md);
     padding: var(--space-lg);
-    box-shadow: var(--shadow-sm);
-    backdrop-filter: blur(12px);
-    transition: 
+    box-shadow: var(--shadow-sm), var(--inner-highlight);
+    backdrop-filter: blur(14px);
+    -webkit-backdrop-filter: blur(14px);
+    transition:
         transform var(--transition),
         border-color var(--transition),
-        box-shadow var(--transition);
+        box-shadow var(--transition),
+        background var(--transition);
 }
 
 .card:hover {
-    transform: translateY(-5px);
+    transform: translateY(-6px);
     border-color: var(--border-hover);
-    box-shadow: var(--shadow-md), 0 0 25px rgba(59, 130, 246, 0.12);
+    box-shadow: var(--shadow-md), 0 0 30px rgba(59, 130, 246, 0.14), var(--inner-highlight);
 }
 
 /* =========================
    8. BUTTONS
 ========================= */
 .btn {
+    position: relative;
+    overflow: hidden;
     display: inline-flex;
     align-items: center;
     justify-content: center;
     gap: var(--space-sm);
     min-height: 44px;
-    padding: 0.65rem 1.35rem;
+    padding: 0.7rem 1.4rem;
     border-radius: var(--radius-sm);
-    font-size: 0.95rem;
+    font-family: var(--font-display);
+    font-size: 0.94rem;
     font-weight: 600;
     letter-spacing: 0.01em;
-    transition: 
+    transition:
         transform var(--transition-fast),
         background var(--transition-fast),
         box-shadow var(--transition-fast),
-        border-color var(--transition-fast);
+        border-color var(--transition-fast),
+        filter var(--transition-fast);
 }
 
 .btn:hover {
@@ -285,44 +339,59 @@ svg {
 }
 
 .btn:active {
-    transform: translateY(0);
+    transform: translateY(0) scale(0.98);
 }
 
 .btn-primary {
     background: var(--gradient-primary);
     color: #ffffff;
-    box-shadow: var(--shadow-glow);
+    box-shadow: var(--shadow-glow), inset 0 1px 0 rgba(255, 255, 255, 0.25);
+}
+
+.btn-primary::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(120deg, transparent 20%, rgba(255, 255, 255, 0.22) 50%, transparent 80%);
+    transform: translateX(-120%);
+    transition: transform 0.6s ease;
 }
 
 .btn-primary:hover {
-    box-shadow: 0 10px 28px -4px rgba(59, 130, 246, 0.55);
+    box-shadow: 0 12px 30px -4px rgba(59, 130, 246, 0.58), inset 0 1px 0 rgba(255, 255, 255, 0.3);
     filter: brightness(1.06);
+}
+
+.btn-primary:hover::after {
+    transform: translateX(120%);
 }
 
 .btn-secondary {
     background: var(--surface-light);
     color: var(--text);
     border: 1px solid var(--border);
+    box-shadow: var(--inner-highlight);
 }
 
 .btn-secondary:hover {
-    background: rgba(255, 255, 255, 0.08);
-    border-color: rgba(255, 255, 255, 0.2);
+    background: rgba(255, 255, 255, 0.09);
+    border-color: var(--border-bright);
 }
 
 .btn-outline {
-    background: transparent;
+    background: rgba(255, 255, 255, 0.02);
     color: var(--text);
-    border: 1px solid var(--border);
+    border: 1px solid var(--border-bright);
 }
 
 .btn-outline:hover {
     border-color: var(--primary);
-    background: rgba(59, 130, 246, 0.08);
+    background: rgba(59, 130, 246, 0.1);
+    box-shadow: 0 0 18px rgba(59, 130, 246, 0.16);
 }
 
 /* =========================
-   9. UTILITY CLASSES
+   9. UTILITY & LOADING HELPERS
 ========================= */
 .hidden {
     display: none !important;
@@ -345,9 +414,42 @@ svg {
 
 .glass {
     background: var(--surface-glass);
-    backdrop-filter: blur(16px);
-    -webkit-backdrop-filter: blur(16px);
+    backdrop-filter: blur(18px);
+    -webkit-backdrop-filter: blur(18px);
     border: 1px solid var(--border);
+    box-shadow: var(--inner-highlight);
+}
+
+/* Shimmer Skeleton (for JSON test loading states) */
+.skeleton {
+    position: relative;
+    overflow: hidden;
+    background: var(--surface-light);
+    border-radius: var(--radius-sm);
+}
+
+.skeleton::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.06), transparent);
+    animation: shimmer 1.4s infinite;
+}
+
+@keyframes shimmer {
+    0% { transform: translateX(-100%); }
+    100% { transform: translateX(100%); }
+}
+
+@keyframes fadeUp {
+    from {
+        opacity: 0;
+        transform: translateY(14px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
 }
 
 /* =========================
