@@ -1,0 +1,370 @@
+{
+  "title": "BPSC Prelims Practice Set 01",
+  "exam": "BPSC",
+  "language": "English",
+  "durationMinutes": 25,
+  "marksPerQuestion": 1,
+  "negativeMarks": 0.33,
+  "questions": [
+    {
+      "id": 1,
+      "question": "On which date is Bihar Diwas celebrated every year?",
+      "options": [
+        "15 March",
+        "22 March",
+        "1 April",
+        "26 January"
+      ],
+      "answer": 1,
+      "explanation": "Bihar was carved out of the Bengal Presidency on 22 March 1912, which is why Bihar Diwas is celebrated annually on 22 March."
+    },
+    {
+      "id": 2,
+      "question": "Who invited Mahatma Gandhi to Bihar for the Champaran Satyagraha (1917)?",
+      "options": [
+        "Dr. Rajendra Prasad",
+        "Raj Kumar Shukla",
+        "Anugrah Narayan Sinha",
+        "Jayaprakash Narayan"
+      ],
+      "answer": 1,
+      "explanation": "Indigo farmer Raj Kumar Shukla met Mahatma Gandhi at the 1916 Lucknow Congress session and persuaded him to visit Champaran."
+    },
+    {
+      "id": 3,
+      "question": "Which Gupta ruler founded the ancient Nalanda University?",
+      "options": [
+        "Samudragupta",
+        "Chandragupta II",
+        "Kumaragupta I",
+        "Skandagupta"
+      ],
+      "answer": 2,
+      "explanation": "Nalanda Mahavihara (University) was founded by Gupta emperor Kumaragupta I in the 5th century CE."
+    },
+    {
+      "id": 4,
+      "question": "Which of the following rivers is known as the 'Sorrow of Bihar'?",
+      "options": [
+        "Gandak",
+        "Son",
+        "Kosi",
+        "Punpun"
+      ],
+      "answer": 2,
+      "explanation": "The Kosi River is called the 'Sorrow of Bihar' because of its frequent course shifts and devastating floods in North Bihar."
+    },
+    {
+      "id": 5,
+      "question": "Which Pala ruler established the Vikramshila University?",
+      "options": [
+        "Gopala",
+        "Dharmapala",
+        "Devapala",
+        "Mahipala"
+      ],
+      "answer": 1,
+      "explanation": "Pala emperor Dharmapala founded Vikramshila University in the 8th century CE in present-day Bhagalpur, Bihar."
+    },
+    {
+      "id": 6,
+      "question": "Who led the Revolt of 1857 in Bihar (Jagdishpur)?",
+      "options": [
+        "Tatya Tope",
+        "Babu Kunwar Singh",
+        "Pir Ali",
+        "Mangal Pandey"
+      ],
+      "answer": 1,
+      "explanation": "Babu Kunwar Singh, the zamindar of Jagdishpur (Arrah), led the 1857 uprising in Bihar at the age of 80."
+    },
+    {
+      "id": 7,
+      "question": "In which district of Bihar is Valmiki National Park, the state's only national park, located?",
+      "options": [
+        "East Champaran",
+        "West Champaran",
+        "Gaya",
+        "Rohtas"
+      ],
+      "answer": 1,
+      "explanation": "Valmiki National Park and Tiger Reserve is located in West Champaran district along the India-Nepal border."
+    },
+    {
+      "id": 8,
+      "question": "Which is the longest river flowing through Bihar?",
+      "options": [
+        "Kosi",
+        "Gandak",
+        "Ganga",
+        "Bagmati"
+      ],
+      "answer": 2,
+      "explanation": "The Ganga flows for about 445 km through Bihar, making it the longest river in the state."
+    },
+    {
+      "id": 9,
+      "question": "Who founded the 'Bihar Provincial Kisan Sabha' in 1929?",
+      "options": [
+        "Swami Sahajanand Saraswati",
+        "Karyanand Sharma",
+        "Rahul Sankrityayan",
+        "Dr. Sri Krishna Sinha"
+      ],
+      "answer": 0,
+      "explanation": "Swami Sahajanand Saraswati founded the Bihar Provincial Kisan Sabha in 1929 during the Sonepur Fair."
+    },
+    {
+      "id": 10,
+      "question": "Who was the first Chief Minister of independent Bihar?",
+      "options": [
+        "Anugrah Narayan Sinha",
+        "Dr. Sri Krishna Sinha",
+        "Karpoori Thakur",
+        "Mahamaya Prasad Sinha"
+      ],
+      "answer": 1,
+      "explanation": "Dr. Sri Krishna Sinha (popularly known as Bihar Kesari) served as the first Chief Minister of Bihar from 1946 to 1961."
+    },
+    {
+      "id": 11,
+      "question": "During whose reign was the Third Buddhist Council held at Pataliputra?",
+      "options": [
+        "Ajatashatru",
+        "Kalashoka",
+        "Ashoka",
+        "Kanishka"
+      ],
+      "answer": 2,
+      "explanation": "The Third Buddhist Council was convened by Mauryan Emperor Ashoka at Pataliputra under the presidency of Moggaliputta Tissa."
+    },
+    {
+      "id": 12,
+      "question": "How many districts are there in Bihar at present?",
+      "options": [
+        "35",
+        "36",
+        "38",
+        "40"
+      ],
+      "answer": 2,
+      "explanation": "Bihar has 38 districts grouped into 9 administrative divisions; Arwal is the 38th district."
+    },
+    {
+      "id": 13,
+      "question": "Which is the largest district of Bihar by area?",
+      "options": [
+        "Patna",
+        "Gaya",
+        "West Champaran",
+        "East Champaran"
+      ],
+      "answer": 2,
+      "explanation": "West Champaran is the largest district in Bihar by geographical area, while Sheohar is the smallest."
+    },
+    {
+      "id": 14,
+      "question": "Who gave the famous call for 'Total Revolution' (Sampoorna Kranti)?",
+      "options": [
+        "Ram Manohar Lohia",
+        "Jayaprakash Narayan",
+        "Karpoori Thakur",
+        "Vinoba Bhave"
+      ],
+      "answer": 1,
+      "explanation": "Loknayak Jayaprakash Narayan gave the call for 'Sampoorna Kranti' from Gandhi Maidan, Patna on 5 June 1974."
+    },
+    {
+      "id": 15,
+      "question": "What is the total number of seats in the Bihar Legislative Assembly (Vidhan Sabha)?",
+      "options": [
+        "230",
+        "240",
+        "243",
+        "250"
+      ],
+      "answer": 2,
+      "explanation": "The Bihar Legislative Assembly has 243 elected seats, while the Legislative Council has 75 seats."
+    },
+    {
+      "id": 16,
+      "question": "How many Lok Sabha constituencies are there in Bihar?",
+      "options": [
+        "36",
+        "40",
+        "42",
+        "48"
+      ],
+      "answer": 1,
+      "explanation": "Bihar sends 40 members to the Lok Sabha and 16 members to the Rajya Sabha."
+    },
+    {
+      "id": 17,
+      "question": "In which district of Bihar is the famous Kakolat Waterfall located?",
+      "options": [
+        "Nawada",
+        "Rohtas",
+        "Kaimur",
+        "Jamui"
+      ],
+      "answer": 0,
+      "explanation": "Kakolat Waterfall is a well-known tourist destination located in Govindpur block of Nawada district, Bihar."
+    },
+    {
+      "id": 18,
+      "question": "Which ruler founded the city of Pataliputra?",
+      "options": [
+        "Bimbisara",
+        "Ajatashatru",
+        "Udayin",
+        "Shishunaga"
+      ],
+      "answer": 2,
+      "explanation": "Udayin of the Haryanka dynasty founded Pataliputra at the confluence of the Ganga and Son rivers and made it his capital."
+    },
+    {
+      "id": 19,
+      "question": "Which is the State Bird of Bihar?",
+      "options": [
+        "Peacock",
+        "House Sparrow",
+        "Cuckoo",
+        "Pigeon"
+      ],
+      "answer": 1,
+      "explanation": "The House Sparrow (Gauraiya) is the State Bird of Bihar, and the Ox is the State Animal."
+    },
+    {
+      "id": 20,
+      "question": "In which district of Bihar are the ancient Barabar Caves located?",
+      "options": [
+        "Gaya",
+        "Jehanabad",
+        "Nalanda",
+        "Aurangabad"
+      ],
+      "answer": 1,
+      "explanation": "The rock-cut Mauryan-era Barabar Caves are located in the Makhdumpur region of Jehanabad district, Bihar."
+    },
+    {
+      "id": 21,
+      "question": "Which Article of the Indian Constitution deals with the organization of Village Panchayats?",
+      "options": [
+        "Article 32",
+        "Article 40",
+        "Article 44",
+        "Article 51"
+      ],
+      "answer": 1,
+      "explanation": "Article 40 under the Directive Principles of State Policy directs the State to organize Village Panchayats."
+    },
+    {
+      "id": 22,
+      "question": "Who appoints the Governor of a State in India?",
+      "options": [
+        "Prime Minister",
+        "President of India",
+        "Chief Minister",
+        "Chief Justice of India"
+      ],
+      "answer": 1,
+      "explanation": "Under Article 155 of the Indian Constitution, the Governor of a State is appointed by the President of India."
+    },
+    {
+      "id": 23,
+      "question": "Who presided over the 1922 Gaya Session of the Indian National Congress?",
+      "options": [
+        "Dr. Rajendra Prasad",
+        "Chittaranjan Das (C. R. Das)",
+        "Motilal Nehru",
+        "Subhas Chandra Bose"
+      ],
+      "answer": 1,
+      "explanation": "Deshbandhu Chittaranjan Das presided over the 1922 Gaya Session of INC, shortly after which the Swaraj Party was formed."
+    },
+    {
+      "id": 24,
+      "question": "Who is known as the Father of the Green Revolution in India?",
+      "options": [
+        "Verghese Kurien",
+        "Dr. M. S. Swaminathan",
+        "Norman Borlaug",
+        "C. Subramaniam"
+      ],
+      "answer": 1,
+      "explanation": "Dr. M. S. Swaminathan is regarded as the Father of the Green Revolution in India (while Norman Borlaug is credited globally)."
+    },
+    {
+      "id": 25,
+      "question": "Which of the following vitamins is water-soluble?",
+      "options": [
+        "Vitamin A",
+        "Vitamin D",
+        "Vitamin C",
+        "Vitamin K"
+      ],
+      "answer": 2,
+      "explanation": "Vitamin B complex and Vitamin C are water-soluble, whereas Vitamins A, D, E, and K are fat-soluble."
+    },
+    {
+      "id": 26,
+      "question": "Which vitamin plays a key role in blood clotting?",
+      "options": [
+        "Vitamin A",
+        "Vitamin B12",
+        "Vitamin C",
+        "Vitamin K"
+      ],
+      "answer": 3,
+      "explanation": "Vitamin K is essential for synthesizing prothrombin in the liver, which is necessary for blood coagulation."
+    },
+    {
+      "id": 27,
+      "question": "What is the standard unit used to measure the intensity/loudness of sound?",
+      "options": [
+        "Hertz (Hz)",
+        "Decibel (dB)",
+        "Watt (W)",
+        "Ohm (Ω)"
+      ],
+      "answer": 1,
+      "explanation": "Sound loudness/intensity level is measured in Decibels (dB), while sound frequency is measured in Hertz (Hz)."
+    },
+    {
+      "id": 28,
+      "question": "By which Constitutional Amendment were the words 'Socialist' and 'Secular' added to the Preamble?",
+      "options": [
+        "40th Amendment",
+        "42nd Amendment",
+        "44th Amendment",
+        "52nd Amendment"
+      ],
+      "answer": 1,
+      "explanation": "The 42nd Constitutional Amendment Act, 1976 added 'Socialist', 'Secular', and 'Integrity' to the Preamble."
+    },
+    {
+      "id": 29,
+      "question": "The world-famous 'Madhubani Painting' is a traditional art form of which Indian state?",
+      "options": [
+        "Uttar Pradesh",
+        "Bihar",
+        "Jharkhand",
+        "West Bengal"
+      ],
+      "answer": 1,
+      "explanation": "Madhubani (Mithila) Painting is a renowned GI-tagged folk art form originating from the Mithila region of Bihar."
+    },
+    {
+      "id": 30,
+      "question": "Where in Bihar is the famous tomb of Sher Shah Suri located?",
+      "options": [
+        "Patna",
+        "Sasaram",
+        "Bihar Sharif",
+        "Munger"
+      ],
+      "answer": 1,
+      "explanation": "The octagonal tomb of Afghan ruler Sher Shah Suri stands in the middle of an artificial lake in Sasaram (Rohtas district), Bihar."
+    }
+  ]
+}
