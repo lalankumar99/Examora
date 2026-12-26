@@ -154,7 +154,6 @@
         const grid = $("examTestGrid");
         grid.innerHTML = `<div class="exam-test-card skeleton" style="min-height:220px;"></div>`;
 
-        // Sync every test card automatically with its real JSON file
         const syncedTests = await Promise.all(
             exam.tests.map((test) => syncTestFromJSON(exam.id, test))
         );
@@ -207,7 +206,7 @@
 
     function openPaidModal(testMeta) {
         $("paidModalTitle").textContent = testMeta.title;
-        $("paidModalPrice").innerHTML = `Is premium test ki fees <strong>₹${testMeta.price || 49}</strong> hai. Payment complete karke apna Unlock Code neeche enter karein.`;
+        $("paidModalPrice").innerHTML = `Is premium test ki fees <strong>₹${testMeta.price || 49}</strong> hai. Payment complete karke apna Unlock / Promo Code neeche enter karein.`;
         $("payNowLink").href = testMeta.paymentUrl || "#";
         $("unlockCodeInput").value = "";
         $("unlockError").textContent = "";
@@ -216,20 +215,43 @@
 
     function verifyUnlockCode() {
         const entered = $("unlockCodeInput").value.trim().toUpperCase();
-        const expected = String(state.selectedTestMeta?.unlockCode || "").trim().toUpperCase();
+        const errEl = $("unlockError");
 
         if (!entered) {
-            $("unlockError").textContent = "Please apna Unlock Code enter karein.";
+            errEl.textContent = "Please apna Unlock ya Promo Code enter karein.";
             return;
         }
 
+        // Signed Time-Limited Promo Code + Static Catalog Code verification
+        if (window.ExamoraPromo && typeof window.ExamoraPromo.verifyPromoCode === "function") {
+            const res = window.ExamoraPromo.verifyPromoCode(
+                entered,
+                state.selectedExam?.id,
+                state.selectedTestMeta
+            );
+
+            if (res.valid) {
+                errEl.textContent = "";
+                markTestUnlocked(state.selectedExam.id, state.selectedTestMeta.id);
+                $("paidModal").classList.add("hidden");
+                openExamFolder(state.selectedExam.id);
+                openLanguageModal(state.selectedTestMeta);
+            } else {
+                errEl.textContent = res.message || "Invalid Promo Code. Dobara check karein.";
+            }
+            return;
+        }
+
+        // Fallback agar promo-validator.js load na ho
+        const expected = String(state.selectedTestMeta?.unlockCode || "").trim().toUpperCase();
         if (expected && entered === expected) {
+            errEl.textContent = "";
             markTestUnlocked(state.selectedExam.id, state.selectedTestMeta.id);
             $("paidModal").classList.add("hidden");
             openExamFolder(state.selectedExam.id);
             openLanguageModal(state.selectedTestMeta);
         } else {
-            $("unlockError").textContent = "Invalid Unlock Code. Dobara check karein.";
+            errEl.textContent = "Invalid Unlock Code. Dobara check karein.";
         }
     }
 
