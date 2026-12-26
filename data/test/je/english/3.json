@@ -1,0 +1,154 @@
+{
+  "title": "Junior Engineer (JE) Non-Verbal Reasoning Test 03",
+  "description": "Dice, Painted Cubes, Figure Counting, Mirror & Water Images, Paper Folding & Symbol Patterns.",
+  "exam": "JE",
+  "language": "English",
+  "durationMinutes": 20,
+  "marksPerQuestion": 1,
+  "negativeMarks": 0.25,
+  "isPaid": false,
+  "certificate": true,
+  "passPercent": 60,
+  "questions": [
+    {
+      "id": 1,
+      "question": "A 3×3×3 cube is painted red on all faces and cut into 27 smaller identical cubes. How many small cubes have 3 faces painted?",
+      "options": ["4", "6", "8", "12"],
+      "answer": 2,
+      "explanation": "A cube always has 8 corners, so the number of small cubes with 3 faces painted is always 8."
+    },
+    {
+      "id": 2,
+      "question": "In the same 3×3×3 painted cube (27 small cubes), how many small cubes have NO face painted (0 faces)?",
+      "options": ["0", "1", "6", "8"],
+      "answer": 1,
+      "explanation": "The formula for unpainted inner cubes is (n - 2)³. For n = 3, (3 - 2)³ = 1³ = 1."
+    },
+    {
+      "id": 3,
+      "question": "A 4×4×4 cube is painted on all faces and cut into 64 small cubes. How many small cubes have exactly 2 faces painted?",
+      "options": ["12", "16", "24", "32"],
+      "answer": 2,
+      "explanation": "The formula for cubes with 2 painted faces is 12(n - 2). For n = 4, 12 × (4 - 2) = 24."
+    },
+    {
+      "id": 4,
+      "question": "In a 4×4×4 painted cube cut into 64 small cubes, how many small cubes have exactly 1 face painted?",
+      "options": ["16", "24", "36", "48"],
+      "answer": 1,
+      "explanation": "The formula for cubes with 1 painted face is 6(n - 2)². For n = 4, 6 × (4 - 2)² = 6 × 4 = 24."
+    },
+    {
+      "id": 5,
+      "question": "How many total squares are there in a 3×3 square grid?",
+      "options": ["9", "12", "14", "16"],
+      "answer": 2,
+      "explanation": "In an n×n grid, total squares = 1² + 2² + 3² = 1 + 4 + 9 = 14."
+    },
+    {
+      "id": 6,
+      "question": "How many total squares are there in a 4×4 square grid?",
+      "options": ["16", "24", "30", "32"],
+      "answer": 2,
+      "explanation": "Total squares = 1² + 2² + 3² + 4² = 1 + 4 + 9 + 16 = 30."
+    },
+    {
+      "id": 7,
+      "question": "If both diagonals are drawn inside a square, how many total triangles are formed?",
+      "options": ["4", "6", "8", "10"],
+      "answer": 2,
+      "explanation": "Both diagonals divide the square into 4 small sections; total triangles = 4 × 2 = 8 (4 small + 4 large)."
+    },
+    {
+      "id": 8,
+      "question": "Three straight lines are drawn from the top vertex of a triangle to its base, dividing the base into 4 parts. How many total triangles are formed?",
+      "options": ["6", "8", "10", "12"],
+      "answer": 2,
+      "explanation": "Adding the numbered base parts gives total triangles = 1 + 2 + 3 + 4 = 10."
+    },
+    {
+      "id": 9,
+      "question": "How many total rectangles (including squares) are present in a 2×2 square grid?",
+      "options": ["4", "5", "8", "9"],
+      "answer": 3,
+      "explanation": "Total rectangles = (1 + 2) × (1 + 2) = 3 × 3 = 9."
+    },
+    {
+      "id": 10,
+      "question": "Among the uppercase letters A, B, H, M, P, T, U, how many letters look exactly the same in a vertical mirror?",
+      "options": ["3", "4", "5", "6"],
+      "answer": 2,
+      "explanation": "A, H, M, T, and U (5 letters) remain unchanged in a vertical mirror, while B and P reverse."
+    },
+    {
+      "id": 11,
+      "question": "If a clock shows 9:15, what time will appear in a vertical mirror?",
+      "options": ["2:45", "3:45", "2:15", "3:15"],
+      "answer": 0,
+      "explanation": "Mirror time = 11:60 - 9:15 = 2:45."
+    },
+    {
+      "id": 12,
+      "question": "Which of the following uppercase letters looks exactly the same in a horizontal water image?",
+      "options": ["A", "H", "M", "V"],
+      "answer": 1,
+      "explanation": "The letter H has horizontal symmetry, so it appears identical in a water image."
+    },
+    {
+      "id": 13,
+      "question": "If the actual time on a clock is 3:10, what approximate time will appear in its water image?",
+      "options": ["3:20", "8:50", "9:20", "2:20"],
+      "answer": 0,
+      "explanation": "Water image time = 18:30 - 3:10 = 15:20, which is 3:20."
+    },
+    {
+      "id": 14,
+      "question": "Find the next arrow in the 90° clockwise rotation pattern:  ↑ , → , ↓ , ← , ↑ , ?",
+      "options": ["↑", "→", "↓", "←"],
+      "answer": 1,
+      "explanation": "Each step rotates 90° clockwise. Rotating ↑ by 90° clockwise gives →."
+    },
+    {
+      "id": 15,
+      "question": "Complete the non-verbal symbol pattern series:  ▲ , ▲■ , ▲■● , ▲■●▲ , ?",
+      "options": ["▲■●▲●", "▲■●▲■", "▲■●■▲", "▲■▲■●"],
+      "answer": 1,
+      "explanation": "Symbols are appended in the repeating cycle ▲, ■, ●. Adding ■ to ▲■●▲ gives ▲■●▲■."
+    },
+    {
+      "id": 16,
+      "question": "A square sheet of paper is folded once in half vertically and once in half horizontally (4 layers), and 1 circular hole is punched at the center. How many holes will appear when unfolded?",
+      "options": ["1", "2", "4", "8"],
+      "answer": 2,
+      "explanation": "Two half-folds create 2² = 4 layers, so unfolding reveals 4 holes."
+    },
+    {
+      "id": 17,
+      "question": "A paper is folded in half 3 times (8 layers) and 1 hole is punched through all layers away from the folds. How many holes will be visible when fully unfolded?",
+      "options": ["4", "6", "8", "16"],
+      "answer": 2,
+      "explanation": "Three folds create 2³ = 8 layers, resulting in 8 holes upon unfolding."
+    },
+    {
+      "id": 18,
+      "question": "Two positions of the same dice show faces {1, 2, 3} and {1, 4, 5}. Which number is opposite to 1?",
+      "options": ["2", "4", "5", "6"],
+      "answer": 3,
+      "explanation": "Since 2, 3, 4, and 5 are all adjacent to 1, the remaining face 6 must be opposite to 1."
+    },
+    {
+      "id": 19,
+      "question": "In an open dice net with a straight row 1 - 2 - 3 - 4 (and 5 above 2, 6 below 2), which number will be opposite to 1 when folded?",
+      "options": ["2", "3", "4", "5"],
+      "answer": 1,
+      "explanation": "In a straight row of an open dice net, alternate faces are opposite; hence 1 is opposite to 3."
+    },
+    {
+      "id": 20,
+      "question": "How many diagonals does a regular hexagon (6-sided polygon) have?",
+      "options": ["6", "8", "9", "12"],
+      "answer": 2,
+      "explanation": "Number of diagonals = n(n - 3)/2. For n = 6, diagonals = 6 × 3 / 2 = 9."
+    }
+  ]
+}
