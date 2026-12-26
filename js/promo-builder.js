@@ -13,7 +13,7 @@
           yahan paste kar dein. Uske baad kisi aur phone/laptop par
           ye page kabhi nahi khulega!
     */
-    const LOCKED_DEVICE_ID = "";
+    const LOCKED_DEVICE_ID = "e1addeb8c18f34d5bcb52f716488e78c0b671db54c8e0b23ea3d054e1770dabd";
 
     /* 2. ADMIN_PIN_HASH:
           Default Master PIN = "2026"
