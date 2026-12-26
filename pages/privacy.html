@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="en" class="dark">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+    <meta name="theme-color" content="#060911">
+    <title>Privacy Policy — Examora</title>
+
+    <link rel="manifest" href="/manifest.json">
+    <link rel="icon" type="image/png" href="/icons/icon-192.png">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
+
+    <link rel="stylesheet" href="/css/style.css">
+    <link rel="stylesheet" href="/css/progress.css">
+    <link rel="stylesheet" href="/css/header.css">
+    <link rel="stylesheet" href="/css/menu.css">
+    <link rel="stylesheet" href="/css/footer.css">
+    <link rel="stylesheet" href="/css/pages.css">
+    <style>
+        .legal-card {
+            max-width: 820px;
+            margin: 0 auto;
+            padding: 34px 28px;
+            border-radius: 24px;
+            box-shadow: var(--shadow-md), var(--inner-highlight);
+        }
+        .legal-card h1 {
+            font-size: clamp(1.85rem, 4vw, 2.5rem);
+            margin: 10px 0 6px;
+        }
+        .legal-updated {
+            font-size: 13px;
+            color: var(--text-muted);
+            margin-bottom: 26px;
+        }
+        .legal-card h2 {
+            font-size: 1.18rem;
+            color: #93c5fd;
+            margin: 24px 0 8px;
+        }
+        .legal-card p,
+        .legal-card li {
+            font-size: 0.95rem;
+            color: var(--text-secondary);
+            line-height: 1.75;
+        }
+        .legal-card ul {
+            padding-left: 18px;
+            margin-top: 8px;
+            display: flex;
+            flex-direction: column;
+            gap: 6px;
+        }
+        .legal-card ul li {
+            list-style: disc;
+        }
+    </style>
+</head>
+<body>
+    <div class="bg-ambient" aria-hidden="true"></div>
+    <div id="pageProgress" class="page-progress" aria-hidden="true"><div class="page-progress-bar"></div></div>
+
+    <div id="header"></div>
+    <div id="menu"></div>
+
+    <main class="app-main page-shell">
+        <div class="container">
+            <article class="legal-card glass">
+                <span class="section-label">Legal</span>
+                <h1>Privacy <span class="text-gradient">Policy</span></h1>
+                <p class="legal-updated">Last Updated: December 2026</p>
+
+                <p>
+                    Examora aapki privacy ka poora samman karta hai. Yeh Privacy Policy batati hai ki jab aap hamara Online Learning &amp; Examination PWA platform use karte hain, toh aapka data kaise handle kiya jata hai.
+                </p>
+
+                <h2>1. Information We Collect</h2>
+                <ul>
+                    <li><strong>Account &amp; Certificate Details:</strong> Registration ke samay diya gaya aapka naam, email address, aur target exam — jo certificate generation aur profile display ke liye use hota hai.</li>
+                    <li><strong>Local Browser Storage:</strong> Unlocked paid tests, profile session aur offline PWA cache aapke device ke <code>localStorage</code> aur Service Worker cache me safely store rehte hain.</li>
+                </ul>
+
+                <h2>2. How We Use Your Information</h2>
+                <ul>
+                    <li>Mock tests, instant score analytics aur digital HD certificates generate karne ke liye.</li>
+                    <li>Fullscreen anti-cheat examination mode aur fair test integrity maintain karne ke liye.</li>
+                    <li>Support requests aur paid test unlock queries solve karne ke liye.</li>
+                </ul>
+
+                <h2>3. Third-Party Payments</h2>
+                <p>
+                    Paid mock tests ke liye payments trusted third-party payment gateways (jaise Razorpay / UPI) ke zariye process ki ja sakti hain. Examora aapka card number, UPI PIN ya bank password store nahi karta.
+                </p>
+
+                <h2>4. Data Security &amp; Sharing</h2>
+                <p>
+                    Hum aapki personal information kisi third-party advertiser ko sell ya rent nahi karte. Aap kabhi bhi apne browser ka site data clear karke ya logout karke apna local data hata sakte hain.
+                </p>
+
+                <h2>5. Contact Us</h2>
+                <p>
+                    Is Privacy Policy ke baare me kisi bhi sawal ke liye aap hamare <a href="/pages/contact.html" style="color:#60a5fa; text-decoration:underline;">Contact Us</a> page par sampark kar sakte hain.
+                </p>
+            </article>
+        </div>
+    </main>
+
+    <div id="footer"></div>
+
+    <script src="/js/progress.js"></script>
+    <script src="/js/menu.js"></script>
+    <script src="/js/auth.js"></script>
+    <script>
+        document.addEventListener("DOMContentLoaded", ExamoraAuth.mountShell);
+    </script>
+</body>
+</html>
