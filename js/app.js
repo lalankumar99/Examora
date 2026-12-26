@@ -1,5 +1,5 @@
 /* =========================================================
-   EXAMORA — Main Application JavaScript (Auto JSON Powered)
+   EXAMORA — Main Application JavaScript (Full Auto-Sync)
    File: js/app.js
    ========================================================= */
 
@@ -8,49 +8,49 @@
 
     const jsonCache = new Map();
 
-    /* =========================
-       COMPONENT LOADER
-    ========================= */
     async function loadComponent(elementId, componentPath) {
         const element = document.getElementById(elementId);
         if (!element) return false;
 
         try {
             const response = await fetch(componentPath);
-            if (!response.ok) {
-                throw new Error(`HTTP ${response.status} while loading ${componentPath}`);
-            }
+            if (!response.ok) throw new Error(`HTTP ${response.status} on ${componentPath}`);
             element.innerHTML = await response.text();
             return true;
         } catch (error) {
-            console.error(`[Examora] Component load failed (${componentPath}):`, error);
+            console.error(`[Examora] Component failed (${componentPath}):`, error);
             return false;
         }
     }
 
-    /* =========================
-       JSON LOADER WITH CACHE
-    ========================= */
     async function fetchJSON(path, { useCache = true } = {}) {
-        if (useCache && jsonCache.has(path)) {
-            return jsonCache.get(path);
-        }
-
+        if (useCache && jsonCache.has(path)) return jsonCache.get(path);
         const response = await fetch(path);
-        if (!response.ok) {
-            throw new Error(`Unable to load JSON: ${path} (HTTP ${response.status})`);
-        }
-
+        if (!response.ok) throw new Error(`HTTP ${response.status} on ${path}`);
         const data = await response.json();
-        if (useCache) {
-            jsonCache.set(path, data);
-        }
+        if (useCache) jsonCache.set(path, data);
         return data;
     }
 
-    /* =========================
-       AUTO-RENDER HOME FROM CATALOG.JSON
-    ========================= */
+    // Auto-read real questionsCount & durationMinutes from actual test JSON
+    async function syncTestFromJSON(examId, test) {
+        const lang = (test.languages && test.languages[0]) || "hindi";
+        const path = `/data/test/${examId}/${lang}/${test.id}.json`;
+        try {
+            const data = await fetchJSON(path);
+            return {
+                ...test,
+                title: data.title || test.title,
+                questionsCount: Array.isArray(data.questions) ? data.questions.length : test.questionsCount,
+                durationMinutes: data.durationMinutes ?? test.durationMinutes,
+                marksPerQuestion: data.marksPerQuestion ?? test.marksPerQuestion,
+                negativeMarks: data.negativeMarks ?? test.negativeMarks
+            };
+        } catch {
+            return test; // Fallback cleanly if JSON not uploaded yet
+        }
+    }
+
     async function hydrateHomeFromCatalog() {
         const categoryGrid = document.getElementById("categoryGrid");
         const testGrid = document.getElementById("testGrid");
@@ -60,7 +60,6 @@
             const catalog = await fetchJSON("/data/test/catalog.json");
             const exams = catalog.exams || [];
 
-            // 1. Auto-render ALL Exam Categories
             if (categoryGrid) {
                 const cardsHTML = exams.map((exam) => `
                     <a href="/tests/tests.html?exam=${encodeURIComponent(exam.id)}" class="category-card" data-category="${exam.id}">
@@ -85,21 +84,21 @@
                 `;
             }
 
-            // 2. Auto-render Latest Practice Tests (top 6)
             if (testGrid) {
-                const allTests = [];
+                const flatTests = [];
                 exams.forEach((exam) => {
-                    (exam.tests || []).forEach((test) => {
-                        allTests.push({ exam, test });
-                    });
+                    (exam.tests || []).forEach((test) => flatTests.push({ exam, test }));
                 });
 
-                if (allTests.length === 0) {
-                    testGrid.innerHTML = `<p class="text-muted text-center">No tests available right now.</p>`;
-                    return;
-                }
+                const topSix = flatTests.slice(0, 6);
+                const syncedTests = await Promise.all(
+                    topSix.map(async ({ exam, test }) => ({
+                        exam,
+                        test: await syncTestFromJSON(exam.id, test)
+                    }))
+                );
 
-                testGrid.innerHTML = allTests.slice(0, 6).map(({ exam, test }) => {
+                testGrid.innerHTML = syncedTests.map(({ exam, test }) => {
                     const statusLabel = test.isPaid
                         ? `₹${test.price || 49} Paid${test.certificate ? " • 🏆" : ""}`
                         : `Free${test.certificate ? " • 🏆" : ""}`;
@@ -110,11 +109,9 @@
                                 <span class="test-category">${exam.name}</span>
                                 <span class="test-status">${statusLabel}</span>
                             </div>
-
                             <div class="test-card-body">
                                 <h3>${test.title}</h3>
                                 <p>${test.description || ""}</p>
-
                                 <div class="test-info">
                                     <span>
                                         <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
@@ -134,7 +131,6 @@
                                     </span>
                                 </div>
                             </div>
-
                             <div class="test-card-footer">
                                 <a href="/tests/tests.html?exam=${encodeURIComponent(exam.id)}">
                                     <span>Start Test</span>
@@ -150,15 +146,9 @@
             }
         } catch (error) {
             console.error("[Examora] Catalog load failed:", error);
-            if (testGrid) {
-                testGrid.innerHTML = `<p class="text-muted text-center">Tests load karne me samasya aayi. Please refresh karein.</p>`;
-            }
         }
     }
 
-    /* =========================
-       LOAD ALL COMPONENTS IN PARALLEL
-    ========================= */
     async function loadComponents() {
         const components = [
             ["header", "/components/header.html"],
@@ -169,25 +159,13 @@
             ["footer", "/components/footer.html"]
         ];
 
-        const results = await Promise.all(
-            components.map(([id, path]) => loadComponent(id, path))
-        );
-
-        const menuLoaded = results[1];
-        if (menuLoaded && typeof window.initializeMenu === "function") {
-            window.initializeMenu();
-        }
-
+        await Promise.all(components.map(([id, path]) => loadComponent(id, path)));
         await hydrateHomeFromCatalog();
         document.dispatchEvent(new CustomEvent("examora:ready"));
     }
 
     window.loadComponent = loadComponent;
-    window.Examora = {
-        loadComponent,
-        fetchJSON,
-        clearCache: () => jsonCache.clear()
-    };
+    window.Examora = { loadComponent, fetchJSON, clearCache: () => jsonCache.clear() };
 
     document.addEventListener("DOMContentLoaded", loadComponents);
 })();
