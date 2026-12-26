@@ -1,352 +1,123 @@
 /* =========================================================
-   EXAMORA
-   Progressive Web App — Service Worker
+   EXAMORA — Progressive Web App Service Worker (Upgraded)
    File: sw.js
-   Version: 1.0.0
+   Version: 2.0.0
    ========================================================= */
 
-
-/* =========================================================
-   CONFIGURATION
-========================================================= */
-
-const CACHE_VERSION = "examora-v1";
-
+const CACHE_VERSION = "examora-v2";
 const STATIC_CACHE = `${CACHE_VERSION}-static`;
-
 const RUNTIME_CACHE = `${CACHE_VERSION}-runtime`;
 
-
-/* =========================================================
-   APP SHELL
-   Core files required for the basic application
-========================================================= */
-
 const APP_SHELL = [
+    "/",
+    "/index.html",
+    "/manifest.json",
+    "/tests/tests.html",
 
-    "./",
+    // Global & Component CSS
+    "/css/style.css",
+    "/css/progress.css",
+    "/css/header.css",
+    "/css/hero.css",
+    "/css/category.css",
+    "/css/test.css",
+    "/css/footer.css",
+    "/css/menu.css",
+    "/css/exam-engine.css",
 
-    "./index.html",
+    // JavaScript
+    "/js/progress.js",
+    "/js/menu.js",
+    "/js/app.js",
+    "/js/certificate.js",
+    "/js/exam-engine.js",
 
-    "./manifest.json",
+    // HTML Components
+    "/components/header.html",
+    "/components/hero.html",
+    "/components/category.html",
+    "/components/test.html",
+    "/components/footer.html",
+    "/components/menu.html",
 
-
-    /* -------------------------
-       Global CSS
-    ------------------------- */
-
-    "./css/style.css",
-
-
-    /* -------------------------
-       Component CSS
-    ------------------------- */
-
-    "./css/header.css",
-    "./css/hero.css",
-    "./css/category.css",
-    "./css/test.css",
-    "./css/footer.css",
-    "./css/menu.css",
-    "./css/progress.css",
-
-
-    /* -------------------------
-       JavaScript
-    ------------------------- */
-
-    "./js/app.js",
-    "./js/menu.js",
-    "./js/progress.js",
-
-
-    /* -------------------------
-       HTML Components
-    ------------------------- */
-
-    "./components/header.html",
-    "./components/hero.html",
-    "./components/category.html",
-    "./components/test.html",
-    "./components/footer.html",
-    "./components/menu.html"
-
+    // Master Test Catalog
+    "/data/test/catalog.json"
 ];
 
-
-/* =========================================================
-   INSTALL
-========================================================= */
-
-self.addEventListener(
-    "install",
-    event => {
-
-        console.log(
-            "[Examora SW] Installing..."
-        );
-
-
-        event.waitUntil(
-
-            caches
-                .open(STATIC_CACHE)
-                .then(cache => {
-
-                    console.log(
-                        "[Examora SW] Caching app shell..."
-                    );
-
-
-                    return cache.addAll(
-                        APP_SHELL
-                    );
-
-                })
-
-        );
-
-
-        /*
-         * Activate the new Service Worker
-         * without waiting for the old one.
-         */
-
-        self.skipWaiting();
-
-    }
-);
-
-
-/* =========================================================
-   ACTIVATE
-========================================================= */
-
-self.addEventListener(
-    "activate",
-    event => {
-
-        console.log(
-            "[Examora SW] Activating..."
-        );
-
-
-        event.waitUntil(
-
-            caches
-                .keys()
-                .then(cacheNames => {
-
-                    return Promise.all(
-
-                        cacheNames
-                            .filter(
-                                cacheName =>
-                                    cacheName.startsWith(
-                                        "examora-"
-                                    ) &&
-                                    !cacheName.startsWith(
-                                        CACHE_VERSION
-                                    )
-                            )
-                            .map(
-                                cacheName =>
-                                    caches.delete(
-                                        cacheName
-                                    )
-                            )
-
-                    );
-
-                })
-
-        );
-
-
-        /*
-         * Take control of already opened pages.
-         */
-
-        self.clients.claim();
-
-    }
-);
-
-
-/* =========================================================
-   FETCH STRATEGY
-========================================================= */
-
-self.addEventListener(
-    "fetch",
-    event => {
-
-        const request =
-            event.request;
-
-
-        /*
-         * Only handle GET requests.
-         */
-
-        if (
-            request.method !== "GET"
-        ) {
-
-            return;
-
-        }
-
-
-        /*
-         * Ignore browser extensions
-         * and unsupported requests.
-         */
-
-        if (
-            !request.url.startsWith(
-                self.location.origin
+/* =========================
+   INSTALL (RESILIENT)
+========================= */
+self.addEventListener("install", (event) => {
+    event.waitUntil(
+        caches.open(STATIC_CACHE).then((cache) =>
+            Promise.allSettled(
+                APP_SHELL.map((url) =>
+                    cache.add(url).catch((err) => {
+                        console.warn(`[Examora SW] Skipped caching ${url}:`, err);
+                    })
+                )
             )
-        ) {
+        )
+    );
+    self.skipWaiting();
+});
 
-            return;
+/* =========================
+   ACTIVATE (PURGE OLD CACHES)
+========================= */
+self.addEventListener("activate", (event) => {
+    event.waitUntil(
+        caches.keys().then((cacheNames) =>
+            Promise.all(
+                cacheNames
+                    .filter((name) => name.startsWith("examora-") && !name.startsWith(CACHE_VERSION))
+                    .map((name) => caches.delete(name))
+            )
+        )
+    );
+    self.clients.claim();
+});
 
-        }
+/* =========================
+   FETCH (NETWORK-FIRST + OFFLINE FALLBACK)
+========================= */
+self.addEventListener("fetch", (event) => {
+    const { request } = event;
 
+    if (request.method !== "GET") return;
+    if (!request.url.startsWith(self.location.origin)) return;
 
-        event.respondWith(
+    event.respondWith(
+        fetch(request)
+            .then((response) => {
+                if (response && response.status === 200 && response.type === "basic") {
+                    const cloned = response.clone();
+                    caches.open(RUNTIME_CACHE).then((cache) => cache.put(request, cloned));
+                }
+                return response;
+            })
+            .catch(async () => {
+                const cached = await caches.match(request, { ignoreSearch: true });
+                if (cached) return cached;
 
-            fetch(request)
+                if (request.mode === "navigate") {
+                    const fallback = await caches.match("/index.html");
+                    if (fallback) return fallback;
+                }
 
-                .then(response => {
+                return new Response("Offline — Internet connection check karein.", {
+                    status: 503,
+                    statusText: "Offline"
+                });
+            })
+    );
+});
 
-                    /*
-                     * Store successful responses
-                     * in runtime cache.
-                     */
-
-                    if (
-                        response &&
-                        response.status === 200
-                    ) {
-
-                        const clonedResponse =
-                            response.clone();
-
-
-                        caches
-                            .open(RUNTIME_CACHE)
-                            .then(cache => {
-
-                                cache.put(
-                                    request,
-                                    clonedResponse
-                                );
-
-                            });
-
-                    }
-
-
-                    return response;
-
-                })
-
-
-                .catch(() => {
-
-                    /*
-                     * Internet unavailable.
-                     * Try cached version.
-                     */
-
-                    return caches
-                        .match(request)
-                        .then(cachedResponse => {
-
-                            if (
-                                cachedResponse
-                            ) {
-
-                                return cachedResponse;
-
-                            }
-
-
-                            /*
-                             * If navigation request
-                             * fails, show Home Page.
-                             */
-
-                            if (
-                                request.mode ===
-                                "navigate"
-                            ) {
-
-                                return caches.match(
-                                    "./index.html"
-                                );
-
-                            }
-
-
-                            return new Response(
-                                "Offline",
-                                {
-                                    status: 503,
-                                    statusText:
-                                        "Offline"
-                                }
-                            );
-
-                        });
-
-                })
-
-        );
-
-    }
-);
-
-
-/* =========================================================
+/* =========================
    MESSAGE HANDLER
-========================================================= */
-
-self.addEventListener(
-    "message",
-    event => {
-
-        if (
-            !event.data
-        ) {
-
-            return;
-
-        }
-
-
-        /*
-         * Force Service Worker update
-         */
-
-        if (
-            event.data.type ===
-            "SKIP_WAITING"
-        ) {
-
-            self.skipWaiting();
-
-        }
-
+========================= */
+self.addEventListener("message", (event) => {
+    if (event.data && event.data.type === "SKIP_WAITING") {
+        self.skipWaiting();
     }
-);
-
-
-/* =========================================================
-   SERVICE WORKER READY
-========================================================= */
-
-console.log(
-    "[Examora SW] Service Worker loaded."
-);
+});
