@@ -1,76 +1,58 @@
 /* =========================================================
-   EXAMORA — Menu Component JavaScript (Upgraded)
+   EXAMORA — Bulletproof Menu Controller (Event Delegation)
    File: js/menu.js
    ========================================================= */
 
-function initializeMenu() {
-    const menuToggle = document.getElementById("menuToggle");
-    const menuDropdown = document.getElementById("menuDropdown");
-    const headerMenuBtn = document.querySelector(".menu-btn");
+(() => {
+    "use strict";
 
-    if (!menuDropdown || (!menuToggle && !headerMenuBtn)) {
-        return;
-    }
+    if (window.__examoraMenuBound) return;
+    window.__examoraMenuBound = true;
 
-    // Prevent duplicate listeners if called more than once
-    if (menuDropdown.dataset.initialized === "true") {
-        return;
-    }
-    menuDropdown.dataset.initialized = "true";
+    function closeMenu() {
+        const dropdown = document.getElementById("menuDropdown");
+        if (!dropdown || dropdown.hasAttribute("hidden")) return;
 
-    const triggers = [menuToggle, headerMenuBtn].filter(Boolean);
-
-    function setExpanded(isOpen) {
-        if (isOpen) {
-            menuDropdown.removeAttribute("hidden");
-        } else {
-            menuDropdown.setAttribute("hidden", "");
-        }
-
-        triggers.forEach((btn) => {
-            btn.setAttribute("aria-expanded", String(isOpen));
+        dropdown.setAttribute("hidden", "");
+        document.querySelectorAll(".menu-btn, #menuToggle").forEach((btn) => {
+            btn.setAttribute("aria-expanded", "false");
         });
     }
 
-    function toggleMenu(event) {
-        event.stopPropagation();
-        const isOpen = !menuDropdown.hasAttribute("hidden");
-        setExpanded(!isOpen);
-    }
-
-    // Toggle from either #menuToggle or header .menu-btn
-    triggers.forEach((btn) => {
-        btn.addEventListener("click", toggleMenu);
-    });
-
-    // Close when clicking a menu link
-    menuDropdown.addEventListener("click", (event) => {
-        if (event.target.closest("a")) {
-            setExpanded(false);
-        }
-    });
-
-    // Close on outside click
     document.addEventListener("click", (event) => {
-        const clickedTrigger = triggers.some((btn) => btn.contains(event.target));
-        if (!menuDropdown.contains(event.target) && !clickedTrigger) {
-            if (!menuDropdown.hasAttribute("hidden")) {
-                setExpanded(false);
+        const dropdown = document.getElementById("menuDropdown");
+        if (!dropdown) return;
+
+        const trigger = event.target.closest(".menu-btn, #menuToggle");
+
+        if (trigger) {
+            event.preventDefault();
+            event.stopPropagation();
+
+            const isOpen = !dropdown.hasAttribute("hidden");
+            if (isOpen) {
+                closeMenu();
+            } else {
+                dropdown.removeAttribute("hidden");
+                document.querySelectorAll(".menu-btn, #menuToggle").forEach((btn) => {
+                    btn.setAttribute("aria-expanded", "true");
+                });
+            }
+            return;
+        }
+
+        if (!dropdown.hasAttribute("hidden")) {
+            if (event.target.closest("#menuDropdown a") || !dropdown.contains(event.target)) {
+                closeMenu();
             }
         }
     });
 
-    // Close with Escape key (only when open)
     document.addEventListener("keydown", (event) => {
-        if (event.key === "Escape" && !menuDropdown.hasAttribute("hidden")) {
-            setExpanded(false);
-            (menuToggle || headerMenuBtn)?.focus();
+        if (event.key === "Escape") {
+            closeMenu();
         }
     });
-}
 
-// Expose globally for js/app.js
-window.initializeMenu = initializeMenu;
-
-// Auto-init if menu is already in static HTML
-document.addEventListener("DOMContentLoaded", initializeMenu);
+    window.initializeMenu = () => {};
+})();
