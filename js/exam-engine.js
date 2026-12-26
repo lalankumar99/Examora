@@ -1,5 +1,5 @@
 /* =========================================================
-   EXAMORA — Catalog, Paid Unlock, PWA Gate, Anti-Cheat & Cert
+   EXAMORA — Auto-Sync Catalog, Paid Unlock, PWA & Anti-Cheat
    File: js/exam-engine.js
    ========================================================= */
 
@@ -29,9 +29,6 @@
 
     const $ = (id) => document.getElementById(id);
 
-    /* =========================
-       1. PWA & UNLOCK STORAGE
-    ========================= */
     function isInstalledPWA() {
         return (
             window.matchMedia("(display-mode: standalone)").matches ||
@@ -68,9 +65,6 @@
         state.deferredInstallPrompt = e;
     });
 
-    /* =========================
-       2. LAYOUT LOADER
-    ========================= */
     async function mountLayout() {
         const parts = [
             ["header", "/components/header.html"],
@@ -87,14 +81,29 @@
                 } catch (_) {}
             })
         );
-        if (typeof window.initializeMenu === "function") {
-            window.initializeMenu();
+    }
+
+    // Auto-read exact count, duration & marks from actual test JSON
+    async function syncTestFromJSON(examId, test) {
+        const lang = (test.languages && test.languages[0]) || "hindi";
+        const path = `/data/test/${examId}/${lang}/${test.id}.json`;
+        try {
+            const res = await fetch(path);
+            if (!res.ok) return test;
+            const data = await res.json();
+            return {
+                ...test,
+                title: data.title || test.title,
+                questionsCount: Array.isArray(data.questions) ? data.questions.length : test.questionsCount,
+                durationMinutes: data.durationMinutes ?? test.durationMinutes,
+                marksPerQuestion: data.marksPerQuestion ?? test.marksPerQuestion,
+                negativeMarks: data.negativeMarks ?? test.negativeMarks
+            };
+        } catch {
+            return test;
         }
     }
 
-    /* =========================
-       3. CATALOG & FOLDERS
-    ========================= */
     async function loadCatalog() {
         const res = await fetch("/data/test/catalog.json");
         if (!res.ok) throw new Error("catalog.json load nahi ho saka.");
@@ -105,7 +114,7 @@
         const params = new URLSearchParams(window.location.search);
         const examParam = params.get("exam");
         if (examParam) {
-            openExamFolder(examParam.toLowerCase());
+            await openExamFolder(examParam.toLowerCase());
         }
     }
 
@@ -130,7 +139,7 @@
         });
     }
 
-    function openExamFolder(examId) {
+    async function openExamFolder(examId) {
         const exam = state.catalog.exams.find((e) => e.id === examId);
         if (!exam) return;
 
@@ -138,10 +147,21 @@
         $("selectedExamTitle").textContent = `${exam.name} Mock Tests`;
         $("selectedExamSubtitle").textContent = exam.subtitle || "";
 
+        $("foldersView").classList.add("hidden");
+        $("resultView").classList.add("hidden");
+        $("testsView").classList.remove("hidden");
+
         const grid = $("examTestGrid");
+        grid.innerHTML = `<div class="exam-test-card skeleton" style="min-height:220px;"></div>`;
+
+        // Sync every test card automatically with its real JSON file
+        const syncedTests = await Promise.all(
+            exam.tests.map((test) => syncTestFromJSON(exam.id, test))
+        );
+
         grid.innerHTML = "";
 
-        exam.tests.forEach((test) => {
+        syncedTests.forEach((test) => {
             const unlocked = isTestUnlocked(exam.id, test);
             let priceBadge = `<span class="badge-free">Free</span>`;
             if (test.isPaid) {
@@ -150,10 +170,7 @@
                     : `<span class="badge-paid">👑 Paid • ₹${test.price || 49}</span>`;
             }
 
-            const certBadge = test.certificate
-                ? `<span class="badge-cert">🏆 Certificate</span>`
-                : "";
-
+            const certBadge = test.certificate ? `<span class="badge-cert">🏆 Certificate</span>` : "";
             const ctaText = test.isPaid && !unlocked
                 ? `Unlock Test (₹${test.price || 49}) →`
                 : `Select Language & Start →`;
@@ -186,15 +203,8 @@
 
             grid.appendChild(card);
         });
-
-        $("foldersView").classList.add("hidden");
-        $("resultView").classList.add("hidden");
-        $("testsView").classList.remove("hidden");
     }
 
-    /* =========================
-       4. PAID -> LANG -> PWA -> WARN
-    ========================= */
     function openPaidModal(testMeta) {
         $("paidModalTitle").textContent = testMeta.title;
         $("paidModalPrice").innerHTML = `Is premium test ki fees <strong>₹${testMeta.price || 49}</strong> hai. Payment complete karke apna Unlock Code neeche enter karein.`;
@@ -271,9 +281,6 @@
         $("warningModal").classList.remove("hidden");
     }
 
-    /* =========================
-       5. START FULLSCREEN EXAM
-    ========================= */
     async function startLockedExam() {
         const examId = state.selectedExam.id;
         const lang = state.selectedLang;
@@ -314,9 +321,6 @@
         }
     }
 
-    /* =========================
-       6. QUESTION ENGINE
-    ========================= */
     function renderQuestion() {
         const questions = state.activeTest.questions;
         const q = questions[state.currentIndex];
@@ -395,9 +399,6 @@
         el.classList.toggle("danger", state.secondsLeft <= 120);
     }
 
-    /* =========================
-       7. ANTI-CHEAT LOCK
-    ========================= */
     function triggerCheatViolation(reason) {
         if (!state.examActive) return;
 
@@ -457,9 +458,6 @@
         }
     });
 
-    /* =========================
-       8. SUBMIT, RESULT & CERT
-    ========================= */
     function submitExam(reason = "") {
         if (!state.examActive) return;
         state.examActive = false;
@@ -539,7 +537,6 @@
         $("resWrong").textContent = wrong;
         $("resSkipped").textContent = skipped;
 
-        // Certificate Eligibility Check
         const certBox = $("certClaimBox");
         const meta = state.selectedTestMeta;
         $("certStatusMsg").textContent = "";
@@ -567,9 +564,6 @@
         window.scrollTo({ top: 0, behavior: "smooth" });
     }
 
-    /* =========================
-       9. EVENTS
-    ========================= */
     function bindEvents() {
         $("backToFoldersBtn").addEventListener("click", () => {
             $("testsView").classList.add("hidden");
@@ -670,9 +664,6 @@
         });
     }
 
-    /* =========================
-       INIT
-    ========================= */
     document.addEventListener("DOMContentLoaded", async () => {
         bindEvents();
         await mountLayout();
