@@ -1,0 +1,188 @@
+<!DOCTYPE html>
+<html lang="en" class="dark">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+    <meta name="color-scheme" content="dark">
+    <meta name="theme-color" content="#060911">
+    <meta name="robots" content="noindex, nofollow">
+    <title>Admin Promo Vault — Examora</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
+
+    <link rel="stylesheet" href="/css/promo-builder.css">
+</head>
+<body>
+
+    <!-- 1. UNAUTHORIZED DEVICE WALL -->
+    <main id="deniedScreen" class="center-screen hidden">
+        <section class="card gate-card">
+            <div class="lock-icon danger-icon" aria-hidden="true">🔒</div>
+            <div class="badge badge-red">403 • Unauthorized Device</div>
+            <h2>Access Blocked</h2>
+            <p class="meta desc">
+                Ye Examora Admin Promo Vault sirf owner ke registered device par hi khulta hai.
+                Dusre devices par access permanently blocked hai.
+            </p>
+            <a href="/index.html" class="btn btn-ghost full-btn">← Examora Home par jaayein</a>
+        </section>
+    </main>
+
+    <!-- 2. FINGERPRINT / DEVICE BIND GATE -->
+    <main id="authScreen" class="center-screen hidden">
+        <section class="card gate-card">
+            <div class="lock-icon" aria-hidden="true">👆</div>
+            <div id="gateBadge" class="badge badge-blue">Examora Admin Vault</div>
+            <h2 id="gateTitle">Verify Your Identity</h2>
+            <p id="gateSubtitle" class="meta desc">
+                Apne phone ke Fingerprint se unlock karein.
+            </p>
+
+            <!-- Mode A: Registered Device -> One-Tap Fingerprint Unlock -->
+            <div id="bioUnlockBox" class="hidden">
+                <button id="bioUnlockBtn" class="btn btn-primary full-btn">
+                    Unlock with Fingerprint
+                </button>
+                <button id="showPinFallbackBtn" class="btn btn-ghost btn-sm mt-12">
+                    PIN se unlock karein
+                </button>
+            </div>
+
+            <!-- Mode B: First-Time Device Bind OR PIN Fallback -->
+            <div id="pinBox" class="hidden">
+                <input id="pinInput" type="password" inputmode="numeric" placeholder="Master Admin PIN daalein" autocomplete="off">
+                <button id="pinSubmitBtn" class="btn btn-primary full-btn mt-12">
+                    Verify PIN &amp; Bind Fingerprint
+                </button>
+                <button id="backToBioBtn" class="btn btn-ghost btn-sm mt-12 hidden">
+                    ← Fingerprint par wapas jaayein
+                </button>
+            </div>
+
+            <div id="authError" class="err" role="alert"></div>
+        </section>
+    </main>
+
+    <!-- 3. MAIN SECURE PROMO BUILDER -->
+    <main id="appScreen" class="wrap hidden">
+        <header class="top-bar">
+            <div>
+                <div class="brand">Examora Promo Vault</div>
+                <div class="meta">Fingerprint Locked • Time-Limited Signed Codes</div>
+            </div>
+            <div class="actions">
+                <button id="toggleSecurityBtn" class="btn btn-ghost btn-sm">Device Lock</button>
+                <button id="lockNowBtn" class="btn btn-danger btn-sm">Lock</button>
+            </div>
+        </header>
+
+        <!-- DEVICE LOCK & SECURITY PANEL -->
+        <section id="securityPanel" class="card hidden">
+            <h3>Device Lock &amp; Fingerprint Status</h3>
+            <div id="securityStatusText" class="meta mt-8"></div>
+
+            <div class="mt-14">
+                <label>Is Device ka Lock ID (Dusre phones block karne ke liye)</label>
+                <div id="myDeviceHash" class="hash-box"></div>
+                <div class="actions">
+                    <button id="copyDeviceHashBtn" class="btn btn-ghost btn-sm">Copy Device Lock ID</button>
+                    <button id="rebindBioBtn" class="btn btn-ghost btn-sm">Re-Register Fingerprint</button>
+                </div>
+                <p class="meta mt-8">
+                    Is ID ko <code>js/promo-builder.js</code> me <code>LOCKED_DEVICE_ID</code> ke andar paste karke save kar dein — uske baad koi aur device is page ko nahi khol payega.
+                </p>
+            </div>
+
+            <div class="divider"></div>
+
+            <div>
+                <label>Master PIN Change karein (Naya SHA-256 Hash banayein)</label>
+                <div class="inline-row">
+                    <input id="newPinInput" type="password" inputmode="numeric" placeholder="Naya PIN (min 4 digits)">
+                    <button id="makePinHashBtn" class="btn btn-ghost btn-sm nowrap">Generate Hash</button>
+                </div>
+                <div id="generatedPinHash" class="hash-box hidden"></div>
+                <button id="copyPinHashBtn" class="btn btn-ghost btn-sm hidden">Copy PIN Hash</button>
+            </div>
+        </section>
+
+        <!-- PROMO GENERATOR CARD -->
+        <section class="card">
+            <h3 class="mb-14">Create Time-Limited Promo Code</h3>
+
+            <div class="grid-2">
+                <div>
+                    <label for="examSelect">Target Exam</label>
+                    <select id="examSelect">
+                        <option value="ALL">ALL Paid Tests (Universal)</option>
+                        <option value="UPSC">UPSC</option>
+                        <option value="BPSC">BPSC</option>
+                        <option value="SSC">SSC</option>
+                        <option value="BANKING">Banking</option>
+                        <option value="RAILWAY">Railway</option>
+                        <option value="JEE">JEE</option>
+                        <option value="NEET">NEET</option>
+                    </select>
+                </div>
+
+                <div>
+                    <label for="testIdInput">Test Number (ALL ke liye blank chhodein)</label>
+                    <input id="testIdInput" type="number" min="1" placeholder="e.g. 1 (Test 01 ke liye)">
+                </div>
+
+                <div>
+                    <label for="validitySelect">Validity Time (Expiry)</label>
+                    <select id="validitySelect">
+                        <option value="15m">15 Minutes</option>
+                        <option value="1h" selected>1 Hour</option>
+                        <option value="6h">6 Hours</option>
+                        <option value="24h">24 Hours (1 Day)</option>
+                        <option value="3d">3 Days</option>
+                        <option value="7d">7 Days</option>
+                        <option value="30d">30 Days</option>
+                        <option value="custom">Custom Date &amp; Time</option>
+                    </select>
+                </div>
+
+                <div>
+                    <label for="qtyInput">Quantity (1 - 20 codes)</label>
+                    <input id="qtyInput" type="number" min="1" max="20" value="1">
+                </div>
+            </div>
+
+            <div id="customExpiryWrap" class="mt-12 hidden">
+                <label for="customExpiryInput">Custom Expiry Date &amp; Time</label>
+                <input id="customExpiryInput" type="datetime-local">
+            </div>
+
+            <div class="mt-12">
+                <label for="noteInput">Note / Student Name (Optional)</label>
+                <input id="noteInput" type="text" placeholder="e.g. Amit Kumar • UPSC Batch">
+            </div>
+
+            <button id="generateBtn" class="btn btn-primary full-btn mt-16">
+                Generate Secure Promo Code
+            </button>
+        </section>
+
+        <!-- GENERATED CODES LIST -->
+        <section class="card">
+            <div class="top-bar mb-6">
+                <h3>Generated Codes (<span id="codeCount">0</span>)</h3>
+                <div class="actions">
+                    <button id="copyJsonBtn" class="btn btn-ghost btn-sm">Copy JSON</button>
+                    <button id="clearExpiredBtn" class="btn btn-danger btn-sm">Clear Expired</button>
+                </div>
+            </div>
+            <p class="meta">Har code me expiry time lock hai — samay khatam hote hi student ke device par invalid ho jayega.</p>
+            <div id="codesList"></div>
+        </section>
+    </main>
+
+    <div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+    <script src="/js/promo-builder.js"></script>
+</body>
+</html>
