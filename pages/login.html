@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="en" class="dark">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+    <meta name="theme-color" content="#060911">
+    <title>Login — Examora</title>
+
+    <link rel="manifest" href="/manifest.json">
+    <link rel="icon" type="image/png" href="/icons/icon-192.png">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
+
+    <link rel="stylesheet" href="/css/style.css">
+    <link rel="stylesheet" href="/css/progress.css">
+    <link rel="stylesheet" href="/css/header.css">
+    <link rel="stylesheet" href="/css/menu.css">
+    <link rel="stylesheet" href="/css/footer.css">
+    <link rel="stylesheet" href="/css/pages.css">
+</head>
+<body>
+    <div class="bg-ambient" aria-hidden="true"></div>
+    <div id="pageProgress" class="page-progress" aria-hidden="true"><div class="page-progress-bar"></div></div>
+
+    <div id="header"></div>
+    <div id="menu"></div>
+
+    <main class="app-main auth-wrap">
+        <div class="auth-card glass">
+            <div class="auth-head">
+                <span class="section-label">Welcome Back</span>
+                <h1>Login to <span class="text-gradient">Examora</span></h1>
+                <p>Apne account me login karein aur preparation continue karein.</p>
+            </div>
+
+            <form id="loginForm" class="auth-form">
+                <div class="field">
+                    <label for="loginEmail">Email Address</label>
+                    <input id="loginEmail" type="email" placeholder="you@example.com" required>
+                </div>
+
+                <div class="field">
+                    <label for="loginPassword">Password</label>
+                    <input id="loginPassword" type="password" placeholder="••••••••" required>
+                </div>
+
+                <div id="loginMsg" class="form-msg"></div>
+
+                <button type="submit" class="btn btn-primary" style="width:100%;">Login →</button>
+            </form>
+
+            <p class="auth-switch">
+                Naya account banana hai? <a href="/pages/register.html">Register karein</a>
+            </p>
+        </div>
+    </main>
+
+    <div id="footer"></div>
+
+    <script src="/js/progress.js"></script>
+    <script src="/js/menu.js"></script>
+    <script src="/js/auth.js"></script>
+    <script>
+        document.addEventListener("DOMContentLoaded", () => {
+            ExamoraAuth.mountShell();
+            if (ExamoraAuth.getCurrentUser()) {
+                window.location.href = "/pages/profile.html";
+                return;
+            }
+
+            document.getElementById("loginForm").addEventListener("submit", (e) => {
+                e.preventDefault();
+                const res = ExamoraAuth.login({
+                    email: document.getElementById("loginEmail").value,
+                    password: document.getElementById("loginPassword").value
+                });
+                const msg = document.getElementById("loginMsg");
+                if (!res.ok) {
+                    msg.className = "form-msg error";
+                    msg.textContent = res.message;
+                } else {
+                    msg.className = "form-msg success";
+                    msg.textContent = "Login successful! Redirecting...";
+                    setTimeout(() => (window.location.href = "/pages/profile.html"), 500);
+                }
+            });
+        });
+    </script>
+</body>
+</html>
