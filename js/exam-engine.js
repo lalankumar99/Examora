@@ -1,5 +1,5 @@
 /* =========================================================
-   EXAMORA — Folder Catalog, PWA Gate & Anti-Cheat Engine
+   EXAMORA — Catalog, Paid Unlock, PWA Gate, Anti-Cheat & Cert
    File: js/exam-engine.js
    ========================================================= */
 
@@ -8,6 +8,7 @@
 
     const MAX_WARNINGS = 3;
     const OPTION_KEYS = ["A", "B", "C", "D", "E"];
+    const UNLOCK_STORAGE_KEY = "examora_unlocked_tests";
 
     const state = {
         catalog: null,
@@ -15,6 +16,7 @@
         selectedTestMeta: null,
         selectedLang: null,
         activeTest: null,
+        lastResult: null,
         currentIndex: 0,
         answers: {},
         marked: new Set(),
@@ -28,7 +30,7 @@
     const $ = (id) => document.getElementById(id);
 
     /* =========================
-       1. PWA STANDALONE CHECK
+       1. PWA & UNLOCK STORAGE
     ========================= */
     function isInstalledPWA() {
         return (
@@ -38,13 +40,36 @@
         );
     }
 
+    function getTestKey(examId, testId) {
+        return `${examId}:${testId}`;
+    }
+
+    function getUnlockedSet() {
+        try {
+            return new Set(JSON.parse(localStorage.getItem(UNLOCK_STORAGE_KEY) || "[]"));
+        } catch {
+            return new Set();
+        }
+    }
+
+    function isTestUnlocked(examId, testMeta) {
+        if (!testMeta.isPaid) return true;
+        return getUnlockedSet().has(getTestKey(examId, testMeta.id));
+    }
+
+    function markTestUnlocked(examId, testId) {
+        const set = getUnlockedSet();
+        set.add(getTestKey(examId, testId));
+        localStorage.setItem(UNLOCK_STORAGE_KEY, JSON.stringify([...set]));
+    }
+
     window.addEventListener("beforeinstallprompt", (e) => {
         e.preventDefault();
         state.deferredInstallPrompt = e;
     });
 
     /* =========================
-       2. LOAD HEADER / FOOTER
+       2. LAYOUT LOADER
     ========================= */
     async function mountLayout() {
         const parts = [
@@ -77,7 +102,6 @@
 
         renderFolders();
 
-        // Direct open via URL: /tests/tests.html?exam=upsc
         const params = new URLSearchParams(window.location.search);
         const examParam = params.get("exam");
         if (examParam) {
@@ -118,9 +142,29 @@
         grid.innerHTML = "";
 
         exam.tests.forEach((test) => {
+            const unlocked = isTestUnlocked(exam.id, test);
+            let priceBadge = `<span class="badge-free">Free</span>`;
+            if (test.isPaid) {
+                priceBadge = unlocked
+                    ? `<span class="badge-unlocked">✓ Unlocked</span>`
+                    : `<span class="badge-paid">👑 Paid • ₹${test.price || 49}</span>`;
+            }
+
+            const certBadge = test.certificate
+                ? `<span class="badge-cert">🏆 Certificate</span>`
+                : "";
+
+            const ctaText = test.isPaid && !unlocked
+                ? `Unlock Test (₹${test.price || 49}) →`
+                : `Select Language & Start →`;
+
             const card = document.createElement("article");
             card.className = "exam-test-card";
             card.innerHTML = `
+                <div class="test-card-badges">
+                    ${priceBadge}
+                    ${certBadge}
+                </div>
                 <h3>${test.title}</h3>
                 <p>${test.description || ""}</p>
                 <div class="test-chips">
@@ -128,9 +172,18 @@
                     <span>⏱️ ${test.durationMinutes} Min</span>
                     <span>🎯 +${test.marksPerQuestion} / -${test.negativeMarks || 0}</span>
                 </div>
-                <button class="btn btn-primary full-btn" type="button">Select Language &amp; Start →</button>
+                <button class="btn btn-primary full-btn" type="button">${ctaText}</button>
             `;
-            card.querySelector("button").addEventListener("click", () => openLanguageModal(test));
+
+            card.querySelector("button").addEventListener("click", () => {
+                state.selectedTestMeta = test;
+                if (test.isPaid && !isTestUnlocked(exam.id, test)) {
+                    openPaidModal(test);
+                } else {
+                    openLanguageModal(test);
+                }
+            });
+
             grid.appendChild(card);
         });
 
@@ -140,8 +193,36 @@
     }
 
     /* =========================
-       4. LANGUAGE -> PWA -> WARNING
+       4. PAID -> LANG -> PWA -> WARN
     ========================= */
+    function openPaidModal(testMeta) {
+        $("paidModalTitle").textContent = testMeta.title;
+        $("paidModalPrice").innerHTML = `Is premium test ki fees <strong>₹${testMeta.price || 49}</strong> hai. Payment complete karke apna Unlock Code neeche enter karein.`;
+        $("payNowLink").href = testMeta.paymentUrl || "#";
+        $("unlockCodeInput").value = "";
+        $("unlockError").textContent = "";
+        $("paidModal").classList.remove("hidden");
+    }
+
+    function verifyUnlockCode() {
+        const entered = $("unlockCodeInput").value.trim().toUpperCase();
+        const expected = String(state.selectedTestMeta?.unlockCode || "").trim().toUpperCase();
+
+        if (!entered) {
+            $("unlockError").textContent = "Please apna Unlock Code enter karein.";
+            return;
+        }
+
+        if (expected && entered === expected) {
+            markTestUnlocked(state.selectedExam.id, state.selectedTestMeta.id);
+            $("paidModal").classList.add("hidden");
+            openExamFolder(state.selectedExam.id);
+            openLanguageModal(state.selectedTestMeta);
+        } else {
+            $("unlockError").textContent = "Invalid Unlock Code. Dobara check karein.";
+        }
+    }
+
     function openLanguageModal(testMeta) {
         state.selectedTestMeta = testMeta;
         $("langModalTitle").textContent = testMeta.title;
@@ -165,19 +246,14 @@
         state.selectedLang = lang;
         $("langModal").classList.add("hidden");
 
-        // Mandatory PWA Install Check
         if (!isInstalledPWA()) {
-            openPwaGate();
+            const installBtn = $("installPwaBtn");
+            installBtn.style.display = state.deferredInstallPrompt ? "inline-flex" : "none";
+            $("pwaModal").classList.remove("hidden");
             return;
         }
 
         openWarningModal();
-    }
-
-    function openPwaGate() {
-        const installBtn = $("installPwaBtn");
-        installBtn.style.display = state.deferredInstallPrompt ? "inline-flex" : "none";
-        $("pwaModal").classList.remove("hidden");
     }
 
     function openWarningModal() {
@@ -188,6 +264,7 @@
             <span>${t.questionsCount} Questions</span>
             <span>${t.durationMinutes} Minutes</span>
             <span>Negative: -${t.negativeMarks || 0}</span>
+            ${t.certificate ? `<span>🏆 Cert ≥ ${t.passPercent || 60}%</span>` : ""}
         `;
         $("agreeCheck").checked = false;
         $("startLockedTestBtn").disabled = true;
@@ -206,13 +283,12 @@
         if (window.ExamoraProgress) ExamoraProgress.start();
 
         try {
-            // Request Fullscreen immediately on user click gesture
             if (document.documentElement.requestFullscreen) {
                 await document.documentElement.requestFullscreen().catch(() => {});
             }
 
             const res = await fetch(jsonPath);
-            if (!res.ok) throw new Error(`Test file nahi mili: ${jsonPath}`);
+            if (!res.ok) throw new Error(`Test JSON file nahi mili: ${jsonPath}`);
             const data = await res.json();
 
             state.activeTest = data;
@@ -320,7 +396,7 @@
     }
 
     /* =========================
-       7. ANTI-CHEAT LOCK SYSTEM
+       7. ANTI-CHEAT LOCK
     ========================= */
     function triggerCheatViolation(reason) {
         if (!state.examActive) return;
@@ -382,7 +458,7 @@
     });
 
     /* =========================
-       8. SUBMIT & RESULT REVIEW
+       8. SUBMIT, RESULT & CERT
     ========================= */
     function submitExam(reason = "") {
         if (!state.examActive) return;
@@ -401,6 +477,7 @@
         const questions = state.activeTest.questions;
         const pos = Number(state.activeTest.marksPerQuestion ?? state.selectedTestMeta.marksPerQuestion ?? 1);
         const neg = Number(state.activeTest.negativeMarks ?? state.selectedTestMeta.negativeMarks ?? 0);
+        const maxScore = Number((questions.length * pos).toFixed(2));
 
         let correct = 0;
         let wrong = 0;
@@ -443,14 +520,46 @@
         const score = Number((correct * pos - wrong * neg).toFixed(2));
         const attempted = correct + wrong;
         const accuracy = attempted ? Math.round((correct / attempted) * 100) : 0;
+        const scorePercent = maxScore > 0 ? Math.max(0, Math.round((score / maxScore) * 100)) : 0;
 
-        $("resultTitle").textContent = state.activeTest.title || state.selectedTestMeta.title;
+        state.lastResult = {
+            examName: state.selectedExam.name,
+            testTitle: state.activeTest.title || state.selectedTestMeta.title,
+            score,
+            maxScore,
+            accuracy,
+            scorePercent
+        };
+
+        $("resultTitle").textContent = state.lastResult.testTitle;
         $("resultReason").textContent = reason;
-        $("resScore").textContent = score;
+        $("resScore").textContent = `${score}/${maxScore}`;
         $("resAccuracy").textContent = `${accuracy}%`;
         $("resCorrect").textContent = correct;
         $("resWrong").textContent = wrong;
         $("resSkipped").textContent = skipped;
+
+        // Certificate Eligibility Check
+        const certBox = $("certClaimBox");
+        const meta = state.selectedTestMeta;
+        $("certStatusMsg").textContent = "";
+
+        if (meta.certificate) {
+            const passReq = Number(meta.passPercent || 60);
+            certBox.classList.remove("hidden");
+
+            if (scorePercent >= passReq) {
+                $("certClaimTitle").textContent = "🏆 Congratulations! Certificate Unlocked";
+                $("certClaimDesc").textContent = `Aapne ${scorePercent}% score kiya hai (Required: ${passReq}%). Apna naam daal kar HD Certificate download karein.`;
+                $("certInputWrap").classList.remove("hidden");
+            } else {
+                $("certClaimTitle").textContent = "🔒 Certificate Locked";
+                $("certClaimDesc").textContent = `Certificate unlock karne ke liye kam se kam ${passReq}% score chahiye (Aapka score: ${scorePercent}%). Dobara practice karein!`;
+                $("certInputWrap").classList.add("hidden");
+            }
+        } else {
+            certBox.classList.add("hidden");
+        }
 
         $("foldersView").classList.add("hidden");
         $("testsView").classList.add("hidden");
@@ -459,12 +568,18 @@
     }
 
     /* =========================
-       9. BUTTON BINDINGS
+       9. EVENTS
     ========================= */
     function bindEvents() {
         $("backToFoldersBtn").addEventListener("click", () => {
             $("testsView").classList.add("hidden");
             $("foldersView").classList.remove("hidden");
+        });
+
+        $("closePaidModal").addEventListener("click", () => $("paidModal").classList.add("hidden"));
+        $("verifyUnlockBtn").addEventListener("click", verifyUnlockCode);
+        $("unlockCodeInput").addEventListener("keydown", (e) => {
+            if (e.key === "Enter") verifyUnlockCode();
         });
 
         $("closeLangModal").addEventListener("click", () => $("langModal").classList.add("hidden"));
@@ -528,6 +643,23 @@
         $("submitExamBtn").addEventListener("click", () => {
             if (confirm("Kya aap test submit karna chahte hain?")) {
                 submitExam("Test submitted successfully.");
+            }
+        });
+
+        $("downloadCertBtn").addEventListener("click", () => {
+            const name = $("certNameInput").value.trim();
+            if (!name) {
+                $("certStatusMsg").textContent = "Please pehle apna poora naam enter karein.";
+                return;
+            }
+            $("certStatusMsg").textContent = "";
+            if (window.ExamoraCertificate && state.lastResult) {
+                const certId = window.ExamoraCertificate.download({
+                    studentName: name,
+                    ...state.lastResult
+                });
+                $("certStatusMsg").style.color = "#34d399";
+                $("certStatusMsg").textContent = `✓ Certificate (${certId}) download ho gaya!`;
             }
         });
 
