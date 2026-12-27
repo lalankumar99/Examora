@@ -18,6 +18,7 @@
     <link rel="stylesheet" href="/css/menu.css">
     <link rel="stylesheet" href="/css/footer.css">
     <link rel="stylesheet" href="/css/pages.css">
+    <link rel="stylesheet" href="/css/notifications.css">
 </head>
 <body>
     <div class="bg-ambient" aria-hidden="true"></div>
@@ -47,14 +48,15 @@
 
                 <div class="field">
                     <label for="regExam">Target Exam</label>
-                    <select id="regExam">
-                        <option value="UPSC">UPSC</option>
-                        <option value="BPSC">BPSC</option>
-                        <option value="SSC">SSC</option>
-                        <option value="Banking">Banking</option>
-                        <option value="Railway">Railway</option>
-                        <option value="JEE">JEE</option>
-                        <option value="NEET">NEET</option>
+                    <select id="regExam" required>
+                        <option value="UPSC" data-exam-id="upsc">🇮🇳 UPSC</option>
+                        <option value="BPSC" data-exam-id="bpsc">📚 BPSC</option>
+                        <option value="SSC" data-exam-id="ssc">📝 SSC</option>
+                        <option value="Banking" data-exam-id="banking">🏦 Banking</option>
+                        <option value="Railway" data-exam-id="railway">🚆 Railway</option>
+                        <option value="JEE" data-exam-id="jee">🔬 JEE</option>
+                        <option value="NEET" data-exam-id="neet">🩺 NEET</option>
+                        <option value="Junior Engineer (JE) Electrical" data-exam-id="je">⚡ Junior Engineer (JE) Electrical</option>
                     </select>
                 </div>
 
@@ -79,23 +81,56 @@
     <script src="/js/progress.js"></script>
     <script src="/js/menu.js"></script>
     <script src="/js/auth.js"></script>
+    <script src="/js/notifications.js"></script>
     <script>
+        async function loadDynamicTargetExams() {
+            const select = document.getElementById("regExam");
+            if (!select) return;
+            try {
+                const res = await fetch("/data/test/catalog.json", { cache: "no-cache" });
+                if (!res.ok) return;
+                const data = await res.json();
+                if (!Array.isArray(data.exams) || !data.exams.length) return;
+
+                select.innerHTML = "";
+                data.exams.forEach((exam) => {
+                    const opt = document.createElement("option");
+                    opt.value = exam.name || exam.id;
+                    opt.dataset.examId = String(exam.id || "").toLowerCase();
+                    opt.textContent = `${exam.icon ? exam.icon + " " : ""}${exam.name || exam.id}`;
+                    select.appendChild(opt);
+                });
+            } catch (_) {
+                // Offline hone par fallback static options use honge
+            }
+        }
+
         document.addEventListener("DOMContentLoaded", () => {
             ExamoraAuth.mountShell();
+            loadDynamicTargetExams();
 
             document.getElementById("registerForm").addEventListener("submit", (e) => {
                 e.preventDefault();
+                const emailVal = document.getElementById("regEmail").value.trim().toLowerCase();
+                const select = document.getElementById("regExam");
+                const selectedOpt = select.options[select.selectedIndex];
+                const examName = select.value;
+                const examId = (selectedOpt?.dataset?.examId || examName).toLowerCase();
+
                 const res = ExamoraAuth.register({
                     name: document.getElementById("regName").value,
-                    email: document.getElementById("regEmail").value,
-                    targetExam: document.getElementById("regExam").value,
+                    email: emailVal,
+                    targetExam: examName,
                     password: document.getElementById("regPassword").value
                 });
+
                 const msg = document.getElementById("regMsg");
                 if (!res.ok) {
                     msg.className = "form-msg error";
                     msg.textContent = res.message;
                 } else {
+                    // Notification engine ko turant is account ke exact examId se sync kar do
+                    localStorage.setItem("examora_extra_targets_" + emailVal, JSON.stringify([examId]));
                     msg.className = "form-msg success";
                     msg.textContent = "Account created! Redirecting to Profile...";
                     setTimeout(() => (window.location.href = "/pages/profile.html"), 500);
