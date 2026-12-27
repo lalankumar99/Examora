@@ -4,7 +4,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
     <meta name="theme-color" content="#060911">
-    <title>Profile — Examora</title>
+    <title>My Profile &amp; Test History — Examora</title>
 
     <link rel="manifest" href="/manifest.json">
     <link rel="icon" type="image/png" href="/icons/icon-192.png">
@@ -18,6 +18,8 @@
     <link rel="stylesheet" href="/css/menu.css">
     <link rel="stylesheet" href="/css/footer.css">
     <link rel="stylesheet" href="/css/pages.css">
+    <link rel="stylesheet" href="/css/notifications.css">
+    <link rel="stylesheet" href="/css/profile-dashboard.css">
 </head>
 <body>
     <div class="bg-ambient" aria-hidden="true"></div>
@@ -26,42 +28,84 @@
     <div id="header"></div>
     <div id="menu"></div>
 
-    <main class="app-main page-shell">
-        <div class="container">
-            <section class="profile-card glass">
-                <div class="profile-top">
-                    <div id="avatarCircle" class="avatar-circle">EX</div>
-                    <div class="profile-meta">
-                        <h1 id="profileName">Student</h1>
-                        <p id="profileEmail">Not logged in</p>
-                    </div>
+    <main class="app-main profile-wrap">
+        <!-- Profile Header -->
+        <section class="profile-hero glass">
+            <div class="profile-user">
+                <div id="profAvatar" class="profile-avatar">E</div>
+                <div class="profile-meta">
+                    <h1 id="profName">Guest Student</h1>
+                    <div id="profEmail" class="profile-email">Login karke apna record sync rakhein</div>
+                    <div id="profTargetBadge" class="profile-target-pill">🎯 Target: All Exams</div>
                 </div>
+            </div>
+            <div class="profile-hero-actions">
+                <a href="/tests/tests.html" class="btn btn-primary">Start New Test →</a>
+                <button id="authActionBtn" type="button" class="btn btn-outline">Logout</button>
+            </div>
+        </section>
 
-                <div class="profile-stats">
-                    <div class="p-stat">
-                        <strong id="statTarget">—</strong>
-                        <span>Target Exam</span>
-                    </div>
-                    <div class="p-stat">
-                        <strong id="statUnlocked">0</strong>
-                        <span>Unlocked Paid Tests</span>
-                    </div>
-                    <div class="p-stat">
-                        <strong id="statPwa">Browser</strong>
-                        <span>App Mode</span>
-                    </div>
-                    <div class="p-stat">
-                        <strong id="statJoined">—</strong>
-                        <span>Member Since</span>
-                    </div>
-                </div>
+        <!-- 4 Live Performance Stats -->
+        <section class="dash-stats">
+            <div class="stat-tile glass">
+                <span class="stat-icon">📝</span>
+                <strong id="statTotal">0</strong>
+                <span>Tests Attempted</span>
+            </div>
+            <div class="stat-tile glass">
+                <span class="stat-icon">🎯</span>
+                <strong id="statAccuracy">0%</strong>
+                <span>Average Accuracy</span>
+            </div>
+            <div class="stat-tile glass">
+                <span class="stat-icon">⭐</span>
+                <strong id="statBest">0%</strong>
+                <span>Best Score</span>
+            </div>
+            <div class="stat-tile glass">
+                <span class="stat-icon">🏆</span>
+                <strong id="statCerts">0</strong>
+                <span>Certificates</span>
+            </div>
+        </section>
 
-                <div class="profile-actions">
-                    <a href="/tests/tests.html" class="btn btn-primary">Explore Mock Tests →</a>
-                    <button id="logoutBtn" type="button" class="btn btn-outline">Logout</button>
-                </div>
-            </section>
-        </div>
+        <!-- Target Exam Update (Synced with Notifications) -->
+        <section class="dash-section glass">
+            <div class="dash-section-head">
+                <h2>🎯 Apna Lakshya (Target Exam)</h2>
+            </div>
+            <div class="target-update-row">
+                <select id="profileTargetSelect">
+                    <option value="UPSC" data-exam-id="upsc">🇮🇳 UPSC</option>
+                    <option value="BPSC" data-exam-id="bpsc">📚 BPSC</option>
+                    <option value="SSC" data-exam-id="ssc">📝 SSC</option>
+                    <option value="Banking" data-exam-id="banking">🏦 Banking</option>
+                    <option value="Railway" data-exam-id="railway">🚆 Railway</option>
+                    <option value="JEE" data-exam-id="jee">🔬 JEE</option>
+                    <option value="NEET" data-exam-id="neet">🩺 NEET</option>
+                    <option value="Junior Engineer (JE) Electrical" data-exam-id="je">⚡ Junior Engineer (JE) Electrical</option>
+                </select>
+                <button id="saveTargetBtn" type="button" class="btn btn-primary">Save Target</button>
+            </div>
+            <p id="targetSaveMsg" style="font-size:12px; color:#34d399; margin-top:8px;"></p>
+        </section>
+
+        <!-- Earned Certificates -->
+        <section class="dash-section glass">
+            <div class="dash-section-head">
+                <h2>🏆 Saved Certificates</h2>
+            </div>
+            <div id="certGrid" class="cert-grid"></div>
+        </section>
+
+        <!-- Test Attempt History -->
+        <section class="dash-section glass">
+            <div class="dash-section-head">
+                <h2>📊 Test Score History</h2>
+                <button id="clearHistoryBtn" type="button" class="btn btn-outline" style="padding:7px 12px; font-size:12px;">Clear History</button>
+            </div>
+            <div id="historyList" class="history-list"></div>
+        </section>
     </main>
 
     <div id="footer"></div>
@@ -69,29 +113,163 @@
     <script src="/js/progress.js"></script>
     <script src="/js/menu.js"></script>
     <script src="/js/auth.js"></script>
+    <script src="/js/certificate.js"></script>
+    <script src="/js/history.js"></script>
+    <script src="/js/notifications.js"></script>
     <script>
-        document.addEventListener("DOMContentLoaded", () => {
-            ExamoraAuth.mountShell();
-            const user = ExamoraAuth.getCurrentUser();
-            if (!user) {
-                window.location.href = "/pages/login.html";
-                return;
+        async function loadCatalogTargets(currentTarget) {
+            const sel = document.getElementById("profileTargetSelect");
+            try {
+                const res = await fetch("/data/test/catalog.json", { cache: "no-cache" });
+                if (res.ok) {
+                    const data = await res.json();
+                    if (Array.isArray(data.exams) && data.exams.length) {
+                        sel.innerHTML = "";
+                        data.exams.forEach((ex) => {
+                            const opt = document.createElement("option");
+                            opt.value = ex.name || ex.id;
+                            opt.dataset.examId = String(ex.id || "").toLowerCase();
+                            opt.textContent = `${ex.icon ? ex.icon + " " : ""}${ex.name || ex.id}`;
+                            sel.appendChild(opt);
+                        });
+                    }
+                }
+            } catch (_) {}
+
+            if (currentTarget) {
+                const match = [...sel.options].find(
+                    (o) => o.value.toLowerCase() === currentTarget.toLowerCase() ||
+                           o.dataset.examId === currentTarget.toLowerCase()
+                );
+                if (match) sel.value = match.value;
+            }
+        }
+
+        function renderDashboard() {
+            const user = ExamoraHistory.getCurrentUser();
+            const authBtn = document.getElementById("authActionBtn");
+
+            if (user) {
+                document.getElementById("profName").textContent = user.name || "Examora Student";
+                document.getElementById("profEmail").textContent = user.email || "";
+                document.getElementById("profAvatar").textContent = (user.name || "E").trim()[0].toUpperCase();
+                document.getElementById("profTargetBadge").textContent = `🎯 Target: ${user.targetExam || "All Exams"}`;
+                authBtn.textContent = "Logout";
+                authBtn.onclick = () => {
+                    if (window.ExamoraAuth && ExamoraAuth.logout) ExamoraAuth.logout();
+                    else localStorage.removeItem("examora_current_user");
+                    window.location.href = "/pages/login.html";
+                };
+            } else {
+                authBtn.textContent = "Login / Register";
+                authBtn.onclick = () => { window.location.href = "/pages/login.html"; };
             }
 
-            const initials = user.name.split(" ").map((w) => w[0]).join("").slice(0, 2).toUpperCase();
-            document.getElementById("avatarCircle").textContent = initials || "EX";
-            document.getElementById("profileName").textContent = user.name;
-            document.getElementById("profileEmail").textContent = user.email;
-            document.getElementById("statTarget").textContent = user.targetExam || "UPSC";
-            document.getElementById("statJoined").textContent = user.joinedAt || "2026";
+            const stats = ExamoraHistory.getStats();
+            document.getElementById("statTotal").textContent = stats.total;
+            document.getElementById("statAccuracy").textContent = `${stats.avgAccuracy}%`;
+            document.getElementById("statBest").textContent = `${stats.bestPercent}%`;
+            document.getElementById("statCerts").textContent = stats.certCount;
 
-            const unlocked = JSON.parse(localStorage.getItem("examora_unlocked_tests") || "[]");
-            document.getElementById("statUnlocked").textContent = unlocked.length;
+            const history = ExamoraHistory.getHistory();
 
-            const isPwa = window.matchMedia("(display-mode: standalone)").matches || window.navigator.standalone === true;
-            document.getElementById("statPwa").textContent = isPwa ? "PWA Installed ✓" : "Browser Mode";
+            // Render Certificates
+            const certGrid = document.getElementById("certGrid");
+            const certs = history.filter((h) => h.certEligible || h.certId);
+            if (!certs.length) {
+                certGrid.innerHTML = `<div class="empty-dash" style="grid-column:1/-1;">Abhi koi certificate unlock nahi hua hai. Kisi bhi Certificate Test me 60%+ score karein!</div>`;
+            } else {
+                certGrid.innerHTML = certs.map((c, i) => `
+                    <div class="cert-card">
+                        <h3>🏆 ${c.testTitle}</h3>
+                        <p>Score: <b>${c.score}/${c.maxScore}</b> (${c.scorePercent}%) • Accuracy: <b>${c.accuracy}%</b></p>
+                        <p>Date: ${new Date(c.date).toLocaleDateString("en-IN")}</p>
+                        <button type="button" class="btn btn-primary" style="padding:8px 12px; font-size:12px;" data-cert-idx="${i}">
+                            Download HD Certificate
+                        </button>
+                    </div>
+                `).join("");
 
-            document.getElementById("logoutBtn").addEventListener("click", ExamoraAuth.logout);
+                certGrid.querySelectorAll("button[data-cert-idx]").forEach((btn) => {
+                    btn.addEventListener("click", () => {
+                        const c = certs[Number(btn.dataset.certIdx)];
+                        const name = c.studentName || (user?.name) || prompt("Certificate ke liye apna naam likhein:");
+                        if (!name || !window.ExamoraCertificate) return;
+                        const certId = ExamoraCertificate.download({
+                            studentName: name,
+                            examName: c.examName,
+                            testTitle: c.testTitle,
+                            score: c.score,
+                            maxScore: c.maxScore,
+                            accuracy: c.accuracy,
+                            scorePercent: c.scorePercent
+                        });
+                        ExamoraHistory.attachCertificate(c.attemptId, certId, name);
+                    });
+                });
+            }
+
+            // Render History List
+            const listEl = document.getElementById("historyList");
+            if (!history.length) {
+                listEl.innerHTML = `<div class="empty-dash">Abhi tak koi test attempt nahi kiya gaya hai. <a href="/tests/tests.html" style="color:#38bdf8;">Pehla Mock Test shuru karein →</a></div>`;
+            } else {
+                listEl.innerHTML = history.map((h) => `
+                    <div class="history-item">
+                        <div class="history-info">
+                            <h3>${h.testTitle}</h3>
+                            <div class="history-chips">
+                                <span class="h-chip blue">${h.examName}</span>
+                                <span class="h-chip good">✓ ${h.correct} Correct</span>
+                                <span class="h-chip bad">✕ ${h.wrong} Wrong</span>
+                                <span class="h-chip">⏭ ${h.skipped} Skipped</span>
+                                <span class="h-chip">📅 ${new Date(h.date).toLocaleDateString("en-IN")}</span>
+                            </div>
+                        </div>
+                        <div class="history-right">
+                            <div class="history-score">
+                                <strong>${h.score}/${h.maxScore}</strong>
+                                <span>${h.accuracy}% Accuracy</span>
+                            </div>
+                            <a href="/tests/tests.html?exam=${encodeURIComponent(h.examId)}" class="btn btn-outline" style="padding:7px 11px; font-size:12px;">Retake</a>
+                        </div>
+                    </div>
+                `).join("");
+            }
+        }
+
+        document.addEventListener("DOMContentLoaded", async () => {
+            if (window.ExamoraAuth && ExamoraAuth.mountShell) ExamoraAuth.mountShell();
+            const user = ExamoraHistory.getCurrentUser();
+            await loadCatalogTargets(user?.targetExam || "");
+            renderDashboard();
+
+            document.getElementById("saveTargetBtn").addEventListener("click", () => {
+                const sel = document.getElementById("profileTargetSelect");
+                const opt = sel.options[sel.selectedIndex];
+                const examName = sel.value;
+                const examId = (opt?.dataset?.examId || examName).toLowerCase();
+
+                const u = ExamoraHistory.getCurrentUser();
+                if (u) {
+                    u.targetExam = examName;
+                    localStorage.setItem("examora_current_user", JSON.stringify(u));
+                    localStorage.setItem("examora_extra_targets_" + (u.email || "guest").toLowerCase(), JSON.stringify([examId]));
+                } else {
+                    localStorage.setItem("examora_extra_targets_guest", JSON.stringify([examId]));
+                }
+
+                document.getElementById("profTargetBadge").textContent = `🎯 Target: ${examName}`;
+                document.getElementById("targetSaveMsg").textContent = "✓ Target Exam updated & synced with Notifications!";
+                if (window.ExamoraNotifications) ExamoraNotifications.refresh();
+            });
+
+            document.getElementById("clearHistoryBtn").addEventListener("click", () => {
+                if (confirm("Kya aap apna poora Test History delete karna chahte hain?")) {
+                    ExamoraHistory.clearHistory();
+                    renderDashboard();
+                }
+            });
         });
     </script>
 </body>
