@@ -1,18 +1,33 @@
 <!DOCTYPE html>
 <html lang="en" class="dark">
-
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
     <meta name="color-scheme" content="dark">
     <meta name="theme-color" content="#060911">
-    <meta name="description" content="Examora — Smart Online Learning, Practice Sets & Mock Test Platform.">
 
-    <!-- Open Graph (WhatsApp / Telegram / Social Preview) -->
-    <meta property="og:title" content="Examora — Online Learning & Mock Test Platform">
-    <meta property="og:description" content="Practice topic-wise and full-length mock tests with instant results on Examora.">
+    <!-- Primary SEO Meta Tags (Google, Bing, Yahoo, DuckDuckGo) -->
+    <title>Examora — Free Online Mock Tests for UPSC, BPSC, SSC JE, Banking &amp; Railway</title>
+    <meta name="description" content="Practice free online mock tests in Hindi and English on Examora for UPSC, BPSC, Junior Engineer (SSC JE / RRB JE), SSC, Banking, Railway, JEE & NEET with instant results, detailed solutions, and verified HD certificates.">
+    <meta name="keywords" content="Examora, free online mock test, UPSC mock test Hindi, BPSC practice set, SSC JE electrical mock test, RRB JE reasoning test, Banking mock test, Railway NTPC test, online exam platform India, free test with certificate">
+    <meta name="author" content="Examora">
+    <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1">
+    <link rel="canonical" href="https://examoratest.vercel.app/">
+
+    <!-- Open Graph (WhatsApp, Telegram, Facebook Preview) -->
     <meta property="og:type" content="website">
-    <meta property="og:image" content="/icons/icon-192.png">
+    <meta property="og:site_name" content="Examora">
+    <meta property="og:url" content="https://examoratest.vercel.app/">
+    <meta property="og:title" content="Examora — Free Online Mock Tests &amp; Exam Practice Platform">
+    <meta property="og:description" content="UPSC, BPSC, JE Electrical, SSC, Banking, Railway &amp; NEET ke Hindi &amp; English mock tests — instant result, solution review aur HD certificate ke saath.">
+    <meta property="og:image" content="https://examoratest.vercel.app/icons/icon-192.png">
+    <meta property="og:locale" content="en_IN">
+
+    <!-- Twitter / X Card -->
+    <meta name="twitter:card" content="summary">
+    <meta name="twitter:title" content="Examora — Online Learning &amp; Mock Test Platform">
+    <meta name="twitter:description" content="Practice free Hindi &amp; English mock tests for UPSC, BPSC, SSC JE, Banking &amp; Railway with instant verified certificates.">
+    <meta name="twitter:image" content="https://examoratest.vercel.app/icons/icon-192.png">
 
     <!-- PWA Manifest & Mobile App Support -->
     <link rel="manifest" href="/manifest.json">
@@ -24,8 +39,6 @@
     <!-- Icons -->
     <link rel="icon" type="image/png" sizes="192x192" href="/icons/icon-192.png">
     <link rel="apple-touch-icon" href="/icons/icon-192.png">
-
-    <title>Examora — Online Learning &amp; Mock Tests</title>
 
     <!-- Modern Fonts (Plus Jakarta Sans + Inter) -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -43,18 +56,40 @@
     <link rel="stylesheet" href="/css/test.css">
     <link rel="stylesheet" href="/css/footer.css">
     <link rel="stylesheet" href="/css/menu.css">
-</head>
+    <link rel="stylesheet" href="/css/notifications.css">
 
+    <!-- Structured Data (Schema.org) for Google Rich Search -->
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "WebSite",
+      "name": "Examora",
+      "alternateName": "Examora Online Mock Test Platform",
+      "url": "https://examoratest.vercel.app/",
+      "description": "Free online mock tests and practice sets in Hindi and English for UPSC, BPSC, Junior Engineer (JE), SSC, Banking, Railway, JEE and NEET with instant results and HD certificates.",
+      "inLanguage": ["en", "hi"],
+      "publisher": {
+        "@type": "EducationalOrganization",
+        "name": "Examora",
+        "url": "https://examoratest.vercel.app/",
+        "logo": {
+          "@type": "ImageObject",
+          "url": "https://examoratest.vercel.app/icons/icon-192.png"
+        }
+      }
+    }
+    </script>
+</head>
 <body>
     <!-- Subtle Ambient Background Glow -->
     <div class="bg-ambient" aria-hidden="true"></div>
 
     <!-- Top Page Progress Bar -->
-    <div id="pageProgress" class="page-progress" role="progressbar" aria-label="Page loading" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" aria-hidden="true">
+    <div id="pageProgress" class="page-progress" role="progressbar" aria-label="Page loading" aria-hidden="true">
         <div class="page-progress-bar"></div>
     </div>
 
-    <!-- Header & Slide Menu -->
+    <!-- Dynamic Header & Menu -->
     <div id="header"></div>
     <div id="menu"></div>
 
@@ -62,37 +97,25 @@
     <main id="mainContent" class="app-main">
         <div id="hero"></div>
         <div id="category"></div>
-        <div id="tests"></div>
+        <div id="test"></div>
     </main>
 
-    <!-- Footer -->
+    <!-- Dynamic Footer -->
     <div id="footer"></div>
 
-    <!-- Fallback if JS is disabled -->
-    <noscript>
-        <div style="padding: 2rem; text-align: center; color: #e2e8f0; background: #060911;">
-            Examora ko chalane ke liye apne browser me JavaScript enable karein.
-        </div>
-    </noscript>
-
-    <!-- App Scripts -->
+    <!-- Core Scripts -->
     <script src="/js/progress.js"></script>
     <script src="/js/menu.js"></script>
     <script src="/js/app.js"></script>
+    <script src="/js/notifications.js"></script>
 
-    <!-- Service Worker -->
+    <!-- Service Worker Registration -->
     <script>
         if ("serviceWorker" in navigator) {
-            window.addEventListener("load", async () => {
-                try {
-                    const registration = await navigator.serviceWorker.register("/sw.js");
-                    console.log("Examora SW registered:", registration.scope);
-                } catch (error) {
-                    console.error("Examora SW registration failed:", error);
-                }
+            window.addEventListener("load", () => {
+                navigator.serviceWorker.register("/sw.js").catch(() => {});
             });
         }
     </script>
 </body>
-
 </html>
