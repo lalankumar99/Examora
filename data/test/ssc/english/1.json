@@ -1,0 +1,226 @@
+{
+  "title": "SSC Reasoning & GK Set 01",
+  "description": "15 Reasoning + 15 General Awareness (GK) high-yield practice questions for SSC CGL, CHSL & GD.",
+  "exam": "SSC",
+  "language": "English",
+  "durationMinutes": 20,
+  "marksPerQuestion": 2,
+  "negativeMarks": 0.5,
+  "questions": [
+    {
+      "id": 1,
+      "question": "[Reasoning] Find the next term in the number series: 7, 14, 28, 56, 112, ?",
+      "options": ["196", "212", "224", "240"],
+      "answer": 2,
+      "explanation": "Each term is doubled (×2): 112 × 2 = 224."
+    },
+    {
+      "id": 2,
+      "question": "[Reasoning] Complete the series: 100, 96, 88, 76, 60, ?",
+      "options": ["36", "40", "44", "48"],
+      "answer": 1,
+      "explanation": "Successive differences are -4, -8, -12, -16; the next difference is -20, so 60 - 20 = 40."
+    },
+    {
+      "id": 3,
+      "question": "[Reasoning] Choose the related word: India : New Delhi :: Japan : ?",
+      "options": ["Beijing", "Seoul", "Tokyo", "Bangkok"],
+      "answer": 2,
+      "explanation": "Just as New Delhi is the capital of India, Tokyo is the capital of Japan."
+    },
+    {
+      "id": 4,
+      "question": "[Reasoning] Choose the related number: 9 : 81 :: 12 : ?",
+      "options": ["121", "132", "144", "156"],
+      "answer": 2,
+      "explanation": "9² = 81, similarly 12² = 144."
+    },
+    {
+      "id": 5,
+      "question": "[Reasoning] If DELHI is coded as EFMIJ in a certain language, how will PATNA be coded?",
+      "options": ["QBUOB", "QBTNB", "RBUOB", "QAUOB"],
+      "answer": 0,
+      "explanation": "Each letter shifts forward by +1: P+1=Q, A+1=B, T+1=U, N+1=O, A+1=B ⇒ QBUOB."
+    },
+    {
+      "id": 6,
+      "question": "[Reasoning] Find the odd number out from the following:",
+      "options": ["11", "13", "17", "21"],
+      "answer": 3,
+      "explanation": "11, 13, and 17 are prime numbers, whereas 21 is a composite number (3 × 7)."
+    },
+    {
+      "id": 7,
+      "question": "[Reasoning] Find the odd shape out from the following:",
+      "options": ["Triangle", "Square", "Circle", "Cube"],
+      "answer": 3,
+      "explanation": "Triangle, Square, and Circle are 2D shapes, whereas Cube is a 3D solid."
+    },
+    {
+      "id": 8,
+      "question": "[Reasoning] Find the next letter in the series: Z, X, V, T, R, ?",
+      "options": ["O", "P", "Q", "N"],
+      "answer": 1,
+      "explanation": "Each letter moves backward by -2 positions: R(18) - 2 = 16, which is P."
+    },
+    {
+      "id": 9,
+      "question": "[Reasoning] A is the brother of B. C is the father of A. D is the brother of C. How is D related to B?",
+      "options": ["Father", "Uncle", "Brother", "Grandfather"],
+      "answer": 1,
+      "explanation": "C is also B's father, and D is C's brother; therefore D is B's Uncle."
+    },
+    {
+      "id": 10,
+      "question": "[Reasoning] Sohan walks 5 km South, then turns right and walks 12 km. What is his shortest distance from the starting point?",
+      "options": ["13 km", "15 km", "17 km", "14 km"],
+      "answer": 0,
+      "explanation": "Shortest distance = √(5² + 12²) = √(25 + 144) = √169 = 13 km."
+    },
+    {
+      "id": 11,
+      "question": "[Reasoning] In a row of 35 students, Rohan is 14th from the left. What is his rank from the right?",
+      "options": ["20th", "21st", "22nd", "23rd"],
+      "answer": 2,
+      "explanation": "Rank from the right = 35 - 14 + 1 = 22nd."
+    },
+    {
+      "id": 12,
+      "question": "[Reasoning] If 'P' means '+', 'Q' means '-', 'R' means '×', and 'S' means '÷', what is the value of 18 S 3 R 4 P 5 Q 7?",
+      "options": ["20", "22", "24", "26"],
+      "answer": 1,
+      "explanation": "18 ÷ 3 × 4 + 5 - 7 = 6 × 4 + 5 - 7 = 24 + 5 - 7 = 22."
+    },
+    {
+      "id": 13,
+      "question": "[Reasoning] What is the angle between the hour hand and the minute hand of a clock at exactly 2:00?",
+      "options": ["30°", "45°", "60°", "90°"],
+      "answer": 2,
+      "explanation": "The hour hand moves 30° per hour, so at 2:00 the angle is 2 × 30° = 60°."
+    },
+    {
+      "id": 14,
+      "question": "[Reasoning] Statements: All lions are animals. All tigers are animals. Conclusions: I. Some animals are lions. II. Some animals are tigers.",
+      "options": [
+        "Only I follows",
+        "Only II follows",
+        "Both I and II follow",
+        "Neither follows"
+      ],
+      "answer": 2,
+      "explanation": "From both statements, some animals are lions and some animals are tigers — both conclusions follow."
+    },
+    {
+      "id": 15,
+      "question": "[Reasoning] Which of the following words will appear first in an English dictionary?",
+      "options": ["Apple", "Apply", "April", "Apex"],
+      "answer": 3,
+      "explanation": "Dictionary order: Apex (A-p-e) → Apple → Apply → April, so Apex comes first."
+    },
+    {
+      "id": 16,
+      "question": "[GK] When was the Constitution of India adopted by the Constituent Assembly?",
+      "options": ["15 August 1947", "26 November 1949", "26 January 1950", "9 December 1946"],
+      "answer": 1,
+      "explanation": "The Constitution was adopted on 26 November 1949 and came into full effect on 26 January 1950."
+    },
+    {
+      "id": 17,
+      "question": "[GK] In which Part of the Indian Constitution are Fundamental Rights enshrined?",
+      "options": ["Part II", "Part III", "Part IV", "Part V"],
+      "answer": 1,
+      "explanation": "Fundamental Rights are included in Part III (Articles 12 to 35) of the Indian Constitution."
+    },
+    {
+      "id": 18,
+      "question": "[GK] The First Battle of Panipat (1526) was fought between Babur and which ruler?",
+      "options": ["Hemu", "Ibrahim Lodi", "Rana Sanga", "Sher Shah Suri"],
+      "answer": 1,
+      "explanation": "Babur defeated Ibrahim Lodi in the First Battle of Panipat (1526), establishing the Mughal Empire in India."
+    },
+    {
+      "id": 19,
+      "question": "[GK] Which revolutionary popularized the famous slogan 'Inquilab Zindabad'?",
+      "options": ["Subhas Chandra Bose", "Bhagat Singh", "Chandrashekhar Azad", "Bal Gangadhar Tilak"],
+      "answer": 1,
+      "explanation": "Coined by Hasrat Mohani, the slogan 'Inquilab Zindabad' was popularized across India by Shaheed Bhagat Singh."
+    },
+    {
+      "id": 20,
+      "question": "[GK] In which Indian state is Mount Kangchenjunga located?",
+      "options": ["Himachal Pradesh", "Uttarakhand", "Sikkim", "Arunachal Pradesh"],
+      "answer": 2,
+      "explanation": "Mount Kangchenjunga (8,586 m) is located in Sikkim on the India-Nepal border and is the third-highest peak in the world."
+    },
+    {
+      "id": 21,
+      "question": "[GK] In which layer of the Earth's atmosphere is the Ozone Layer found?",
+      "options": ["Troposphere", "Stratosphere", "Mesosphere", "Ionosphere"],
+      "answer": 1,
+      "explanation": "The Ozone Layer lies in the Stratosphere and shields Earth from harmful ultraviolet (UV) radiation."
+    },
+    {
+      "id": 22,
+      "question": "[GK] Which is the largest gland in the human body?",
+      "options": ["Pancreas", "Thyroid", "Liver", "Pituitary gland"],
+      "answer": 2,
+      "explanation": "The Liver is the largest gland in the human body and secretes bile juice to aid digestion."
+    },
+    {
+      "id": 23,
+      "question": "[GK] What is the chemical formula of common table salt?",
+      "options": ["NaOH", "NaCl", "Na₂CO₃", "NaHCO₃"],
+      "answer": 1,
+      "explanation": "Common salt is chemically Sodium Chloride, with the formula NaCl."
+    },
+    {
+      "id": 24,
+      "question": "[GK] What is the SI unit of electric current?",
+      "options": ["Volt", "Ohm", "Ampere", "Watt"],
+      "answer": 2,
+      "explanation": "Electric current is measured in Amperes (A) using an ammeter."
+    },
+    {
+      "id": 25,
+      "question": "[GK] Who authored the ancient treatise 'Arthashastra'?",
+      "options": ["Megasthenes", "Kautilya (Chanakya)", "Kalidasa", "Banabhatta"],
+      "answer": 1,
+      "explanation": "Kautilya (Chanakya / Vishnugupta), chief advisor to Chandragupta Maurya, wrote 'Arthashastra' on statecraft and economics."
+    },
+    {
+      "id": 26,
+      "question": "[GK] Who is the ex-officio Chairperson of NITI Aayog in India?",
+      "options": ["President", "Prime Minister", "Finance Minister", "RBI Governor"],
+      "answer": 1,
+      "explanation": "The Prime Minister of India serves as the ex-officio Chairperson of NITI Aayog (formed on 1 January 2015)."
+    },
+    {
+      "id": 27,
+      "question": "[GK] 'Kathakali' is a classical dance form of which Indian state?",
+      "options": ["Tamil Nadu", "Kerala", "Andhra Pradesh", "Odisha"],
+      "answer": 1,
+      "explanation": "Kathakali and Mohiniyattam are classical dance forms originating from Kerala."
+    },
+    {
+      "id": 28,
+      "question": "[GK] Which is the largest planet in our Solar System?",
+      "options": ["Saturn", "Jupiter", "Mars", "Venus"],
+      "answer": 1,
+      "explanation": "Jupiter is the largest planet in our Solar System in both diameter and mass."
+    },
+    {
+      "id": 29,
+      "question": "[GK] On which date is World Environment Day celebrated every year?",
+      "options": ["22 April", "5 June", "16 September", "10 December"],
+      "answer": 1,
+      "explanation": "World Environment Day is observed globally every year on 5 June to promote environmental awareness."
+    },
+    {
+      "id": 30,
+      "question": "[GK] Which component is known as the 'Brain of the Computer'?",
+      "options": ["RAM", "ROM", "CPU", "Hard Disk"],
+      "answer": 2,
+      "explanation": "The CPU (Central Processing Unit) executes instructions and performs calculations, earning it the title 'Brain of the Computer'."
+    }
+  ]
+}
