@@ -1,0 +1,61 @@
+{
+  "_निर्देश": "हर नए पोस्ट या टेस्ट के लिए 'notifications' के सबसे ऊपर नया { ... } जोड़ें। हर बार नई unique 'id' (जैसे n8, n9) दें। 'exam' में 'all', 'je', 'upsc', 'bpsc', 'ssc', 'banking', 'railway', 'jee', या 'neet' लिखें।",
+  "notifications": [
+    {
+      "id": "n7",
+      "exam": "banking",
+      "title": "🏦 Banking Set 01 (Hindi + English) Live!",
+      "message": "IBPS, SBI और RBI के लिए 30 प्रश्नों का नया Quant, Reasoning और Banking Awareness मॉक टेस्ट अभी दें।",
+      "url": "/tests/tests.html?exam=banking",
+      "date": "2026-12-27"
+    },
+    {
+      "id": "n6",
+      "exam": "je",
+      "title": "⚡ JE Non-Verbal Reasoning Test 03 जुड़ा",
+      "message": "SSC JE और RRB JE के लिए पासा, घन, आकृति गिनती और दर्पण प्रतिबिंब का नया टेस्ट (Hindi + English) तैयार है।",
+      "url": "/tests/tests.html?exam=je",
+      "date": "2026-12-26"
+    },
+    {
+      "id": "n5",
+      "exam": "je",
+      "title": "⚡ JE Reasoning Test 02 Live",
+      "message": "Junior Engineer (JE) के लिए 30 प्रश्नों का General Intelligence & Reasoning मॉक टेस्ट शुरू हो चुका है।",
+      "url": "/tests/tests.html?exam=je",
+      "date": "2026-12-26"
+    },
+    {
+      "id": "n4",
+      "exam": "je",
+      "title": "⚡ JE Electrical Technical Mock Test 01",
+      "message": "Basic Electrical, Machines, Power Systems और Electronics पर आधारित 30 प्रश्नों का फ्री सर्टिफिकेट टेस्ट।",
+      "url": "/tests/tests.html?exam=je",
+      "date": "2026-12-26"
+    },
+    {
+      "id": "n3",
+      "exam": "bpsc",
+      "title": "📚 BPSC Prelims Practice Set 01 जारी",
+      "message": "बिहार स्पेशल GK और सामान्य अध्ययन (30 प्रश्न • Hindi + English) के साथ तुरंत रैंक व सर्टिफिकेट पाएं।",
+      "url": "/tests/tests.html?exam=bpsc",
+      "date": "2026-12-26"
+    },
+    {
+      "id": "n2",
+      "exam": "upsc",
+      "title": "🇮🇳 UPSC GS Mock Test 01 (50 प्रश्न)",
+      "message": "Polity, History और Geography का पूरा 50 प्रश्नों वाला फुल मॉक टेस्ट अब Hindi और English दोनों में उपलब्ध है।",
+      "url": "/tests/tests.html?exam=upsc",
+      "date": "2026-12-26"
+    },
+    {
+      "id": "n1",
+      "exam": "all",
+      "title": "🎉 Examora में आपका स्वागत है!",
+      "message": "अपने अकाउंट के Target Exam के हर नए टेस्ट और अपडेट का सीधा नोटिफिकेशन पाने के लिए ऊपर 'Allow' पर टैप करें।",
+      "url": "/tests/tests.html",
+      "date": "2026-12-26"
+    }
+  ]
+}
