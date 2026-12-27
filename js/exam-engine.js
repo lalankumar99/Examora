@@ -1,8 +1,3 @@
-/* =========================================================
-   EXAMORA — Auto-Discovery, Paid/Promo Unlock, PWA & Anti-Cheat
-   File: js/exam-engine.js
-   ========================================================= */
-
 (() => {
     "use strict";
 
@@ -11,6 +6,9 @@
     const MAX_AUTO_SCAN = 50;
     const OPTION_KEYS = ["A", "B", "C", "D", "E"];
     const UNLOCK_STORAGE_KEY = "examora_unlocked_tests";
+    const CURRENT_USER_KEY = "examora_current_user";
+
+    const jsonCache = new Map();
 
     const state = {
         catalog: null,
@@ -25,6 +23,7 @@
         warnings: 0,
         lastViolationAt: 0,
         examActive: false,
+        totalDurationSec: 0,
         secondsLeft: 0,
         timerId: null,
         deferredInstallPrompt: null,
@@ -32,6 +31,11 @@
     };
 
     const $ = (id) => document.getElementById(id);
+
+    function on(id, event, handler) {
+        const el = $(id);
+        if (el) el.addEventListener(event, handler);
+    }
 
     function escHtml(str) {
         return String(str ?? "")
@@ -50,6 +54,21 @@
         );
     }
 
+    function getCurrentUserName() {
+        try {
+            if (window.ExamoraAuth && typeof window.ExamoraAuth.getCurrentUser === "function") {
+                const u = window.ExamoraAuth.getCurrentUser();
+                if (u?.name) return u.name;
+            }
+            const raw = localStorage.getItem(CURRENT_USER_KEY);
+            if (!raw) return "";
+            const parsed = JSON.parse(raw);
+            return parsed?.name || "";
+        } catch {
+            return "";
+        }
+    }
+
     function getTestKey(examId, testId) {
         return `${examId}:${testId}`;
     }
@@ -63,7 +82,7 @@
     }
 
     function isTestUnlocked(examId, testMeta) {
-        if (!testMeta.isPaid) return true;
+        if (!testMeta?.isPaid) return true;
         return getUnlockedSet().has(getTestKey(examId, testMeta.id));
     }
 
@@ -71,6 +90,18 @@
         const set = getUnlockedSet();
         set.add(getTestKey(examId, testId));
         localStorage.setItem(UNLOCK_STORAGE_KEY, JSON.stringify([...set]));
+    }
+
+    function updateUrlExam(examId) {
+        try {
+            const url = new URL(window.location.href);
+            if (examId) {
+                url.searchParams.set("exam", examId);
+            } else {
+                url.searchParams.delete("exam");
+            }
+            window.history.replaceState({}, "", url.toString());
+        } catch (_) {}
     }
 
     window.addEventListener("beforeinstallprompt", (e) => {
@@ -103,17 +134,24 @@
         );
     }
 
-    async function fetchJsonSafe(path) {
+    async function fetchJsonSafe(path, useCache = true) {
+        if (useCache && jsonCache.has(path)) {
+            return jsonCache.get(path);
+        }
         try {
             const res = await fetch(path, { cache: "no-cache" });
-            if (!res.ok) return null;
-            return await res.json();
+            if (!res.ok) {
+                jsonCache.set(path, null);
+                return null;
+            }
+            const data = await res.json();
+            jsonCache.set(path, data);
+            return data;
         } catch {
             return null;
         }
     }
 
-    // Sync a catalog test with its real JSON (checks both hindi & english fallback)
     async function syncTestFromJSON(examId, test) {
         const tryLangs = Array.isArray(test.languages) && test.languages.length
             ? test.languages
@@ -144,7 +182,6 @@
         };
     }
 
-    // AUTO-DISCOVERY: Detects new numbered JSON files (3.json, 4.json...) without editing catalog.json
     async function discoverExtraTests(exam) {
         if (exam._autoScanned) return exam.tests;
 
@@ -165,7 +202,7 @@
                 fetchJsonSafe(`/data/test/${exam.id}/english/${idStr}.json`)
             ]);
 
-            if (!hiData && !enData) break; // Stop immediately on first missing number
+            if (!hiData && !enData) break;
 
             const sample = hiData || enData;
             const langs = [];
@@ -241,6 +278,7 @@
 
         const token = ++state.folderLoadToken;
         state.selectedExam = exam;
+        updateUrlExam(exam.id);
 
         $("selectedExamTitle").textContent = `${exam.name} Mock Tests`;
         $("selectedExamSubtitle").textContent = exam.subtitle || "";
@@ -250,19 +288,19 @@
         $("testsView").classList.remove("hidden");
 
         const grid = $("examTestGrid");
-        grid.innerHTML = `<div class="exam-test-card skeleton" style="min-height:220px;"></div>`;
+        grid.innerHTML = `
+            <div class="exam-test-card skeleton" style="min-height:220px;"></div>
+            <div class="exam-test-card skeleton" style="min-height:220px;"></div>
+        `;
 
-        // 1. Auto-discover any extra numbered JSON files in this exam folder
         await discoverExtraTests(exam);
         if (token !== state.folderLoadToken) return;
 
-        // 2. Sync all tests with their actual JSON metadata
         const syncedTests = await Promise.all(
             (exam.tests || []).map((test) => syncTestFromJSON(exam.id, test))
         );
         if (token !== state.folderLoadToken) return;
 
-        // Refresh folder count in background
         renderFolders();
         grid.innerHTML = "";
 
@@ -322,6 +360,7 @@
         $("unlockCodeInput").value = "";
         $("unlockError").textContent = "";
         $("paidModal").classList.remove("hidden");
+        setTimeout(() => $("unlockCodeInput")?.focus(), 80);
     }
 
     function verifyUnlockCode() {
@@ -333,7 +372,6 @@
             return;
         }
 
-        // Signed Time-Limited Promo Code + Static Catalog Code verification
         if (window.ExamoraPromo && typeof window.ExamoraPromo.verifyPromoCode === "function") {
             const res = window.ExamoraPromo.verifyPromoCode(
                 entered,
@@ -353,7 +391,6 @@
             return;
         }
 
-        // Fallback agar promo-validator.js load na ho
         const expected = String(state.selectedTestMeta?.unlockCode || "").trim().toUpperCase();
         if (expected && entered === expected) {
             errEl.textContent = "";
@@ -391,7 +428,9 @@
 
         if (!isInstalledPWA()) {
             const installBtn = $("installPwaBtn");
-            installBtn.style.display = state.deferredInstallPrompt ? "inline-flex" : "none";
+            if (installBtn) {
+                installBtn.style.display = state.deferredInstallPrompt ? "inline-flex" : "none";
+            }
             $("pwaModal").classList.remove("hidden");
             return;
         }
@@ -428,14 +467,14 @@
                 await document.documentElement.requestFullscreen().catch(() => {});
             }
 
-            const res = await fetch(jsonPath, { cache: "no-cache" });
-            if (!res.ok) throw new Error(`Test JSON file nahi mili: ${jsonPath}`);
-            const data = await res.json();
+            const data = await fetchJsonSafe(jsonPath, true);
+            if (!data) throw new Error(`Test JSON file nahi mili: ${jsonPath}`);
 
             if (!Array.isArray(data.questions) || !data.questions.length) {
                 throw new Error("Is test me koi question nahi mila.");
             }
 
+            const durationMin = Number(data.durationMinutes || state.selectedTestMeta.durationMinutes || 10);
             state.activeTest = data;
             state.currentIndex = 0;
             state.answers = {};
@@ -443,7 +482,8 @@
             state.warnings = 0;
             state.lastViolationAt = Date.now();
             state.examActive = true;
-            state.secondsLeft = (data.durationMinutes || state.selectedTestMeta.durationMinutes || 10) * 60;
+            state.totalDurationSec = durationMin * 60;
+            state.secondsLeft = state.totalDurationSec;
 
             $("warningModal").classList.add("hidden");
             $("resultView").classList.add("hidden");
@@ -493,11 +533,15 @@
         $("prevQBtn").disabled = state.currentIndex === 0;
         $("nextQBtn").textContent = state.currentIndex === questions.length - 1 ? "Finish ✓" : "Next →";
 
+        const arenaBody = $("examArena");
+        if (arenaBody) arenaBody.scrollTop = 0;
+
         renderPalette();
     }
 
     function renderPalette() {
         const grid = $("paletteGrid");
+        if (!grid) return;
         grid.innerHTML = "";
 
         state.activeTest.questions.forEach((_, idx) => {
@@ -535,14 +579,24 @@
         const mins = Math.floor(Math.max(0, state.secondsLeft) / 60);
         const secs = Math.max(0, state.secondsLeft) % 60;
         const el = $("examTimer");
+        if (!el) return;
         el.textContent = `${String(mins).padStart(2, "0")}:${String(secs).padStart(2, "0")}`;
         el.classList.toggle("danger", state.secondsLeft <= 120);
+    }
+
+    function confirmAndSubmit() {
+        const total = state.activeTest?.questions?.length || 0;
+        const answered = Object.keys(state.answers).length;
+        const unanswered = Math.max(0, total - answered);
+        const promptMsg = `Answered: ${answered}/${total} | Unanswered: ${unanswered}\nKya aap test submit karna chahte hain?`;
+        if (confirm(promptMsg)) {
+            submitExam("Test submitted successfully.");
+        }
     }
 
     function triggerCheatViolation(reason) {
         if (!state.examActive) return;
 
-        // Prevent double-penalty when blur + visibilitychange fire together
         const now = Date.now();
         if (now - state.lastViolationAt < VIOLATION_COOLDOWN_MS) return;
         state.lastViolationAt = now;
@@ -562,6 +616,7 @@
 
     function updateCheatBadge() {
         const badge = $("cheatBadge");
+        if (!badge) return;
         badge.textContent = `🛡️ ${state.warnings}/${MAX_WARNINGS}`;
         badge.classList.toggle("warn", state.warnings > 0);
     }
@@ -592,14 +647,42 @@
 
     document.addEventListener("keydown", (e) => {
         if (!state.examActive) return;
+
+        const keyLower = e.key.toLowerCase();
         const blocked =
             e.key === "F12" ||
             e.key === "PrintScreen" ||
-            ((e.ctrlKey || e.metaKey) && ["c", "v", "x", "u", "p", "s", "a"].includes(e.key.toLowerCase())) ||
-            ((e.ctrlKey || e.metaKey) && e.shiftKey && ["i", "j", "c"].includes(e.key.toLowerCase()));
+            ((e.ctrlKey || e.metaKey) && ["c", "v", "x", "u", "p", "s", "a"].includes(keyLower)) ||
+            ((e.ctrlKey || e.metaKey) && e.shiftKey && ["i", "j", "c"].includes(keyLower));
+
         if (blocked) {
             e.preventDefault();
             triggerCheatViolation("Restricted shortcut press detect hua!");
+            return;
+        }
+
+        if (!$("cheatOverlay").classList.contains("hidden")) return;
+
+        if (e.key === "ArrowRight" && state.currentIndex < state.activeTest.questions.length - 1) {
+            state.currentIndex++;
+            renderQuestion();
+        } else if (e.key === "ArrowLeft" && state.currentIndex > 0) {
+            state.currentIndex--;
+            renderQuestion();
+        } else if (keyLower === "m") {
+            if (state.marked.has(state.currentIndex)) {
+                state.marked.delete(state.currentIndex);
+            } else {
+                state.marked.add(state.currentIndex);
+            }
+            renderQuestion();
+        } else if (/^[1-5]$/.test(e.key)) {
+            const idx = Number(e.key) - 1;
+            const opts = state.activeTest.questions[state.currentIndex]?.options || [];
+            if (idx < opts.length) {
+                state.answers[state.currentIndex] = idx;
+                renderQuestion();
+            }
         }
     });
 
@@ -621,6 +704,7 @@
         const pos = Number(state.activeTest.marksPerQuestion ?? state.selectedTestMeta.marksPerQuestion ?? 1);
         const neg = Number(state.activeTest.negativeMarks ?? state.selectedTestMeta.negativeMarks ?? 0);
         const maxScore = Number((questions.length * pos).toFixed(2));
+        const timeTakenSec = Math.max(1, state.totalDurationSec - Math.max(0, state.secondsLeft));
 
         let correct = 0;
         let wrong = 0;
@@ -664,15 +748,35 @@
         const attempted = correct + wrong;
         const accuracy = attempted ? Math.round((correct / attempted) * 100) : 0;
         const scorePercent = maxScore > 0 ? Math.max(0, Math.round((score / maxScore) * 100)) : 0;
+        const meta = state.selectedTestMeta;
+        const passReq = Number(meta.passPercent || 60);
+        const certEligible = Boolean(meta.certificate && scorePercent >= passReq);
 
         state.lastResult = {
+            examId: state.selectedExam.id,
             examName: state.selectedExam.name,
-            testTitle: state.activeTest.title || state.selectedTestMeta.title,
+            testId: meta.id,
+            testTitle: state.activeTest.title || meta.title,
+            lang: state.selectedLang || "hindi",
             score,
             maxScore,
             accuracy,
-            scorePercent
+            scorePercent,
+            correct,
+            wrong,
+            skipped,
+            totalQuestions: questions.length,
+            timeTakenSec,
+            passPercent: passReq,
+            certificateEarned: certEligible
         };
+
+        if (window.ExamoraHistory && typeof window.ExamoraHistory.saveAttempt === "function") {
+            const savedRecord = window.ExamoraHistory.saveAttempt(state.lastResult);
+            if (savedRecord?.id) {
+                state.lastResult.attemptId = savedRecord.id;
+            }
+        }
 
         $("resultTitle").textContent = state.lastResult.testTitle;
         $("resultReason").textContent = reason;
@@ -683,17 +787,21 @@
         $("resSkipped").textContent = skipped;
 
         const certBox = $("certClaimBox");
-        const meta = state.selectedTestMeta;
         $("certStatusMsg").textContent = "";
 
         if (meta.certificate) {
-            const passReq = Number(meta.passPercent || 60);
             certBox.classList.remove("hidden");
 
-            if (scorePercent >= passReq) {
+            if (certEligible) {
                 $("certClaimTitle").textContent = "🏆 Congratulations! Certificate Unlocked";
                 $("certClaimDesc").textContent = `Aapne ${scorePercent}% score kiya hai (Required: ${passReq}%). Apna naam daal kar HD Certificate download karein.`;
                 $("certInputWrap").classList.remove("hidden");
+
+                const nameInput = $("certNameInput");
+                if (nameInput && !nameInput.value.trim()) {
+                    const userName = getCurrentUserName();
+                    if (userName) nameInput.value = userName;
+                }
             } else {
                 $("certClaimTitle").textContent = "🔒 Certificate Locked";
                 $("certClaimDesc").textContent = `Certificate unlock karne ke liye kam se kam ${passReq}% score chahiye (Aapka score: ${scorePercent}%). Dobara practice karein!`;
@@ -710,22 +818,23 @@
     }
 
     function bindEvents() {
-        $("backToFoldersBtn").addEventListener("click", () => {
+        on("backToFoldersBtn", "click", () => {
             $("testsView").classList.add("hidden");
             $("foldersView").classList.remove("hidden");
+            updateUrlExam(null);
         });
 
-        $("closePaidModal").addEventListener("click", () => $("paidModal").classList.add("hidden"));
-        $("verifyUnlockBtn").addEventListener("click", verifyUnlockCode);
-        $("unlockCodeInput").addEventListener("keydown", (e) => {
+        on("closePaidModal", "click", () => $("paidModal").classList.add("hidden"));
+        on("verifyUnlockBtn", "click", verifyUnlockCode);
+        on("unlockCodeInput", "keydown", (e) => {
             if (e.key === "Enter") verifyUnlockCode();
         });
 
-        $("closeLangModal").addEventListener("click", () => $("langModal").classList.add("hidden"));
-        $("closePwaModal").addEventListener("click", () => $("pwaModal").classList.add("hidden"));
-        $("closeWarningModal").addEventListener("click", () => $("warningModal").classList.add("hidden"));
+        on("closeLangModal", "click", () => $("langModal").classList.add("hidden"));
+        on("closePwaModal", "click", () => $("pwaModal").classList.add("hidden"));
+        on("closeWarningModal", "click", () => $("warningModal").classList.add("hidden"));
 
-        $("installPwaBtn").addEventListener("click", async () => {
+        on("installPwaBtn", "click", async () => {
             if (!state.deferredInstallPrompt) return;
             state.deferredInstallPrompt.prompt();
             await state.deferredInstallPrompt.userChoice;
@@ -733,13 +842,13 @@
             $("pwaModal").classList.add("hidden");
         });
 
-        $("agreeCheck").addEventListener("change", (e) => {
+        on("agreeCheck", "change", (e) => {
             $("startLockedTestBtn").disabled = !e.target.checked;
         });
 
-        $("startLockedTestBtn").addEventListener("click", startLockedExam);
+        on("startLockedTestBtn", "click", startLockedExam);
 
-        $("returnFullscreenBtn").addEventListener("click", async () => {
+        on("returnFullscreenBtn", "click", async () => {
             if (document.documentElement.requestFullscreen) {
                 await document.documentElement.requestFullscreen().catch(() => {});
             }
@@ -747,7 +856,7 @@
             $("cheatOverlay").classList.add("hidden");
         });
 
-        $("markReviewBtn").addEventListener("click", () => {
+        on("markReviewBtn", "click", () => {
             if (state.marked.has(state.currentIndex)) {
                 state.marked.delete(state.currentIndex);
             } else {
@@ -756,39 +865,35 @@
             renderQuestion();
         });
 
-        $("clearOptBtn").addEventListener("click", () => {
+        on("clearOptBtn", "click", () => {
             delete state.answers[state.currentIndex];
             renderQuestion();
         });
 
-        $("prevQBtn").addEventListener("click", () => {
+        on("prevQBtn", "click", () => {
             if (state.currentIndex > 0) {
                 state.currentIndex--;
                 renderQuestion();
             }
         });
 
-        $("nextQBtn").addEventListener("click", () => {
+        on("nextQBtn", "click", () => {
             if (state.currentIndex < state.activeTest.questions.length - 1) {
                 state.currentIndex++;
                 renderQuestion();
-            } else if (confirm("Kya aap test submit karna chahte hain?")) {
-                submitExam("Test submitted successfully.");
+            } else {
+                confirmAndSubmit();
             }
         });
 
-        $("paletteToggleBtn").addEventListener("click", () => $("paletteDrawer").classList.toggle("hidden"));
-        $("closePaletteBtn").addEventListener("click", () => $("paletteDrawer").classList.add("hidden"));
+        on("paletteToggleBtn", "click", () => $("paletteDrawer").classList.toggle("hidden"));
+        on("closePaletteBtn", "click", () => $("paletteDrawer").classList.add("hidden"));
+        on("submitExamBtn", "click", confirmAndSubmit);
 
-        $("submitExamBtn").addEventListener("click", () => {
-            if (confirm("Kya aap test submit karna chahte hain?")) {
-                submitExam("Test submitted successfully.");
-            }
-        });
-
-        $("downloadCertBtn").addEventListener("click", () => {
+        on("downloadCertBtn", "click", () => {
             const name = $("certNameInput").value.trim();
             if (!name) {
+                $("certStatusMsg").style.color = "#f87171";
                 $("certStatusMsg").textContent = "Please pehle apna poora naam enter karein.";
                 return;
             }
@@ -798,13 +903,20 @@
                     studentName: name,
                     ...state.lastResult
                 });
+                if (window.ExamoraHistory && typeof window.ExamoraHistory.saveCertificate === "function") {
+                    window.ExamoraHistory.saveCertificate({
+                        certId,
+                        studentName: name,
+                        ...state.lastResult
+                    });
+                }
                 $("certStatusMsg").style.color = "#34d399";
-                $("certStatusMsg").textContent = `✓ Certificate (${certId}) download ho gaya!`;
+                $("certStatusMsg").textContent = `✓ Certificate (${certId}) download ho gaya aur Profile me save ho gaya!`;
             }
         });
 
-        $("retakeTestBtn").addEventListener("click", () => openWarningModal());
-        $("backToHubBtn").addEventListener("click", () => {
+        on("retakeTestBtn", "click", () => openWarningModal());
+        on("backToHubBtn", "click", () => {
             $("resultView").classList.add("hidden");
             $("testsView").classList.remove("hidden");
         });
@@ -816,7 +928,10 @@
         try {
             await loadCatalog();
         } catch (err) {
-            $("folderGrid").innerHTML = `<p class="text-muted">${escHtml(err.message)}</p>`;
+            const grid = $("folderGrid");
+            if (grid) {
+                grid.innerHTML = `<p class="text-muted">${escHtml(err.message)}</p>`;
+            }
         }
         document.dispatchEvent(new CustomEvent("examora:ready"));
     });
