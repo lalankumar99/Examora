@@ -1,0 +1,5 @@
+User-agent: *
+Allow: /
+Disallow: /pages/promo-builder.html
+
+Sitemap: https://examoratest.vercel.app/sitemap.xml
