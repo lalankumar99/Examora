@@ -1,0 +1,676 @@
+{
+  "title": "JE Electrical Master Question Bank — 60 Questions (English)",
+  "description": "60 core Electrical Engineering questions for SSC JE, RRB JE, BSPHCL JE, and State JE covering Basic Electrical, Machines, Power Systems, Measurements, and Electronics.",
+  "questionsToServe": 30,
+  "durationMinutes": 30,
+  "marksPerQuestion": 1,
+  "negativeMarks": 0.25,
+  "isPaid": false,
+  "price": 0,
+  "paymentUrl": "#",
+  "unlockCode": "",
+  "certificate": true,
+  "passPercent": 60,
+  "questions": [
+    {
+      "question": "Ohm's Law is NOT applicable to which of the following?",
+      "options": [
+        "Copper conductors",
+        "Carbon resistors",
+        "Semiconductors and vacuum tubes (Non-linear elements)",
+        "Manganin wire"
+      ],
+      "answer": 2,
+      "explanation": "Ohm's Law applies only to linear elements; it does not hold for non-linear devices like diodes, transistors, and vacuum tubes."
+    },
+    {
+      "question": "Kirchhoff's Current Law (KCL) is based on the principle of conservation of:",
+      "options": [
+        "Charge",
+        "Energy",
+        "Momentum",
+        "Mass"
+      ],
+      "answer": 0,
+      "explanation": "KCL states that the total current entering a node equals the total current leaving it, which is based on conservation of electric charge."
+    },
+    {
+      "question": "Kirchhoff's Voltage Law (KVL) is based on the principle of conservation of:",
+      "options": [
+        "Charge",
+        "Energy",
+        "Power",
+        "Magnetic flux"
+      ],
+      "answer": 1,
+      "explanation": "The algebraic sum of all voltages around any closed loop is zero, representing conservation of energy."
+    },
+    {
+      "question": "The resistance of a conductor is inversely proportional to its:",
+      "options": [
+        "Length",
+        "Resistivity",
+        "Cross-sectional area",
+        "Temperature"
+      ],
+      "answer": 2,
+      "explanation": "From R = ρ(L/A), resistance is inversely proportional to the cross-sectional area (A)."
+    },
+    {
+      "question": "If three resistors of 10 Ω each are connected in parallel, what is the equivalent resistance?",
+      "options": [
+        "30 Ω",
+        "3.33 Ω",
+        "5 Ω",
+        "10 Ω"
+      ],
+      "answer": 1,
+      "explanation": "For n identical resistors connected in parallel, R_eq = R/n = 10/3 = 3.33 Ω."
+    },
+    {
+      "question": "In a purely inductive AC circuit, what is the phase relationship between current and voltage?",
+      "options": [
+        "Current lags voltage by 90°",
+        "Current leads voltage by 90°",
+        "Current and voltage are in phase",
+        "Current and voltage are 180° out of phase"
+      ],
+      "answer": 0,
+      "explanation": "In a pure inductor, current lags the applied voltage by 90° and the power factor is zero lagging."
+    },
+    {
+      "question": "What is the average power consumed in a purely capacitive AC circuit?",
+      "options": [
+        "V × I",
+        "V × I / 2",
+        "I²R",
+        "Zero"
+      ],
+      "answer": 3,
+      "explanation": "For a pure capacitor, phase angle φ = 90°, so average power P = VI cos(90°) = 0."
+    },
+    {
+      "question": "What is the Form Factor of a pure sine wave?",
+      "options": [
+        "1.00",
+        "1.11",
+        "1.414",
+        "0.707"
+      ],
+      "answer": 1,
+      "explanation": "Form Factor = RMS value / Average value = (0.707 Vm) / (0.637 Vm) = 1.11."
+    },
+    {
+      "question": "What is the Peak Factor (Crest Factor) of a pure sine wave?",
+      "options": [
+        "1.11",
+        "1.732",
+        "1.414",
+        "0.637"
+      ],
+      "answer": 2,
+      "explanation": "Peak Factor = Maximum value (Vm) / RMS value (Vm/√2) = √2 = 1.414."
+    },
+    {
+      "question": "According to the Maximum Power Transfer Theorem, what is the efficiency of a DC circuit at maximum power transfer?",
+      "options": [
+        "25%",
+        "50%",
+        "75%",
+        "100%"
+      ],
+      "answer": 1,
+      "explanation": "Maximum power transfer occurs when RL = Rth, meaning half of the generated power is dissipated in the source resistance, giving 50% efficiency."
+    },
+    {
+      "question": "At resonance in a series RLC circuit, the total impedance of the circuit is:",
+      "options": [
+        "Minimum and purely resistive (Z = R)",
+        "Maximum and purely inductive",
+        "Infinite",
+        "Zero"
+      ],
+      "answer": 0,
+      "explanation": "At series resonance, XL = XC, so the net reactance cancels out and impedance becomes minimum (Z = R) with maximum current."
+    },
+    {
+      "question": "What is the SI unit of magnetic flux?",
+      "options": [
+        "Tesla",
+        "Henry",
+        "Weber",
+        "Gauss"
+      ],
+      "answer": 2,
+      "explanation": "The SI unit of magnetic flux is Weber (Wb), while magnetic flux density is measured in Tesla (Wb/m²)."
+    },
+    {
+      "question": "A DC generator operates on which fundamental principle?",
+      "options": [
+        "Faraday's Laws of Electromagnetic Induction",
+        "Coulomb's Law of Electrostatics",
+        "Ohm's Law",
+        "Kirchhoff's Law"
+      ],
+      "answer": 0,
+      "explanation": "When a conductor rotates in a magnetic field, it cuts magnetic flux and an EMF is induced according to Faraday's Laws."
+    },
+    {
+      "question": "What is the primary function of a commutator in a DC generator?",
+      "options": [
+        "To step up the generated voltage",
+        "To convert alternating EMF induced in the armature into DC for the external circuit",
+        "To eliminate armature reaction",
+        "To regulate speed"
+      ],
+      "answer": 1,
+      "explanation": "A commutator acts as a mechanical rectifier, converting the AC generated in the armature coils into unidirectional DC output."
+    },
+    {
+      "question": "Which insulating material is used between the copper commutator segments of a DC machine?",
+      "options": [
+        "Rubber",
+        "PVC",
+        "Mica",
+        "Porcelain"
+      ],
+      "answer": 2,
+      "explanation": "Thin sheets of mica are used between copper commutator segments because of mica's high dielectric strength and heat resistance."
+    },
+    {
+      "question": "Why should a DC series motor NEVER be started without a mechanical load?",
+      "options": [
+        "It will fail to start",
+        "Its starting torque becomes zero",
+        "Its armature winding remains cold",
+        "Its speed rises to a dangerously high value"
+      ],
+      "answer": 3,
+      "explanation": "At no-load, armature current and field flux become very small; since speed N ∝ 1/φ, the motor accelerates to a dangerously high speed."
+    },
+    {
+      "question": "DC shunt motors are commonly used for which type of applications?",
+      "options": [
+        "Electric traction and cranes",
+        "Lathe machines, drilling machines, and constant-speed loads",
+        "High starting torque hoists",
+        "Arc welding sets only"
+      ],
+      "answer": 1,
+      "explanation": "DC shunt motors maintain nearly constant speed from no-load to full-load, making them ideal for lathes and machine tools."
+    },
+    {
+      "question": "Why is the core of a transformer constructed using thin laminations?",
+      "options": [
+        "To reduce eddy current loss",
+        "To reduce hysteresis loss",
+        "To reduce copper loss",
+        "To increase core weight"
+      ],
+      "answer": 0,
+      "explanation": "Laminating the core increases the resistance to circulating eddy currents, significantly reducing eddy current loss."
+    },
+    {
+      "question": "Which material is most commonly used for making power transformer cores?",
+      "options": [
+        "Cast iron",
+        "Aluminium",
+        "CRGO Silicon Steel",
+        "Hard-drawn copper"
+      ],
+      "answer": 2,
+      "explanation": "Cold Rolled Grain Oriented (CRGO) silicon steel provides high magnetic permeability and very low hysteresis loss."
+    },
+    {
+      "question": "The rating of a power transformer is always expressed in:",
+      "options": [
+        "kW",
+        "kVA",
+        "kVAR",
+        "HP"
+      ],
+      "answer": 1,
+      "explanation": "Transformer copper loss depends on current (I) and core loss depends on voltage (V), independent of load power factor; hence rating is in kVA."
+    },
+    {
+      "question": "A Buchholz relay in a transformer provides protection against:",
+      "options": [
+        "All internal faults",
+        "External short circuits only",
+        "Lightning surges only",
+        "Over-voltage only"
+      ],
+      "answer": 0,
+      "explanation": "A Buchholz relay is a gas-actuated relay mounted between the main tank and conservator that detects all incipient and major internal faults."
+    },
+    {
+      "question": "Which substance is used inside a transformer breather to absorb moisture from incoming air?",
+      "options": [
+        "Sodium chloride",
+        "Calcium carbonate",
+        "Silica gel",
+        "Sulphuric acid"
+      ],
+      "answer": 2,
+      "explanation": "Silica gel absorbs moisture to keep transformer oil dry; dry silica gel is blue and turns pink when saturated with moisture."
+    },
+    {
+      "question": "What is the synchronous speed of a 4-pole, 50 Hz, 3-phase induction motor?",
+      "options": [
+        "1000 RPM",
+        "1500 RPM",
+        "3000 RPM",
+        "750 RPM"
+      ],
+      "answer": 1,
+      "explanation": "Ns = (120 × f) / P = (120 × 50) / 4 = 1500 RPM."
+    },
+    {
+      "question": "If the slip (s) of a 3-phase induction motor becomes zero, what will be the induced rotor current and torque?",
+      "options": [
+        "Maximum",
+        "Half of rated value",
+        "Infinite",
+        "Zero"
+      ],
+      "answer": 3,
+      "explanation": "At s = 0, relative speed between the rotating magnetic field and rotor is zero, so no EMF, rotor current, or torque is produced."
+    },
+    {
+      "question": "An over-excited synchronous motor running at no-load acts as a:",
+      "options": [
+        "Synchronous condenser (Power factor improver)",
+        "Induction generator",
+        "Reactor (Inductor)",
+        "Step-up transformer"
+      ],
+      "answer": 0,
+      "explanation": "An over-excited synchronous motor at no-load draws leading current, functioning like a capacitor bank to improve power factor."
+    },
+    {
+      "question": "What is the main function of damper windings in an alternator?",
+      "options": [
+        "To increase voltage regulation",
+        "To prevent hunting",
+        "To reduce copper loss",
+        "To double the output frequency"
+      ],
+      "answer": 1,
+      "explanation": "Damper windings suppress rotor oscillations (hunting) caused by sudden load changes in synchronous machines."
+    },
+    {
+      "question": "What is the standard power transmission frequency in India?",
+      "options": [
+        "50 Hz",
+        "60 Hz",
+        "25 Hz",
+        "100 Hz"
+      ],
+      "answer": 0,
+      "explanation": "The standard grid frequency in India is 50 Hz (with a permissible tolerance of ±3%)."
+    },
+    {
+      "question": "Which type of conductor is most widely used for overhead high-voltage transmission lines?",
+      "options": [
+        "Solid copper conductor",
+        "Galvanized iron wire",
+        "ACSR (Aluminium Conductor Steel Reinforced)",
+        "Nichrome wire"
+      ],
+      "answer": 2,
+      "explanation": "ACSR combines aluminium's high conductivity and low weight with a central steel core for high tensile strength."
+    },
+    {
+      "question": "Skin effect in transmission lines occurs in:",
+      "options": [
+        "DC supply only",
+        "AC supply only",
+        "Both AC and DC equally",
+        "Zero frequency only"
+      ],
+      "answer": 1,
+      "explanation": "Skin effect is frequency-dependent and concentrates AC current near the conductor's outer surface; it is absent in DC (f = 0)."
+    },
+    {
+      "question": "Under which condition does the Ferranti Effect occur in a long transmission line?",
+      "options": [
+        "At no-load or light load",
+        "At full load",
+        "During a short circuit",
+        "Only at lagging power factor load"
+      ],
+      "answer": 0,
+      "explanation": "At no-load or light load, line charging current causes the receiving-end voltage to become higher than the sending-end voltage."
+    },
+    {
+      "question": "How can corona loss in high-voltage transmission lines be reduced?",
+      "options": [
+        "By decreasing spacing between conductors",
+        "By using thinner conductors",
+        "By using bundled conductors or larger conductor diameter",
+        "By increasing supply frequency"
+      ],
+      "answer": 2,
+      "explanation": "Bundled conductors increase the effective diameter, reducing the surface electric field gradient and minimizing corona loss."
+    },
+    {
+      "question": "Up to what voltage level are pin-type insulators economically used?",
+      "options": [
+        "Up to 11 kV",
+        "Up to 33 kV",
+        "Up to 132 kV",
+        "Up to 400 kV"
+      ],
+      "answer": 1,
+      "explanation": "Above 33 kV, pin-type insulators become too bulky and expensive, so suspension-type insulators are used instead."
+    },
+    {
+      "question": "Why is transposition of conductors performed in overhead transmission lines?",
+      "options": [
+        "To equalize inductance and capacitance of all three phases and reduce interference with communication lines",
+        "To increase line resistance",
+        "To reduce conductor sag",
+        "To convert AC to DC"
+      ],
+      "answer": 0,
+      "explanation": "Transposition exchanges conductor positions at regular intervals so all three phases have equal average inductance and minimal inductive interference."
+    },
+    {
+      "question": "The breaking capacity of a circuit breaker is usually expressed in:",
+      "options": [
+        "Amperes (A)",
+        "Kilovolts (kV)",
+        "Megawatts (MW)",
+        "MVA"
+      ],
+      "answer": 3,
+      "explanation": "Breaking capacity of a 3-phase circuit breaker is √3 × V_L × I_breaking, expressed in MVA."
+    },
+    {
+      "question": "Which property of SF₆ gas makes it highly effective for arc quenching in circuit breakers?",
+      "options": [
+        "It is highly flammable",
+        "It is strongly electronegative and absorbs free electrons to extinguish the arc rapidly",
+        "It conducts electricity like a metal",
+        "It dissolves easily in water"
+      ],
+      "answer": 1,
+      "explanation": "Sulphur hexafluoride (SF₆) is non-flammable and strongly electronegative, quickly capturing free electrons to quench high-voltage arcs."
+    },
+    {
+      "question": "Which relay is most suitable for the protection of long transmission lines?",
+      "options": [
+        "Buchholz relay",
+        "Thermal overload relay",
+        "Mho relay (Distance relay)",
+        "Reverse power relay"
+      ],
+      "answer": 2,
+      "explanation": "A Mho (admittance) relay is inherently directional and least affected by power swings, making it ideal for long transmission lines."
+    },
+    {
+      "question": "What does HRC stand for in an HRC fuse?",
+      "options": [
+        "High Rupturing Capacity",
+        "High Resistance Circuit",
+        "Heavy Rated Current",
+        "High Reactance Control"
+      ],
+      "answer": 0,
+      "explanation": "HRC stands for High Rupturing Capacity; it safely interrupts very high short-circuit fault currents."
+    },
+    {
+      "question": "Which device is commonly used to improve a lagging power factor in power systems?",
+      "options": [
+        "Series inductor",
+        "Static capacitor bank or synchronous condenser",
+        "Resistive load",
+        "Frequency reducer"
+      ],
+      "answer": 1,
+      "explanation": "Static capacitor banks and over-excited synchronous condensers supply leading reactive power to bring power factor closer to unity."
+    },
+    {
+      "question": "Which type of power plant contributes the largest share of electricity generation in India?",
+      "options": [
+        "Coal-based thermal power plants",
+        "Tidal power plants",
+        "Geothermal power plants",
+        "Diesel power plants only"
+      ],
+      "answer": 0,
+      "explanation": "Coal-fired thermal power plants generate the largest share of India's total electrical energy."
+    },
+    {
+      "question": "What is the function of a moderator (such as graphite or heavy water) in a nuclear power plant?",
+      "options": [
+        "To completely shut down the reaction",
+        "To condense steam into water",
+        "To slow down fast neutrons",
+        "To generate electric current directly"
+      ],
+      "answer": 2,
+      "explanation": "A moderator slows down fast fission neutrons into thermal neutrons so that the chain reaction can be sustained efficiently."
+    },
+    {
+      "question": "A PMMC (Permanent Magnet Moving Coil) instrument can measure:",
+      "options": [
+        "DC only (average value)",
+        "AC only (RMS value)",
+        "Both AC and DC",
+        "High-frequency AC only"
+      ],
+      "answer": 0,
+      "explanation": "Deflection in a PMMC meter is proportional to the average value of current; since the average value of AC over a full cycle is zero, it measures DC only."
+    },
+    {
+      "question": "A Moving Iron (MI) instrument can be used to measure:",
+      "options": [
+        "DC only",
+        "AC only",
+        "Both AC and DC (RMS value)",
+        "Pulse signals only"
+      ],
+      "answer": 2,
+      "explanation": "In MI instruments, deflecting torque is proportional to I², allowing measurement of RMS values for both AC and DC."
+    },
+    {
+      "question": "A Megger is primarily used to measure:",
+      "options": [
+        "Very low resistance",
+        "High resistance / Insulation resistance",
+        "Capacitance",
+        "Frequency"
+      ],
+      "answer": 1,
+      "explanation": "A Megger measures high insulation resistance (in megaohms) of cables, transformers, and rotating machines."
+    },
+    {
+      "question": "Kelvin's Double Bridge is specifically used to measure:",
+      "options": [
+        "Low resistance (less than 1 Ω)",
+        "High resistance (above 100 kΩ)",
+        "Inductance",
+        "Power factor"
+      ],
+      "answer": 0,
+      "explanation": "Kelvin's Double Bridge eliminates lead and contact resistance errors to accurately measure low resistances below 1 Ω."
+    },
+    {
+      "question": "Schering Bridge is used to measure which electrical quantity?",
+      "options": [
+        "Low resistance",
+        "Self-inductance",
+        "Frequency",
+        "Capacitance and dielectric loss"
+      ],
+      "answer": 3,
+      "explanation": "Schering Bridge is an AC bridge used for measuring unknown capacitance, power factor, and dielectric loss."
+    },
+    {
+      "question": "How is creeping error prevented in an induction-type single-phase energy meter?",
+      "options": [
+        "By removing the pressure coil",
+        "By drilling two diametrically opposite holes in the aluminium disc",
+        "By increasing current coil turns",
+        "By removing the braking magnet"
+      ],
+      "answer": 1,
+      "explanation": "Two opposite holes drilled in the aluminium disc create magnetic distortion under the pressure coil, stopping slow no-load rotation (creeping)."
+    },
+    {
+      "question": "In the two-wattmeter method of 3-phase power measurement, if the load power factor is 0.5 lagging, what will the wattmeters read?",
+      "options": [
+        "Both wattmeters read equal positive values",
+        "Both wattmeters read zero",
+        "One wattmeter reads total power and the other reads zero",
+        "Both wattmeters read negative values"
+      ],
+      "answer": 2,
+      "explanation": "At cos φ = 0.5, φ = 60°, so W₂ = VL IL cos(30°+60°) = VL IL cos(90°) = 0, while W₁ reads the entire power."
+    },
+    {
+      "question": "Why must the secondary winding of a Current Transformer (CT) NEVER be left open while primary current is flowing?",
+      "options": [
+        "Dangerously high voltage is induced in the secondary and the core saturates",
+        "Primary current drops to zero",
+        "CT power factor becomes unity",
+        "Supply frequency decreases"
+      ],
+      "answer": 0,
+      "explanation": "With an open secondary, there is no opposing secondary MMF, causing heavy core flux saturation and dangerously high secondary terminal voltage."
+    },
+    {
+      "question": "What is the approximate forbidden energy gap of intrinsic silicon at room temperature (300 K)?",
+      "options": [
+        "0.7 eV",
+        "1.1 eV",
+        "3.2 eV",
+        "5.5 eV"
+      ],
+      "answer": 1,
+      "explanation": "At room temperature (300 K), the energy band gap is approximately 1.1 eV for Silicon and 0.7 eV for Germanium."
+    },
+    {
+      "question": "A Zener diode is primarily used as a:",
+      "options": [
+        "Power amplifier",
+        "Oscillator",
+        "Voltage regulator",
+        "Power inverter"
+      ],
+      "answer": 2,
+      "explanation": "In reverse breakdown, a Zener diode maintains a nearly constant voltage across its terminals, making it ideal as a voltage regulator."
+    },
+    {
+      "question": "How many diodes are used in a single-phase full-wave bridge rectifier?",
+      "options": [
+        "2 diodes",
+        "4 diodes",
+        "6 diodes",
+        "1 diode"
+      ],
+      "answer": 1,
+      "explanation": "A single-phase full-wave bridge rectifier uses 4 diodes arranged in a bridge and does not require a center-tapped transformer."
+    },
+    {
+      "question": "A Bipolar Junction Transistor (BJT) is classified as a:",
+      "options": [
+        "Current-controlled device",
+        "Voltage-controlled device",
+        "Unipolar device only",
+        "Passive component"
+      ],
+      "answer": 0,
+      "explanation": "In a BJT, the output collector current (IC) is controlled by the input base current (IB), making it a current-controlled device."
+    },
+    {
+      "question": "How many semiconductor layers and PN junctions does an SCR (Silicon Controlled Rectifier) have?",
+      "options": [
+        "3 layers and 2 junctions",
+        "2 layers and 1 junction",
+        "4 layers (PNPN) and 3 junctions",
+        "5 layers and 4 junctions"
+      ],
+      "answer": 2,
+      "explanation": "An SCR is a 4-layer (P-N-P-N), 3-junction (J₁, J₂, J₃), 3-terminal (Anode, Cathode, Gate) power semiconductor device."
+    },
+    {
+      "question": "A TRIAC is mainly used for:",
+      "options": [
+        "DC motor starters only",
+        "AC power control (such as fan regulators and light dimmers)",
+        "High-voltage DC transmission",
+        "Battery charging indicators"
+      ],
+      "answer": 1,
+      "explanation": "A TRIAC is a bidirectional thyristor switch capable of controlling current during both half-cycles of an AC waveform."
+    },
+    {
+      "question": "In power electronics, what is the primary function of an inverter?",
+      "options": [
+        "To convert DC into AC",
+        "To convert AC into DC",
+        "To convert fixed DC into variable DC",
+        "To regulate AC voltage without changing frequency"
+      ],
+      "answer": 0,
+      "explanation": "An inverter converts DC electrical power into AC electrical power at a desired voltage and frequency."
+    },
+    {
+      "question": "What is the SI unit of illumination?",
+      "options": [
+        "Lumen",
+        "Candela",
+        "Lux",
+        "Steradian"
+      ],
+      "answer": 2,
+      "explanation": "The SI unit of illumination is Lux, where 1 Lux = 1 lumen per square meter."
+    },
+    {
+      "question": "What is the primary purpose of earthing the metallic body of electrical equipment?",
+      "options": [
+        "To safely divert leakage current to earth and protect humans and equipment from electric shock",
+        "To reduce electricity bills",
+        "To increase line voltage",
+        "To improve power factor"
+      ],
+      "answer": 0,
+      "explanation": "Earthing provides a low-resistance path to ground for fault or leakage currents, protecting users from fatal electric shocks."
+    },
+    {
+      "question": "According to Indian Electricity (IE) Rules, what is the maximum permissible load in a general lighting and fan sub-circuit?",
+      "options": [
+        "3000 W or 2 points",
+        "800 W or 10 points maximum",
+        "1500 W or 15 points",
+        "500 W or 5 points"
+      ],
+      "answer": 1,
+      "explanation": "IE Rules limit a lighting/fan sub-circuit to 800 W or 10 points (whichever is less), and a power sub-circuit to 3000 W or 2 points."
+    },
+    {
+      "question": "Which electrolyte is used in a lead-acid storage battery?",
+      "options": [
+        "Potassium hydroxide (KOH)",
+        "Hydrochloric acid (HCl)",
+        "Dilute sulphuric acid (Dilute H₂SO₄)",
+        "Ammonium chloride"
+      ],
+      "answer": 2,
+      "explanation": "A lead-acid battery uses dilute sulphuric acid (H₂SO₄) as its electrolyte, with a fully charged specific gravity of about 1.28."
+    },
+    {
+      "question": "Which type of DC generator is preferred for DC arc welding?",
+      "options": [
+        "DC series generator",
+        "DC shunt generator",
+        "Cumulative compound generator",
+        "Differential compound generator"
+      ],
+      "answer": 3,
+      "explanation": "A differential compound generator has a drooping voltage characteristic that automatically limits short-circuit current during arc welding."
+    }
+  ]
+}
