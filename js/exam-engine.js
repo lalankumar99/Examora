@@ -7,6 +7,8 @@
     const OPTION_KEYS = ["A", "B", "C", "D", "E"];
     const UNLOCK_STORAGE_KEY = "examora_unlocked_tests";
     const CURRENT_USER_KEY = "examora_current_user";
+    const SEEN_QS_PREFIX = "examora_seen_qs_";
+    const KEEP_OPTION_ORDER_RE = /all of the above|none of these|none of the above|both\s|उपर्युक्त|उपरोक्त सभी|इनमें से कोई नहीं|ये सभी|दोनों/i;
 
     const jsonCache = new Map();
 
@@ -44,6 +46,107 @@
             .replace(/>/g, "&gt;")
             .replace(/"/g, "&quot;")
             .replace(/'/g, "&#39;");
+    }
+
+    function shuffleArray(list) {
+        const arr = [...list];
+        for (let i = arr.length - 1; i > 0; i--) {
+            const j = Math.floor(Math.random() * (i + 1));
+            [arr[i], arr[j]] = [arr[j], arr[i]];
+        }
+        return arr;
+    }
+
+    function hashQuestion(q, fallbackIndex) {
+        const text = String(q?.question || fallbackIndex);
+        let h = 0;
+        for (let i = 0; i < text.length; i++) {
+            h = (h * 31 + text.charCodeAt(i)) | 0;
+        }
+        return String(h);
+    }
+
+    function shuffleQuestionOptions(q) {
+        const opts = Array.isArray(q.options) ? q.options : [];
+        if (q.shuffleOptions === false || opts.length < 2) {
+            return { ...q, options: [...opts] };
+        }
+        const hasFixedOption = opts.some((opt) => KEEP_OPTION_ORDER_RE.test(String(opt)));
+        if (hasFixedOption) {
+            return { ...q, options: [...opts] };
+        }
+        const tagged = opts.map((text, idx) => ({
+            text,
+            isCorrect: idx === q.answer
+        }));
+        const mixed = shuffleArray(tagged);
+        const newAnswer = mixed.findIndex((item) => item.isCorrect);
+        return {
+            ...q,
+            options: mixed.map((item) => item.text),
+            answer: newAnswer >= 0 ? newAnswer : q.answer
+        };
+    }
+
+    function prepareDynamicQuestions(examId, testId, data) {
+        const bank = Array.isArray(data.questions) ? data.questions : [];
+        if (!bank.length) return [];
+
+        const requested = Number(data.questionsToServe || 0);
+        const serveCount = requested > 0 ? Math.min(bank.length, requested) : bank.length;
+        const repeatRatio = Math.min(0.5, Math.max(0, Number(data.repeatRatio ?? 0.2)));
+        const storageKey = `${SEEN_QS_PREFIX}${examId}:${testId}`;
+
+        let seenSet = new Set();
+        try {
+            seenSet = new Set(JSON.parse(localStorage.getItem(storageKey) || "[]"));
+        } catch {
+            seenSet = new Set();
+        }
+
+        const taggedBank = bank.map((q, idx) => ({
+            q,
+            key: hashQuestion(q, idx)
+        }));
+
+        const unseen = shuffleArray(taggedBank.filter((item) => !seenSet.has(item.key)));
+        const seen = shuffleArray(taggedBank.filter((item) => seenSet.has(item.key)));
+
+        let repeatCount = 0;
+        if (seen.length > 0 && unseen.length > 0 && serveCount > 4) {
+            repeatCount = Math.min(seen.length, Math.max(1, Math.round(serveCount * repeatRatio)));
+        }
+
+        const freshCount = Math.min(unseen.length, serveCount - repeatCount);
+        const remaining = serveCount - freshCount;
+        let chosen = [
+            ...unseen.slice(0, freshCount),
+            ...seen.slice(0, Math.min(seen.length, remaining))
+        ];
+
+        if (chosen.length < serveCount) {
+            const usedKeys = new Set(chosen.map((item) => item.key));
+            const extras = shuffleArray(taggedBank.filter((item) => !usedKeys.has(item.key)));
+            chosen = [...chosen, ...extras.slice(0, serveCount - chosen.length)];
+        }
+
+        chosen.forEach((item) => seenSet.add(item.key));
+
+        if (seenSet.size >= bank.length) {
+            seenSet = new Set(chosen.map((item) => item.key));
+        }
+
+        try {
+            localStorage.setItem(storageKey, JSON.stringify([...seenSet]));
+        } catch (_) {}
+
+        return shuffleArray(chosen).map((item) => shuffleQuestionOptions(item.q));
+    }
+
+    function getDisplayQuestionCount(data, fallbackCount) {
+        if (!Array.isArray(data?.questions)) return fallbackCount;
+        const requested = Number(data.questionsToServe || 0);
+        return requested > 0 ? Math.min(data.questions.length, requested) : data.questions.length;
     }
 
     function isInstalledPWA() {
@@ -169,7 +272,8 @@
             ...test,
             title: data.title || test.title,
             description: data.description || test.description || "",
-            questionsCount: Array.isArray(data.questions) ? data.questions.length : test.questionsCount,
+            questionsCount: getDisplayQuestionCount(data, test.questionsCount),
+            bankSize: Array.isArray(data.questions) ? data.questions.length : test.questionsCount,
             durationMinutes: data.durationMinutes ?? test.durationMinutes,
             marksPerQuestion: data.marksPerQuestion ?? test.marksPerQuestion,
             negativeMarks: data.negativeMarks ?? test.negativeMarks,
@@ -213,7 +317,8 @@
                 id: idStr,
                 title: sample.title || `${exam.name} Mock Test ${String(candidate).padStart(2, "0")}`,
                 description: sample.description || `${exam.name} practice mock test with instant review.`,
-                questionsCount: Array.isArray(sample.questions) ? sample.questions.length : 0,
+                questionsCount: getDisplayQuestionCount(sample, 0),
+                bankSize: Array.isArray(sample.questions) ? sample.questions.length : 0,
                 durationMinutes: sample.durationMinutes ?? 30,
                 marksPerQuestion: sample.marksPerQuestion ?? 1,
                 negativeMarks: sample.negativeMarks ?? 0,
@@ -319,6 +424,9 @@
             }
 
             const certBadge = test.certificate ? `<span class="badge-cert">🏆 Certificate</span>` : "";
+            const bankChip = test.bankSize > test.questionsCount
+                ? `<span>🎲 ${escHtml(test.bankSize)} Q Bank</span>`
+                : "";
             const ctaText = test.isPaid && !unlocked
                 ? `Unlock Test (₹${escHtml(test.price || 49)}) →`
                 : `Select Language & Start →`;
@@ -336,6 +444,7 @@
                     <span>📝 ${escHtml(test.questionsCount)} Qs</span>
                     <span>⏱️ ${escHtml(test.durationMinutes)} Min</span>
                     <span>🎯 +${escHtml(test.marksPerQuestion)} / -${escHtml(test.negativeMarks || 0)}</span>
+                    ${bankChip}
                 </div>
                 <button class="btn btn-primary full-btn" type="button">${ctaText}</button>
             `;
@@ -467,15 +576,19 @@
                 await document.documentElement.requestFullscreen().catch(() => {});
             }
 
-            const data = await fetchJsonSafe(jsonPath, true);
-            if (!data) throw new Error(`Test JSON file nahi mili: ${jsonPath}`);
+            const rawData = await fetchJsonSafe(jsonPath, true);
+            if (!rawData) throw new Error(`Test JSON file nahi mili: ${jsonPath}`);
 
-            if (!Array.isArray(data.questions) || !data.questions.length) {
+            const servedQuestions = prepareDynamicQuestions(examId, testId, rawData);
+            if (!servedQuestions.length) {
                 throw new Error("Is test me koi question nahi mila.");
             }
 
-            const durationMin = Number(data.durationMinutes || state.selectedTestMeta.durationMinutes || 10);
-            state.activeTest = data;
+            const durationMin = Number(rawData.durationMinutes || state.selectedTestMeta.durationMinutes || 10);
+            state.activeTest = {
+                ...rawData,
+                questions: servedQuestions
+            };
             state.currentIndex = 0;
             state.answers = {};
             state.marked = new Set();
@@ -487,7 +600,7 @@
 
             $("warningModal").classList.add("hidden");
             $("resultView").classList.add("hidden");
-            $("examTopTitle").textContent = data.title || state.selectedTestMeta.title;
+            $("examTopTitle").textContent = rawData.title || state.selectedTestMeta.title;
             updateCheatBadge();
             $("examArena").classList.remove("hidden");
             document.body.style.overflow = "hidden";
@@ -776,6 +889,10 @@
             if (savedRecord?.id) {
                 state.lastResult.attemptId = savedRecord.id;
             }
+        }
+
+        if (window.ExamoraSocial && typeof window.ExamoraSocial.onTestCompleted === "function") {
+            window.ExamoraSocial.onTestCompleted(state.lastResult);
         }
 
         $("resultTitle").textContent = state.lastResult.testTitle;
