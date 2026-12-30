@@ -21,8 +21,8 @@
     <link rel="stylesheet" href="/css/menu.css">
     <link rel="stylesheet" href="/css/footer.css">
     <link rel="stylesheet" href="/css/exam-engine.css">
-     <link rel="stylesheet" href="/css/streak-share.css">
-
+    <link rel="stylesheet" href="/css/streak-share.css">
+    <link rel="stylesheet" href="/css/notifications.css">
 </head>
 <body>
     <div class="bg-ambient" aria-hidden="true"></div>
@@ -37,7 +37,6 @@
     <main id="mainContent" class="app-main exam-hub">
         <div class="container">
 
-            <!-- VIEW 1: EXAM FOLDERS -->
             <section id="foldersView" class="hub-view">
                 <div class="section-header">
                     <span class="section-label">Exam Library</span>
@@ -47,7 +46,6 @@
                 <div id="folderGrid" class="folder-grid"></div>
             </section>
 
-            <!-- VIEW 2: TESTS INSIDE SELECTED FOLDER -->
             <section id="testsView" class="hub-view hidden">
                 <div class="hub-topbar">
                     <button id="backToFoldersBtn" class="back-pill" type="button">← All Exams</button>
@@ -59,7 +57,6 @@
                 <div id="examTestGrid" class="exam-test-grid"></div>
             </section>
 
-            <!-- VIEW 4: RESULT, CERTIFICATE & SOLUTION REVIEW -->
             <section id="resultView" class="hub-view hidden">
                 <div class="result-card glass">
                     <span class="section-label">Test Completed</span>
@@ -89,7 +86,6 @@
                         </div>
                     </div>
 
-                    <!-- Certificate Claim Section -->
                     <div id="certClaimBox" class="cert-claim-box hidden">
                         <h3 id="certClaimTitle">🏆 Congratulations! Certificate Unlocked</h3>
                         <p id="certClaimDesc">Apna poora naam likhein aur Examora HD Digital Certificate download karein.</p>
@@ -115,7 +111,6 @@
 
     <div id="footer"></div>
 
-    <!-- MODAL 0: PAID TEST UNLOCK -->
     <div id="paidModal" class="exam-modal hidden" role="dialog" aria-modal="true">
         <div class="modal-card glass">
             <div class="lock-icon warn" aria-hidden="true">👑</div>
@@ -137,7 +132,6 @@
         </div>
     </div>
 
-    <!-- MODAL 1: LANGUAGE PICKER -->
     <div id="langModal" class="exam-modal hidden" role="dialog" aria-modal="true">
         <div class="modal-card glass">
             <span class="section-label">Step 1 • Language</span>
@@ -148,7 +142,6 @@
         </div>
     </div>
 
-    <!-- MODAL 2: MANDATORY PWA INSTALL GATE -->
     <div id="pwaModal" class="exam-modal hidden" role="dialog" aria-modal="true">
         <div class="modal-card glass pwa-card">
             <div class="lock-icon" aria-hidden="true">📲</div>
@@ -166,7 +159,6 @@
         </div>
     </div>
 
-    <!-- MODAL 3: ANTI-CHEAT WARNING SCREEN -->
     <div id="warningModal" class="exam-modal hidden" role="dialog" aria-modal="true">
         <div class="modal-card glass warning-card">
             <div class="lock-icon warn" aria-hidden="true">🛡️</div>
@@ -193,7 +185,6 @@
         </div>
     </div>
 
-    <!-- VIEW 3: FULLSCREEN ANTI-CHEAT EXAM ARENA -->
     <div id="examArena" class="exam-arena hidden">
         <header class="arena-header">
             <div class="arena-left">
@@ -225,7 +216,6 @@
             </div>
         </div>
 
-        <!-- Question Palette Drawer -->
         <aside id="paletteDrawer" class="palette-drawer hidden">
             <div class="palette-head">
                 <strong>Questions</strong>
@@ -239,7 +229,6 @@
             </div>
         </aside>
 
-        <!-- Fullscreen / Cheat Lock Overlay -->
         <div id="cheatOverlay" class="cheat-overlay hidden">
             <div class="modal-card glass warning-card">
                 <div class="lock-icon warn">⚠️</div>
@@ -257,10 +246,11 @@
     <script src="/js/menu.js"></script>
     <script src="/js/certificate.js"></script>
     <script src="/js/promo-validator.js"></script>
-<script src="/js/history.js"></script>
-
+    <script src="/js/history.js"></script>
+    <script src="/js/exam-voice.js"></script>
     <script src="/js/exam-engine.js"></script>
     <script src="/js/streak-share.js"></script>
+    <script src="/js/notifications.js"></script>
 
     <script>
         if ("serviceWorker" in navigator) {
