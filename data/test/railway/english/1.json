@@ -1,0 +1,345 @@
+{
+  "title": "Railway RRB NTPC & Group D — Mock Test 01",
+  "description": "Complete 30-question practice set covering General Science, General Awareness, Mathematics, and Reasoning.",
+  "durationMinutes": 25,
+  "marksPerQuestion": 1,
+  "negativeMarks": 0.33,
+  "isPaid": false,
+  "price": 0,
+  "paymentUrl": "#",
+  "unlockCode": "",
+  "certificate": true,
+  "passPercent": 60,
+  "questions": [
+    {
+      "question": "India's first passenger train ran on 16 April 1853 between which two stations?",
+      "options": [
+        "Bori Bunder (Bombay) and Thane",
+        "Howrah and Hooghly",
+        "Delhi and Agra",
+        "Madras and Arkonam"
+      ],
+      "answer": 0,
+      "explanation": "India's first passenger train operated on 16 April 1853 from Bori Bunder (Bombay) to Thane, covering a distance of 34 km."
+    },
+    {
+      "question": "In which year was Indian Railways nationalized?",
+      "options": [
+        "1947",
+        "1950",
+        "1951",
+        "1955"
+      ],
+      "answer": 1,
+      "explanation": "Indian Railways was nationalized in 1950, and its various administrative zones began forming from 1951."
+    },
+    {
+      "question": "What is the SI unit of electric current?",
+      "options": [
+        "Volt",
+        "Ohm",
+        "Ampere",
+        "Watt"
+      ],
+      "answer": 2,
+      "explanation": "Ampere (A) is the SI unit of electric current, whereas Volt measures voltage, Ohm measures resistance, and Watt measures power."
+    },
+    {
+      "question": "Which is the largest gland in the human body?",
+      "options": [
+        "Pancreas",
+        "Liver",
+        "Thyroid",
+        "Pituitary gland"
+      ],
+      "answer": 1,
+      "explanation": "The liver is the largest gland in the human body and produces bile juice to aid digestion."
+    },
+    {
+      "question": "A light year is a unit used to measure:",
+      "options": [
+        "Time",
+        "Light intensity",
+        "Distance",
+        "Velocity"
+      ],
+      "answer": 2,
+      "explanation": "A light year measures astronomical distance—the total distance traveled by light in one year."
+    },
+    {
+      "question": "Through which of the following media can sound waves NOT travel?",
+      "options": [
+        "Solid",
+        "Liquid",
+        "Gas",
+        "Vacuum"
+      ],
+      "answer": 3,
+      "explanation": "Sound is a mechanical wave that requires a material medium to propagate, so it cannot travel through a vacuum."
+    },
+    {
+      "question": "What is the chemical formula of baking soda?",
+      "options": [
+        "Na₂CO₃",
+        "NaHCO₃",
+        "NaOH",
+        "NaCl"
+      ],
+      "answer": 1,
+      "explanation": "Baking soda is chemically known as sodium bicarbonate, with the formula NaHCO₃."
+    },
+    {
+      "question": "Deficiency of Vitamin C causes which disease?",
+      "options": [
+        "Night Blindness",
+        "Beri-Beri",
+        "Scurvy",
+        "Rickets"
+      ],
+      "answer": 2,
+      "explanation": "Deficiency of Vitamin C (ascorbic acid) leads to scurvy, characterized by bleeding gums and weakness."
+    },
+    {
+      "question": "Which Article of the Indian Constitution was called the 'Heart and Soul of the Constitution' by Dr. B. R. Ambedkar?",
+      "options": [
+        "Article 14",
+        "Article 19",
+        "Article 21",
+        "Article 32"
+      ],
+      "answer": 3,
+      "explanation": "Article 32 (Right to Constitutional Remedies) empowers citizens to move the Supreme Court directly for enforcement of Fundamental Rights."
+    },
+    {
+      "question": "Where is the longest railway platform in India located?",
+      "options": [
+        "Gorakhpur Junction",
+        "Shree Siddharoodha Swamiji Hubballi Junction",
+        "Kharagpur Junction",
+        "Kollam Junction"
+      ],
+      "answer": 1,
+      "explanation": "Hubballi Junction in Karnataka has a platform approximately 1,507 meters long, making it the longest railway platform in India and the world."
+    },
+    {
+      "question": "Rusting of iron is an example of which type of change?",
+      "options": [
+        "Physical change",
+        "Chemical change",
+        "Reversible change",
+        "None of these"
+      ],
+      "answer": 1,
+      "explanation": "Rusting is a chemical change (oxidation) in which iron reacts with moisture and oxygen to form iron oxide."
+    },
+    {
+      "question": "Which organelle is known as the 'Powerhouse of the Cell'?",
+      "options": [
+        "Ribosome",
+        "Lysosome",
+        "Mitochondria",
+        "Nucleus"
+      ],
+      "answer": 2,
+      "explanation": "Mitochondria generate cellular energy in the form of ATP, earning them the title 'Powerhouse of the Cell'."
+    },
+    {
+      "question": "If a force of 50 N is applied to an object of mass 10 kg, what will be its acceleration?",
+      "options": [
+        "2 m/s²",
+        "5 m/s²",
+        "10 m/s²",
+        "500 m/s²"
+      ],
+      "answer": 1,
+      "explanation": "By Newton's second law, F = m × a, so a = F / m = 50 / 10 = 5 m/s²."
+    },
+    {
+      "question": "In which Indian state is Kaziranga National Park located?",
+      "options": [
+        "West Bengal",
+        "Assam",
+        "Uttarakhand",
+        "Madhya Pradesh"
+      ],
+      "answer": 1,
+      "explanation": "Kaziranga National Park is located in Assam and is world-famous for the Indian one-horned rhinoceros."
+    },
+    {
+      "question": "At what temperature does water have its maximum density?",
+      "options": [
+        "0°C",
+        "4°C",
+        "10°C",
+        "100°C"
+      ],
+      "answer": 1,
+      "explanation": "Water molecules are packed most closely at 4°C, giving water its maximum density and minimum volume."
+    },
+    {
+      "question": "A train is moving at a speed of 72 km/h. What is its speed in m/s?",
+      "options": [
+        "15 m/s",
+        "20 m/s",
+        "25 m/s",
+        "30 m/s"
+      ],
+      "answer": 1,
+      "explanation": "To convert km/h to m/s, multiply by 5/18: 72 × (5/18) = 20 m/s."
+    },
+    {
+      "question": "A 150-meter-long train is running at 18 km/h. How many seconds will it take to cross an electric pole?",
+      "options": [
+        "20 seconds",
+        "25 seconds",
+        "30 seconds",
+        "36 seconds"
+      ],
+      "answer": 2,
+      "explanation": "Speed = 18 × (5/18) = 5 m/s. Time = Distance / Speed = 150 / 5 = 30 seconds."
+    },
+    {
+      "question": "If 25% of a number is 60, what is the number?",
+      "options": [
+        "180",
+        "200",
+        "240",
+        "300"
+      ],
+      "answer": 2,
+      "explanation": "Number × (25/100) = 60 ⇒ Number = 60 × 4 = 240."
+    },
+    {
+      "question": "What is the simple interest on ₹800 at 5% per annum for 3 years?",
+      "options": [
+        "₹100",
+        "₹120",
+        "₹150",
+        "₹160"
+      ],
+      "answer": 1,
+      "explanation": "Simple Interest = (P × R × T) / 100 = (800 × 5 × 3) / 100 = ₹120."
+    },
+    {
+      "question": "A can complete a piece of work in 12 days and B can complete it in 6 days. In how many days can they complete it together?",
+      "options": [
+        "3 days",
+        "4 days",
+        "5 days",
+        "6 days"
+      ],
+      "answer": 1,
+      "explanation": "Combined 1-day work = 1/12 + 1/6 = 3/12 = 1/4. Therefore, together they finish the work in 4 days."
+    },
+    {
+      "question": "If the average of 5 consecutive even numbers is 20, what is the largest number?",
+      "options": [
+        "22",
+        "24",
+        "26",
+        "28"
+      ],
+      "answer": 1,
+      "explanation": "The average of consecutive even numbers is the middle term. The numbers are 16, 18, 20, 22, 24, so the largest is 24."
+    },
+    {
+      "question": "Complete the number series: 3, 7, 15, 31, 63, ?",
+      "options": [
+        "125",
+        "126",
+        "127",
+        "129"
+      ],
+      "answer": 2,
+      "explanation": "Each term is multiplied by 2 and then 1 is added: 63 × 2 + 1 = 127."
+    },
+    {
+      "question": "In a certain code language, RAIL is written as SBJM. How will TRAIN be written in that code?",
+      "options": [
+        "USBJO",
+        "USCKO",
+        "VRBJO",
+        "USBIO"
+      ],
+      "answer": 0,
+      "explanation": "Each letter shifts forward by +1: T→U, R→S, A→B, I→J, N→O, giving USBJO."
+    },
+    {
+      "question": "Choose the odd one out:",
+      "options": [
+        "Copper",
+        "Iron",
+        "Aluminium",
+        "Plastic"
+      ],
+      "answer": 3,
+      "explanation": "Copper, Iron, and Aluminium are metals and conductors of electricity, whereas Plastic is an insulator."
+    },
+    {
+      "question": "What is the angle between the hour hand and the minute hand of a clock at 4:30?",
+      "options": [
+        "30°",
+        "45°",
+        "60°",
+        "75°"
+      ],
+      "answer": 1,
+      "explanation": "Angle = |30H − 5.5M| = |30×4 − 5.5×30| = |120 − 165| = 45°."
+    },
+    {
+      "question": "Who was the permanent President of the Constituent Assembly of India?",
+      "options": [
+        "Dr. Sachchidananda Sinha",
+        "Dr. Rajendra Prasad",
+        "Pandit Jawaharlal Nehru",
+        "Dr. B. R. Ambedkar"
+      ],
+      "answer": 1,
+      "explanation": "Dr. Rajendra Prasad was elected as the permanent President of the Constituent Assembly on 11 December 1946."
+    },
+    {
+      "question": "During which movement was the slogan 'Do or Die' given?",
+      "options": [
+        "Non-Cooperation Movement",
+        "Civil Disobedience Movement",
+        "Quit India Movement",
+        "Swadeshi Movement"
+      ],
+      "answer": 2,
+      "explanation": "Mahatma Gandhi gave the famous 'Do or Die' call during the Quit India Movement in 1942."
+    },
+    {
+      "question": "Tehri Dam, the tallest dam in India, is built on which river?",
+      "options": [
+        "Alaknanda",
+        "Bhagirathi",
+        "Yamuna",
+        "Sutlej"
+      ],
+      "answer": 1,
+      "explanation": "Tehri Dam is built on the Bhagirathi River in Uttarakhand and is the tallest dam in India."
+    },
+    {
+      "question": "What is the pH value of pure water?",
+      "options": [
+        "5",
+        "6",
+        "7",
+        "8"
+      ],
+      "answer": 2,
+      "explanation": "Pure water is neutral at room temperature, having a pH value of 7."
+    },
+    {
+      "question": "What was the name of the Chandrayaan-3 lander that successfully landed near the lunar south pole?",
+      "options": [
+        "Pragyan",
+        "Vikram",
+        "Aditya",
+        "Gagan"
+      ],
+      "answer": 1,
+      "explanation": "The Chandrayaan-3 lander was named 'Vikram', while the rover was named 'Pragyan'."
+    }
+  ]
+}
