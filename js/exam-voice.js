@@ -12,48 +12,18 @@
 
     let playToken = 0;
     let activeAbort = null;
-    let pauseTimer = null;
-    let cachedVoices = [];
     let muted = false;
+    let testConfig = {
+        mode: "off",
+        voiceName: "",
+        nextAudio: "",
+        submitAudio: "",
+        enabled: false
+    };
 
     try {
         muted = localStorage.getItem(MUTE_KEY) === "1";
     } catch (_) {}
-
-    function loadVoices() {
-        if (!("speechSynthesis" in window)) return [];
-        cachedVoices = window.speechSynthesis.getVoices() || [];
-        return cachedVoices;
-    }
-
-    if ("speechSynthesis" in window) {
-        loadVoices();
-        window.speechSynthesis.onvoiceschanged = loadVoices;
-    }
-
-    function pickBestVoice(lang) {
-        const voices = cachedVoices.length ? cachedVoices : loadVoices();
-        if (!voices.length) return null;
-
-        const isHindi = lang === "hindi";
-        const targetPrefix = isHindi ? "hi" : "en-in";
-        const priority = isHindi
-            ? ["madhur", "swara", "google हिन्दी", "google hindi", "neural", "natural"]
-            : ["prabhat", "neerja", "google english", "ravi", "heera", "neural", "natural"];
-
-        const langMatched = voices.filter((v) => {
-            const lc = (v.lang || "").toLowerCase();
-            return isHindi ? lc.startsWith("hi") : lc.startsWith("en-in") || lc.startsWith("en");
-        });
-
-        for (const kw of priority) {
-            const found = langMatched.find((v) => (v.name || "").toLowerCase().includes(kw));
-            if (found) return found;
-        }
-
-        const exact = langMatched.find((v) => (v.lang || "").toLowerCase().startsWith(targetPrefix));
-        return exact || langMatched[0] || voices[0];
-    }
 
     function cleanForSpeech(text, lang) {
         const isHindi = lang === "hindi";
@@ -97,6 +67,29 @@
         return parts.join(" <short pause> ");
     }
 
+    function configure(activeTest) {
+        stop();
+        const rawMode = String(activeTest?.voice || "").trim().toLowerCase();
+        const hasAnyAudio = Array.isArray(activeTest?.questions) && activeTest.questions.some((q) => Boolean(q?.audio));
+
+        let mode = "off";
+        if (rawMode === "gemini" || rawMode === "hybrid" || activeTest?.voiceEnabled === true) {
+            mode = "gemini";
+        } else if (rawMode === "mp3" || hasAnyAudio) {
+            mode = "mp3";
+        }
+
+        testConfig = {
+            mode,
+            voiceName: String(activeTest?.voiceName || "").trim(),
+            nextAudio: String(activeTest?.nextAudio || "").trim(),
+            submitAudio: String(activeTest?.submitAudio || "").trim(),
+            enabled: mode !== "off"
+        };
+
+        mountMuteButton();
+    }
+
     function stop() {
         playToken++;
         if (activeAbort) {
@@ -105,19 +98,10 @@
             } catch (_) {}
             activeAbort = null;
         }
-        if (pauseTimer) {
-            clearTimeout(pauseTimer);
-            pauseTimer = null;
-        }
         try {
             sharedAudio.pause();
             sharedAudio.currentTime = 0;
         } catch (_) {}
-        if ("speechSynthesis" in window) {
-            try {
-                window.speechSynthesis.cancel();
-            } catch (_) {}
-        }
     }
 
     function unlock() {
@@ -126,16 +110,6 @@
             const p = sharedAudio.play();
             if (p && typeof p.catch === "function") p.catch(() => {});
         } catch (_) {}
-
-        if ("speechSynthesis" in window) {
-            loadVoices();
-            try {
-                window.speechSynthesis.cancel();
-                const prime = new SpeechSynthesisUtterance(" ");
-                prime.volume = 0;
-                window.speechSynthesis.speak(prime);
-            } catch (_) {}
-        }
     }
 
     function playAudioUrl(url, token) {
@@ -144,11 +118,9 @@
                 resolve(false);
                 return;
             }
-
             sharedAudio.onended = () => resolve(true);
             sharedAudio.onerror = () => resolve(false);
             sharedAudio.src = url;
-
             const p = sharedAudio.play();
             if (p && typeof p.catch === "function") {
                 p.catch(() => resolve(false));
@@ -157,7 +129,7 @@
     }
 
     async function fetchGeminiAudio(text, lang, token) {
-        const cacheKey = `${lang}::${text}`;
+        const cacheKey = `${lang}::${testConfig.voiceName}::${text}`;
         if (ttsCache.has(cacheKey)) {
             return ttsCache.get(cacheKey);
         }
@@ -166,10 +138,13 @@
         activeAbort = controller;
 
         try {
+            const payload = { text, lang };
+            if (testConfig.voiceName) payload.voice = testConfig.voiceName;
+
             const res = await fetch(TTS_ENDPOINT, {
                 method: "POST",
                 headers: { "Content-Type": "application/json" },
-                body: JSON.stringify({ text, lang }),
+                body: JSON.stringify(payload),
                 signal: controller.signal
             });
 
@@ -188,109 +163,54 @@
         }
     }
 
-    function speakChunkBrowser(text, lang, token) {
-        return new Promise((resolve) => {
-            if (!text || muted || token !== playToken || !("speechSynthesis" in window)) {
-                resolve();
-                return;
-            }
-
-            const utter = new SpeechSynthesisUtterance(cleanForSpeech(text, lang));
-            const voice = pickBestVoice(lang);
-            if (voice) utter.voice = voice;
-            utter.lang = lang === "hindi" ? "hi-IN" : "en-IN";
-            utter.rate = 0.96;
-            utter.pitch = 1.0;
-
-            utter.onend = () => resolve();
-            utter.onerror = () => resolve();
-
-            try {
-                window.speechSynthesis.speak(utter);
-            } catch (_) {
-                resolve();
-            }
-        });
-    }
-
-    function waitPause(ms, token) {
-        return new Promise((resolve) => {
-            if (muted || token !== playToken) {
-                resolve();
-                return;
-            }
-            pauseTimer = setTimeout(() => {
-                pauseTimer = null;
-                resolve();
-            }, ms);
-        });
-    }
-
     async function speakQuestion({ questionObj, index, lang }) {
         stop();
-        if (muted || !questionObj) return;
+        if (!testConfig.enabled || muted || !questionObj) return;
 
         const token = playToken;
-        const isHindi = lang === "hindi";
 
         if (questionObj.audio) {
-            const playedStatic = await playAudioUrl(questionObj.audio, token);
-            if (playedStatic || token !== playToken) return;
+            const playedMp3 = await playAudioUrl(questionObj.audio, token);
+            if (playedMp3 || token !== playToken) return;
         }
+
+        if (testConfig.mode !== "gemini") return;
 
         const geminiText = buildGeminiScript(questionObj, index, lang);
         const geminiUrl = await fetchGeminiAudio(geminiText, lang, token);
-        if (token !== playToken) return;
+        if (token !== playToken || !geminiUrl) return;
 
-        if (geminiUrl) {
-            const playedGemini = await playAudioUrl(geminiUrl, token);
-            if (playedGemini || token !== playToken) return;
-        }
-
-        const qPrefix = isHindi ? `प्रश्न ${index + 1}। ` : `Question ${index + 1}. `;
-        await speakChunkBrowser(`${qPrefix}${questionObj.question}`, lang, token);
-        if (token !== playToken) return;
-
-        await waitPause(480, token);
-        if (token !== playToken) return;
-
-        const opts = Array.isArray(questionObj.options) ? questionObj.options : [];
-        for (let i = 0; i < opts.length; i++) {
-            if (token !== playToken) return;
-            const key = OPTION_KEYS[i] || String(i + 1);
-            const optPrefix = isHindi ? `विकल्प ${key}। ` : `Option ${key}. `;
-            await speakChunkBrowser(`${optPrefix}${opts[i]}`, lang, token);
-            if (token !== playToken) return;
-            if (i < opts.length - 1) {
-                await waitPause(320, token);
-            }
-        }
+        await playAudioUrl(geminiUrl, token);
     }
 
     async function onOptionSelected({ lang, isLast }) {
         stop();
-        if (muted) return;
+        if (!testConfig.enabled || muted) return;
 
         const token = playToken;
+        const customMp3 = isLast ? testConfig.submitAudio : testConfig.nextAudio;
+        if (customMp3) {
+            const playedMp3 = await playAudioUrl(customMp3, token);
+            if (playedMp3 || token !== playToken) return;
+        }
+
+        if (testConfig.mode !== "gemini") return;
+
         const isHindi = lang === "hindi";
         const msg = isLast
             ? (isHindi ? "आपने अंतिम प्रश्न का उत्तर चुन लिया है। अब टेस्ट सबमिट करें।" : "Final answer recorded. Please submit the test.")
             : (isHindi ? "उत्तर दर्ज हो गया है। अब अगले प्रश्न की तरफ़ बढ़ें।" : "Answer recorded. Please move to the next question.");
 
         const geminiUrl = await fetchGeminiAudio(msg, lang, token);
-        if (token !== playToken) return;
+        if (token !== playToken || !geminiUrl) return;
 
-        if (geminiUrl) {
-            const playedGemini = await playAudioUrl(geminiUrl, token);
-            if (playedGemini || token !== playToken) return;
-        }
-
-        await speakChunkBrowser(msg, lang, token);
+        await playAudioUrl(geminiUrl, token);
     }
 
     function updateMuteButton() {
         const btn = document.getElementById("exmVoiceMuteBtn");
         if (!btn) return;
+        btn.style.display = testConfig.enabled ? "inline-flex" : "none";
         btn.textContent = muted ? "🔇" : "🔊";
         btn.title = muted ? "Voice Chalu Karein" : "Voice Band Karein";
         btn.style.opacity = muted ? "0.65" : "1";
@@ -316,15 +236,14 @@
         const btn = document.createElement("button");
         btn.id = "exmVoiceMuteBtn";
         btn.type = "button";
-        btn.style.cssText = "background:rgba(59,130,246,0.16);border:1px solid rgba(59,130,246,0.38);color:#e2e8f0;border-radius:10px;padding:4px 9px;font-size:0.9rem;cursor:pointer;line-height:1.2;";
+        btn.style.cssText = "background:rgba(59,130,246,0.16);border:1px solid rgba(59,130,246,0.38);color:#e2e8f0;border-radius:10px;padding:4px 9px;font-size:0.9rem;cursor:pointer;line-height:1.2;align-items:center;";
         btn.addEventListener("click", toggleMute);
         badge.parentNode.insertBefore(btn, badge);
         updateMuteButton();
     }
 
-    document.addEventListener("DOMContentLoaded", mountMuteButton);
-
     window.ExamoraVoice = {
+        configure,
         unlock,
         stop,
         speakQuestion,
