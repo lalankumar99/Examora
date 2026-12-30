@@ -298,7 +298,6 @@
         if (window.ExamoraProgress) ExamoraProgress.start();
         if (window.ExamoraVoice) {
             window.ExamoraVoice.unlock();
-            window.ExamoraVoice.mountMuteButton();
         }
 
         try {
@@ -319,6 +318,11 @@
                 ...rawData,
                 questions: servedQuestions
             };
+
+            if (window.ExamoraVoice && window.ExamoraVoice.configure) {
+                window.ExamoraVoice.configure(state.activeTest);
+            }
+
             state.currentIndex = 0;
             state.answers = {};
             state.marked = new Set();
